@@ -258,7 +258,7 @@ cases:
     category_label: "LLM Project"
     tag: "Local LLM, Multi-Provider RAG & Evaluation · Ollama + LangGraph"
     title: "TANYA AI: Multi-Agent Document Q&A App"
-    thumb: "tanya_ai_ui.jpg"
+    thumb: "tanya_ai_thumb.jpg"
     one_liner: "Lets users create separate AI assistants for different document sets (such as HR handbooks and Legal regulations), citing the exact file and page or section while refusing to guess when information is missing."
     metrics:
       - {value: "3 LLM Providers", label: "Ollama (LiteLLM), OpenAI & OpenRouter"}
@@ -275,7 +275,7 @@ cases:
     youtube_videos:
       - {id: "LL-Q6VXTZcg", title: "Tanya AI Walkthrough: Isolated HR & Legal Agents, Citations & Provider Switching", url: "https://youtu.be/LL-Q6VXTZcg"}
     media:
-      - {file: "tanya_ai_ui.jpg", caption: "Tanya AI interface: side-by-side PDF and extracted text review with active agent selector and local Ollama fallback status", wide: true}
+      - {file: "tanya_ai_thumb.jpg", caption: "Tanya AI chat interface: Legal agent running Qwen3 8B via Ollama and LiteLLM with inline citations and expandable PDF page sources", wide: true}
     flow_steps: []
 
   jobell:
