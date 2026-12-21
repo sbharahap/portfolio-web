@@ -1,0 +1,3 @@
+# Serve career tracks on unlisted static routes backed by cv_system/pool.yaml
+
+Rather than building a single portfolio page with a visible role switcher (which risks confusing a Computer Vision hiring manager with Social Media content, or vice versa), each career track lives at its own unlisted URL (`/`, `/llm`, `/cv`, `/mt-tech`, `/mt-commercial`, `/general`, `/marketing`) plus `/p/<company-slug>` for individual applications. All verified facts, summaries, skills, and `/humanizer` guardrails are read directly from `cv_system/pool.yaml` so the web portfolio and LaTeX CVs never drift out of sync.

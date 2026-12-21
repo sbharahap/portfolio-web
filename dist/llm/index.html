@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satria Baladewa Harahap | AI Engineer · LLM, RAG &amp; Agentic AI</title>
+  <meta name="description" content="AI Engineer designing, evaluating, and deploying Large Language Model (LLM) applications, Retrieval-Augmented Generation (RAG) pipelines, and multi-agent workflows. Builds cloud backend services deployed on AWS alongside native on-device AI applications for Apple devices. Pairs Langfuse tracing, LLM-as-a-Judge evaluation, and caching to deliver grounded, low-latency inference across production systems.">
+  <meta property="og:title" content="Satria Baladewa Harahap | AI Engineer · LLM, RAG &amp; Agentic AI">
+  <meta property="og:description" content="Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('satria-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+  <style>:root {
+  /* Default: High-Focus Warm Charcoal Dark Theme */
+  --bg: #0D1117;
+  --bg-glow: rgba(56, 189, 248, 0.085);
+  --bg-glow-2: rgba(52, 211, 153, 0.055);
+  --surface: #151B23;
+  --surface-2: #1B232E;
+  --surface-hover: #1E2836;
+  --media-bg: #0A0E13;
+  --nav-bg: rgba(13, 17, 23, 0.86);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --ink: #F2F5F9;
+  --body: #BAC5D3;
+  --muted: #8998AC;
+  --accent: #38BDF8;
+  --accent-solid: #0EA5E9;
+  --accent-hover: #38BDF8;
+  --accent-tint: rgba(56, 189, 248, 0.14);
+  --accent-border: rgba(56, 189, 248, 0.38);
+  /* Bright clickable light-blue button tokens */
+  --btn-blue-bg: rgba(56, 189, 248, 0.18);
+  --btn-blue-border: rgba(56, 189, 248, 0.58);
+  --btn-blue-ink: #BAE6FD;
+  --btn-blue-hover-bg: #0EA5E9;
+  --btn-blue-hover-ink: #FFFFFF;
+  /* Warm Gold for Publications/Hackathon/Medals */
+  --gold: #FBBF24;
+  --gold-tint: rgba(251, 191, 36, 0.18);
+  --gold-border: rgba(251, 191, 36, 0.44);
+  /* Bright Emerald for Verified Certifications */
+  --emerald: #34D399;
+  --emerald-tint: rgba(52, 211, 153, 0.20);
+  --emerald-border: rgba(52, 211, 153, 0.52);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
+  --radius: 12px;
+  --maxw: 1120px;
+}
+
+html[data-theme="light"] {
+  --bg: #F6F7F9;
+  --bg-glow: rgba(14, 165, 233, 0.08);
+  --bg-glow-2: rgba(16, 185, 129, 0.06);
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --surface-hover: #F8FAFC;
+  --media-bg: #EDF2F7;
+  --nav-bg: rgba(246, 247, 249, 0.90);
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --ink: #0F172A;
+  --body: #475569;
+  --muted: #64748B;
+  --accent: #0284C7;
+  --accent-solid: #0284C7;
+  --accent-hover: #0369A1;
+  --accent-tint: #E0F2FE;
+  --accent-border: #7DD3FC;
+  --btn-blue-bg: #E0F2FE;
+  --btn-blue-border: #38BDF8;
+  --btn-blue-ink: #0369A1;
+  --btn-blue-hover-bg: #0284C7;
+  --btn-blue-hover-ink: #FFFFFF;
+  --gold: #D97706;
+  --gold-tint: #FEF3C7;
+  --gold-border: #F59E0B;
+  --emerald: #059669;
+  --emerald-tint: #D1FAE5;
+  --emerald-border: #34D399;
+  --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 75% 42% at 22% -5%, var(--bg-glow), transparent 65%),
+    radial-gradient(ellipse 55% 36% at 88% 4%, var(--bg-glow-2), transparent 65%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+body.modal-open { overflow: hidden; }
+
+h1, h2, h3, h4 {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.ic { flex-shrink: 0; vertical-align: middle; }
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Sticky Top Navigation */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  text-decoration: none !important;
+}
+.brand-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-tint);
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nav-links a.nav-item {
+  color: var(--body);
+  padding: 5px 8px;
+  border-radius: 7px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.nav-links a.nav-item:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+  text-decoration: none;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--btn-blue-border);
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-ink);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.theme-toggle:hover {
+  background: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+  transform: translateY(-1px);
+}
+.theme-toggle .icon-moon { display: none; }
+html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
+html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
+
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent-solid);
+  color: #FFFFFF !important;
+  padding: 8px 15px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13.5px;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.nav-cta:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+  padding: 60px 0 52px;
+  border-bottom: 1px solid var(--border);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.48fr 0.82fr;
+  gap: 44px;
+  align-items: center;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  font-size: clamp(30px, 4.1vw, 43px);
+  line-height: 1.14;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.hero-summary {
+  color: var(--body);
+  font-size: 15.8px;
+  line-height: 1.7;
+  margin: 0 0 26px;
+  max-width: 62ch;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+/* Unmistakably clickable light-blue action buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--btn-blue-border);
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-ink);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.btn:hover {
+  background: var(--btn-blue-hover-bg);
+  border-color: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.28);
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #FFFFFF;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 14px 15px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.stat-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+.stat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.stat-icon.gold {
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+.stat-val {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.stat-lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* Portrait Card (Zero Cropping, Clean 2-Line Caption) */
+.portrait-frame {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+.portrait-frame img {
+  width: 100%;
+  height: auto;
+  border-radius: 11px;
+  display: block;
+}
+.portrait-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  text-align: center;
+}
+.portrait-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.8px;
+  color: var(--body);
+  line-height: 1.35;
+}
+.portrait-line.sub {
+  color: var(--muted);
+  font-size: 12.4px;
+}
+.portrait-line .ic { color: var(--accent); }
+
+/* Sections */
+.section {
+  padding: 60px 0;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-of-type { border-bottom: none; }
+.section-head {
+  margin-bottom: 28px;
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.section-kicker.gold { color: var(--gold); }
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.sec-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.sec-icon-badge.gold {
+  background: var(--gold-tint);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+.section-head h2 {
+  font-size: clamp(23px, 2.9vw, 30px);
+  font-weight: 700;
+}
+.section-head p {
+  color: var(--body);
+  margin: 0;
+  max-width: 68ch;
+}
+
+/* Category Filter Bar (auto-shown when a page has 2+ project categories) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--btn-blue-border);
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-ink);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+.filter-btn:hover {
+  background: var(--btn-blue-hover-bg);
+  border-color: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+  transform: translateY(-1px);
+}
+.filter-btn.active {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.30);
+}
+.filter-count {
+  font-size: 11.5px;
+  opacity: 0.85;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.project-tile.is-hidden {
+  display: none !important;
+}
+
+/* Interactive Project Tiles Gallery */
+.tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.project-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.project-tile:hover,
+.project-tile:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  outline: none;
+}
+.tile-thumb {
+  position: relative;
+  background: var(--media-bg);
+  height: 225px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.tile-thumb img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 7px;
+  display: block;
+  transition: transform 0.25s ease;
+}
+.project-tile:hover .tile-thumb img {
+  transform: scale(1.025);
+}
+.tile-play-badge {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.92);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+.tile-body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.tile-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.tile-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.tile-cat-badge.cat-cv {
+  border-color: var(--emerald-border);
+  background: var(--emerald-tint);
+  color: var(--emerald);
+}
+.tile-cat-badge.cat-ml {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  color: var(--gold);
+}
+.tile-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.tile-title {
+  font-size: 18.5px;
+  line-height: 1.28;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.tile-desc {
+  font-size: 14.2px;
+  color: var(--body);
+  line-height: 1.56;
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.tile-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.tile-metric {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  color: var(--body);
+}
+.tile-metric strong {
+  color: var(--accent);
+  font-weight: 700;
+  margin-right: 4px;
+}
+.tile-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.tile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--btn-blue-border);
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-ink);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.project-tile:hover .tile-cta {
+  background: var(--btn-blue-hover-bg);
+  border-color: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+}
+
+/* Project Detail Modal */
+.project-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(6, 9, 14, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 24px 18px;
+  align-items: center;
+  justify-content: center;
+}
+.project-modal.open { display: flex; }
+.project-modal-dialog {
+  width: 100%;
+  max-width: 980px;
+  max-height: 90vh;
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.62);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modalIn 0.18s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.project-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 24px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.project-modal-bar-title {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.modal-close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-blue-border);
+  background: var(--btn-blue-bg);
+  color: var(--btn-blue-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.modal-close-btn:hover {
+  background: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+}
+.project-modal-scroll {
+  overflow-y: auto;
+  padding: 26px 28px 30px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Full Case Study Content (rendered inside Project Detail Modal) */
+.case-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.case-tag {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.case-detail h3 {
+  font-size: 23px;
+  line-height: 1.26;
+  font-weight: 700;
+}
+.case-links {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+/* Bright light-blue clickable link chips */
+.case-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-blue-border);
+  color: var(--btn-blue-ink);
+  background: var(--btn-blue-bg);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.case-link:hover {
+  background: var(--btn-blue-hover-bg);
+  border-color: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.case-oneliner {
+  font-size: 15.6px;
+  color: var(--ink);
+  opacity: 0.94;
+  margin: 0 0 18px;
+  max-width: 82ch;
+}
+.metric-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.metric-pill {
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  border-radius: 9px;
+  padding: 8px 13px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.metric-pill strong {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14.5px;
+  color: var(--accent);
+}
+.metric-pill span {
+  font-size: 13px;
+  color: var(--body);
+}
+.case-par {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+  padding: 18px 20px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+.par-col h4 {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.par-col p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--body);
+  line-height: 1.58;
+}
+
+/* Split Editions inside Modal (INVELIO Offline vs Sectors Hackathon) */
+.editions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.edition-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  padding: 20px 22px;
+}
+.edition-box.edition-gold {
+  border-color: var(--gold-border);
+}
+.edition-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.edition-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 7px;
+}
+.edition-box.edition-gold .edition-badge {
+  background: var(--gold-tint);
+  color: var(--gold);
+  border-color: var(--gold-border);
+}
+.edition-box h4 {
+  font-size: 17.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.edition-desc {
+  font-size: 14.3px;
+  color: var(--body);
+  margin: 0 0 14px;
+  line-height: 1.62;
+}
+.edition-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.edition-chip {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 7px;
+}
+
+/* Zero-Crop Media Gallery & Video */
+.media-area { margin-bottom: 18px; }
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+.media-grid.two-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.media-grid.three-up { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.media-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease;
+}
+.media-item:hover { border-color: var(--accent-border); }
+.media-item.media-wide { grid-column: 1 / -1; }
+.media-stage {
+  position: relative;
+  flex: 1;
+  background: var(--media-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  min-height: 180px;
+}
+.media-stage.yt-stage {
+  padding: 0;
+  display: block;
+}
+.media-stage img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
+}
+.media-item.media-wide .media-stage img { max-height: 520px; }
+.media-stage img:hover { transform: scale(1.012); }
+.media-stage video {
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: contain;
+  background: #080B0F;
+  border-radius: 6px;
+  display: block;
+}
+.zoom-hint {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(13, 17, 23, 0.76);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #BAE6FD;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.media-item:hover .zoom-hint { opacity: 1; }
+.media-cap {
+  font-size: 12.5px;
+  color: var(--muted);
+  padding: 10px 13px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Responsive YouTube Embeds */
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.yt-grid.yt-single { grid-template-columns: minmax(0, 720px); }
+.yt-grid.yt-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-detail .yt-grid { margin-top: 0; margin-bottom: 18px; }
+.yt-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.yt-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #080B0F;
+}
+.yt-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.yt-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  font-size: 12.6px;
+  color: var(--body);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.yt-cap a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--btn-blue-bg);
+  border: 1px solid var(--btn-blue-border);
+  color: var(--btn-blue-ink);
+  font-size: 12px;
+}
+.yt-cap a:hover {
+  background: var(--btn-blue-hover-bg);
+  color: var(--btn-blue-hover-ink);
+  text-decoration: none;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tool-pill {
+  font-size: 12.5px;
+  color: var(--body);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+/* Experience Timeline */
+.exp-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-left: 24px;
+}
+.exp-list::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--border-strong);
+}
+.exp-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease;
+}
+.exp-card:hover { border-color: var(--accent-border); }
+.exp-card::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 26px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 3px var(--accent-tint);
+}
+.exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.exp-title { font-size: 17.5px; font-weight: 700; color: var(--ink); }
+.exp-date {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.exp-org { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+.exp-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--body);
+  font-size: 14.6px;
+}
+.exp-card li { margin-bottom: 6px; }
+.exp-card li:last-child { margin-bottom: 0; }
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+}
+.skill-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.18s ease;
+}
+.skill-box:hover { border-color: var(--accent-border); }
+.skill-box-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.skill-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+.skill-box h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
+
+/* Publications, Hackathon, Education & Certifications */
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px;
+}
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+}
+.info-card.highlight-gold { border-color: var(--gold-border); }
+.info-head-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.info-icon.gold {
+  background: var(--gold-tint);
+  border-color: var(--gold-border);
+  color: var(--gold);
+}
+.info-card h3 { font-size: 16.8px; font-weight: 700; line-height: 1.35; }
+.info-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.info-meta.gold { color: var(--gold); }
+.info-card p { font-size: 14.4px; color: var(--body); margin: 0; line-height: 1.6; }
+
+.sub-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 28px 0 14px;
+}
+.sub-heading .ic { color: var(--emerald); }
+
+.cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 12px;
+}
+.cert-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 17px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.cert-item:hover {
+  border-color: var(--emerald-border);
+  transform: translateY(-1px);
+}
+/* Bright Luminous Emerald Certification Icon Badge */
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--emerald-tint);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald);
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.16);
+}
+.cert-body { display: flex; flex-direction: column; gap: 3px; }
+.cert-item strong { font-size: 14.2px; color: var(--ink); line-height: 1.35; }
+.cert-item span { font-size: 12.8px; color: var(--muted); }
+.cert-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Contact Footer */
+.contact-box {
+  background: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 16px;
+  padding: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  box-shadow: var(--shadow);
+}
+.contact-box h2 { font-size: 25px; margin-bottom: 6px; }
+.contact-box p { margin: 0; color: var(--body); font-size: 15px; }
+.footer-note {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 26px 0 40px;
+}
+
+/* Lightbox Modal (sits above Project Detail Modal) */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(6, 9, 14, 0.94);
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 94vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.lightbox img {
+  max-width: 94vw;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #0D1117;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+.lightbox-cap { color: #E2E8F0; font-size: 13.5px; text-align: center; max-width: 72ch; }
+.lightbox-close {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  background: var(--btn-blue-bg);
+  border: 1px solid var(--btn-blue-border);
+  color: var(--btn-blue-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.lightbox-close:hover { background: var(--btn-blue-hover-bg); color: #FFFFFF; }
+
+/* Subtle scroll reveal */
+.reveal {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.js-ready .reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .portrait-frame { max-width: 310px; }
+  .tiles-grid { grid-template-columns: 1fr; }
+  .case-par { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr; }
+  .yt-grid, .yt-grid.yt-three { grid-template-columns: 1fr; }
+  .media-grid.two-up, .media-grid.three-up { grid-template-columns: 1fr; }
+  .nav-links .hide-sm { display: none; }
+  .project-modal { padding: 10px; }
+  .project-modal-scroll { padding: 18px; }
+  .edition-box { padding: 16px; }
+  .contact-box { padding: 24px; }
+}</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span><span>Satria Baladewa Harahap</span></a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a class="nav-item hide-sm" href="#work">Work</a>
+        <a class="nav-item hide-sm" href="#experience">Experience</a>
+        <a class="nav-item hide-sm" href="#skills">Skills</a>
+        <a class="nav-item hide-sm" href="#education">Education</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" title="Switch light or dark theme" aria-label="Switch light or dark theme">
+          <span class="icon-sun"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+          <span class="icon-moon"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+        </button>
+        <a class="nav-cta" href="../assets/cv/Satria_AI_Engineer_LLM.pdf" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download CV</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>AI Engineer · LLM, RAG &amp; Agentic AI</span></div>
+            <h1>Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools.</h1>
+            <p class="hero-summary">AI Engineer designing, evaluating, and deploying Large Language Model (LLM) applications, Retrieval-Augmented Generation (RAG) pipelines, and multi-agent workflows. Builds cloud backend services deployed on AWS alongside native on-device AI applications for Apple devices. Pairs Langfuse tracing, LLM-as-a-Judge evaluation, and caching to deliver grounded, low-latency inference across production systems.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="../assets/cv/Satria_AI_Engineer_LLM.pdf" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download CV (PDF)</span></a>
+              <a class="btn" href="mailto:satriabaladewaharahap@gmail.com"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><polyline points="22,8 12,13 2,8"/></svg><span>Email Me</span></a>
+              <a class="btn" href="https://linkedin.com/in/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+              <a class="btn" href="https://github.com/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
+            </div>
+            <div class="stat-row"><div class="stat-card">  <div class="stat-head">    <span class="stat-icon gold"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>    <div class="stat-val">Sectors 2026</div>  </div>  <div class="stat-lbl">IDX AI Hackathon multi-agent build</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>    <div class="stat-val">3 Years</div>  </div>  <div class="stat-lbl">AI/ML experience across full-time &amp; internship roles</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>    <div class="stat-val">&lt; 8 min</div>  </div>  <div class="stat-lbl">On-device processing for 1-hour video</div></div></div>
+          </div>
+          <div class="portrait-frame">
+            <img src="../assets/media/satria_portrait.jpg" alt="Satria Baladewa Harahap" width="960" height="960">
+            <div class="portrait-meta">
+              <div class="portrait-line"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sidoarjo / Surabaya, Indonesia</span></div>
+              <div class="portrait-line sub"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Bachelor of Computer Science, UNESA</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Portfolio</span></div>
+          <div class="section-title-row">
+            <span class="sec-icon-badge"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+            <h2>LLM &amp; backend AI projects</h2>
+          </div>
+          <p>Applications built with Python, FastAPI, PostgreSQL, ChromaDB, LangGraph, AWS, and Apple Foundation Models.</p>
+        </div>
+        
+        <div class="tiles-grid">
+    <article class="project-tile reveal" role="button" tabindex="0" data-category="llm" data-open-modal="case-mira_ai" data-modal-title="MIRA AI: Market, Legal &amp; Sharia Intelligence Platform">
+      <div class="tile-thumb">  <img src="../assets/media/mira_ai_1.jpg" alt="MIRA AI: Market, Legal &amp; Sharia Intelligence Platform" width="1400" height="988" loading="lazy">  <span class="tile-play-badge"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Includes Demo</span></span></div>
+      <div class="tile-body">
+        <div class="tile-cat-row"><span class="tile-cat-badge cat-llm"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>LLM Project</span></span></div>
+        <div class="tile-tag">RAG &amp; AWS Cloud · With Metamorph (Jakarta)</div>
+        <h3 class="tile-title">MIRA AI: Market, Legal &amp; Sharia Intelligence Platform</h3>
+        <p class="tile-desc">Helps fintech companies research Indonesian financial regulations and Sharia compliance without digging through scattered legal documents.</p>
+        <div class="tile-metrics"><span class="tile-metric"><strong>AWS Cloud</strong>ECS, ECR, Bedrock, RDS &amp; S3</span><span class="tile-metric"><strong>RAG</strong>Source-grounded answers</span><span class="tile-metric"><strong>Langfuse + Judge</strong>Trace &amp; LLM-as-a-Judge evals</span></div>
+        <div class="tile-footer">
+          <span class="tile-cta"><span>View Details</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+    </article>
+    
+    <article class="project-tile reveal" role="button" tabindex="0" data-category="llm" data-open-modal="case-jobell" data-modal-title="JOBELL: On-Device Job Analysis &amp; Resume Tailoring">
+      <div class="tile-thumb">  <img src="../assets/media/jobell_mac.jpg" alt="JOBELL: On-Device Job Analysis &amp; Resume Tailoring" width="1600" height="1107" loading="lazy">  </div>
+      <div class="tile-body">
+        <div class="tile-cat-row"><span class="tile-cat-badge cat-llm"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>LLM Project</span></span></div>
+        <div class="tile-tag">Privacy-First &amp; Human-Centered AI · macOS &amp; iOS App</div>
+        <h3 class="tile-title">JOBELL: On-Device Job Analysis &amp; Resume Tailoring</h3>
+        <p class="tile-desc">Privacy-first, human-centered macOS and iOS app that runs completely offline, reading job postings from screenshots or links and proposing evidence-backed resume edits while keeping you in full control of every final change.</p>
+        <div class="tile-metrics"><span class="tile-metric"><strong>100% Offline</strong>Privacy-first, personal files never leave device</span><span class="tile-metric"><strong>Human-Centered</strong>User reviews &amp; approves every resume edit</span><span class="tile-metric"><strong>89.7-92.4%</strong>Requirement extraction precision</span></div>
+        <div class="tile-footer">
+          <span class="tile-cta"><span>View Details</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+    </article>
+    
+    <article class="project-tile reveal" role="button" tabindex="0" data-category="llm" data-open-modal="case-invelio" data-modal-title="INVELIO: Indonesian Stock Market Analyzer">
+      <div class="tile-thumb">  <img src="../assets/media/invelio_app.jpg" alt="INVELIO: Indonesian Stock Market Analyzer" width="1400" height="933" loading="lazy">  <span class="tile-play-badge"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Includes Demo</span></span></div>
+      <div class="tile-body">
+        <div class="tile-cat-row"><span class="tile-cat-badge cat-llm"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>LLM Project</span></span></div>
+        <div class="tile-tag">Multi-Agent AI · 2 Distinct Architectures (On-Device &amp; Sectors Hackathon)</div>
+        <h3 class="tile-title">INVELIO: Indonesian Stock Market Analyzer</h3>
+        <p class="tile-desc">Built in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026).</p>
+        <div class="tile-metrics"><span class="tile-metric"><strong>2 Architectures</strong>On-Device Model vs Cloud Gemini API</span><span class="tile-metric"><strong>2,000 -&gt; 290</strong>API calls cut via dual-layer cache</span><span class="tile-metric"><strong>FastAPI + SwiftUI</strong>Backend &amp; native iOS client</span></div>
+        <div class="tile-footer">
+          <span class="tile-cta"><span>View Details</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+    </article>
+    
+    <article class="project-tile reveal" role="button" tabindex="0" data-category="llm" data-open-modal="case-vireel" data-modal-title="VIREEL: AI-Powered Video Clipping App">
+      <div class="tile-thumb">  <img src="../assets/media/vireel_shorts.jpg" alt="VIREEL: AI-Powered Video Clipping App" width="1280" height="831" loading="lazy">  <span class="tile-play-badge"><svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Includes Demo</span></span></div>
+      <div class="tile-body">
+        <div class="tile-cat-row"><span class="tile-cat-badge cat-llm"><svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>LLM Project</span></span></div>
+        <div class="tile-tag">Audio, Video &amp; NLP · On-Device Apple App</div>
+        <h3 class="tile-title">VIREEL: AI-Powered Video Clipping App</h3>
+        <p class="tile-desc">Turns hour-long recordings into ranked short video clips on device so creators can pick strong moments quickly.</p>
+        <div class="tile-metrics"><span class="tile-metric"><strong>88.7%</strong>Transcription accuracy</span><span class="tile-metric"><strong>&lt; 8 min</strong>To process 1-hour video</span><span class="tile-metric"><strong>On-device</strong>MLX Whisper + Llama 3.2</span></div>
+        <div class="tile-footer">
+          <span class="tile-cta"><span>View Details</span><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+        </div>
+      </div>
+    </article>
+    </div>
+        
+    <template id="tpl-case-mira_ai">
+      <div class="case-detail">
+        <div class="case-top">
+          <div>
+            <div class="case-tag">RAG &amp; AWS Cloud · With Metamorph (Jakarta)</div>
+            <h3>MIRA AI: Market, Legal &amp; Sharia Intelligence Platform</h3>
+          </div>
+          
+        </div>
+        <p class="case-oneliner">Helps fintech companies research Indonesian financial regulations and Sharia compliance without digging through scattered legal documents.</p>
+        <div class="metric-strip"><div class="metric-pill"><strong>AWS Cloud</strong><span>ECS, ECR, Bedrock, RDS &amp; S3</span></div><div class="metric-pill"><strong>RAG</strong><span>Source-grounded answers</span></div><div class="metric-pill"><strong>Langfuse + Judge</strong><span>Trace &amp; LLM-as-a-Judge evals</span></div></div>
+        <div class="case-par">
+          <div class="par-col"><h4>Problem</h4><p>Local and global fintech teams entering Indonesia face complex OJK and Sharia rules where unsupported AI answers create compliance risk.</p></div>
+          <div class="par-col"><h4>What I Built</h4><p>Architected a Retrieval-Augmented Generation pipeline on AWS using ECS and ECR for services, Amazon Bedrock for LLM inference, RDS for PostgreSQL, and S3 for regulatory document storage, with source grounding and abstention guardrails. Evaluated retrieval and answer faithfulness in Langfuse and LLM-as-a-Judge checks.</p></div>
+          <div class="par-col"><h4>Outcome</h4><p>Delivered a practical regulatory research assistant in collaboration with Metamorph, a Jakarta-based consulting firm.</p></div>
+        </div>
+        
+        
+        <div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><video controls playsinline preload="metadata" poster="../assets/media/mira_ai_1.jpg"><source src="../assets/media/mira_ai_demo.mp4" type="video/mp4"></video></div><div class="media-cap"><span>MIRA AI walkthrough: regulatory Q&amp;A, verified OJK &amp; Sharia citations, and research export</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/mira_ai_1.jpg" alt="MIRA AI regulatory research workspace across desktop and mobile" width="1400" height="988" data-zoom="1" data-caption="MIRA AI regulatory research workspace across desktop and mobile" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>MIRA AI regulatory research workspace across desktop and mobile</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/mira_ai_2.jpg" alt="Regulation lookup filing verified OJK clauses directly into the research page" width="1400" height="988" data-zoom="1" data-caption="Regulation lookup filing verified OJK clauses directly into the research page" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Regulation lookup filing verified OJK clauses directly into the research page</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/mira_ai_3.jpg" alt="End-to-end research workflow with inline legal citations and PDF export" width="1400" height="988" data-zoom="1" data-caption="End-to-end research workflow with inline legal citations and PDF export" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>End-to-end research workflow with inline legal citations and PDF export</span></div></div></div></div>
+        <div class="tool-row"><span class="tool-pill">Python</span><span class="tool-pill">Retrieval-Augmented Generation (RAG)</span><span class="tool-pill">Validation Guardrails</span><span class="tool-pill">LLM Evaluation (Langfuse, LLM-as-a-Judge)</span><span class="tool-pill">AWS (ECS, ECR, Bedrock, RDS, S3)</span></div>
+      </div>
+    </template>
+    
+    <template id="tpl-case-jobell">
+      <div class="case-detail">
+        <div class="case-top">
+          <div>
+            <div class="case-tag">Privacy-First &amp; Human-Centered AI · macOS &amp; iOS App</div>
+            <h3>JOBELL: On-Device Job Analysis &amp; Resume Tailoring</h3>
+          </div>
+          <div class="case-links"><a class="case-link" href="https://github.com/sbharahap/jobell" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub Repo</span></a></div>
+        </div>
+        <p class="case-oneliner">Privacy-first, human-centered macOS and iOS app that runs completely offline, reading job postings from screenshots or links and proposing evidence-backed resume edits while keeping you in full control of every final change.</p>
+        <div class="metric-strip"><div class="metric-pill"><strong>100% Offline</strong><span>Privacy-first, personal files never leave device</span></div><div class="metric-pill"><strong>Human-Centered</strong><span>User reviews &amp; approves every resume edit</span></div><div class="metric-pill"><strong>89.7-92.4%</strong><span>Requirement extraction precision</span></div></div>
+        <div class="case-par">
+          <div class="par-col"><h4>Problem</h4><p>Tailoring resumes across dozens of job postings is slow, cloud AI tools raise privacy concerns with personal documents, and automated rewriters often alter wording or invent skills without letting the applicant stay in control.</p></div>
+          <div class="par-col"><h4>What I Built</h4><p>Built a privacy-first native macOS and iOS app in SwiftUI with SwiftData, CloudKit sync, Apple Foundation Models, Vision OCR, PDFKit, WidgetKit, App Intents, and Core Text. Designed around human-centered AI: every suggestion waits for explicit review and approval so the user retains full authority over their resume, backed by hybrid retrieval (BM25 + semantic embeddings) and deterministic evidence validation.</p></div>
+          <div class="par-col"><h4>Outcome</h4><p>Tested across 50 hand-labeled job screenshots and 77 skill judgements, reaching 89.7% to 92.4% extraction precision while keeping all personal data offline, blocking unsupported claims, and exporting ATS-safe single-column PDFs or LaTeX only when the user confirms.</p></div>
+        </div>
+        
+        
+        <div class="media-area"><div class="media-grid three-up"><div class="media-item media-wide"><div class="media-stage"><img src="../assets/media/jobell_mac.jpg" alt="macOS workspace: upload local source documents, pick a resume, and tailor per tracked posting" width="1600" height="1107" data-zoom="1" data-caption="macOS workspace: upload local source documents, pick a resume, and tailor per tracked posting" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>macOS workspace: upload local source documents, pick a resume, and tailor per tracked posting</span></div></div><div class="media-item media-wide"><div class="media-stage"><img src="../assets/media/jobell_mac_2.jpg" alt="macOS human-centered review screen: inspect why each suggestion helps, verify source citations, and accept, reject, or edit before export" width="1600" height="1039" data-zoom="1" data-caption="macOS human-centered review screen: inspect why each suggestion helps, verify source citations, and accept, reject, or edit before export" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>macOS human-centered review screen: inspect why each suggestion helps, verify source citations, and accept, reject, or edit before export</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/jobell_analysis.jpg" alt="iPhone posting analysis checking requirements against local documents" width="720" height="1565" data-zoom="1" data-caption="iPhone posting analysis checking requirements against local documents" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>iPhone posting analysis checking requirements against local documents</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/jobell_widget.jpg" alt="Interactive iOS Home Screen Widget powered by App Intents" width="720" height="1565" data-zoom="1" data-caption="Interactive iOS Home Screen Widget powered by App Intents" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Interactive iOS Home Screen Widget powered by App Intents</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/jobell_docs.jpg" alt="Local document ingestion with privacy-first offline storage" width="720" height="1565" data-zoom="1" data-caption="Local document ingestion with privacy-first offline storage" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Local document ingestion with privacy-first offline storage</span></div></div></div></div>
+        <div class="tool-row"><span class="tool-pill">Swift</span><span class="tool-pill">SwiftUI</span><span class="tool-pill">SwiftData</span><span class="tool-pill">CloudKit</span><span class="tool-pill">Apple Foundation Models</span><span class="tool-pill">Hybrid Search (BM25 + Embeddings)</span><span class="tool-pill">WidgetKit</span><span class="tool-pill">App Intents</span><span class="tool-pill">PDFKit</span><span class="tool-pill">Core Text</span><span class="tool-pill">Python</span></div>
+      </div>
+    </template>
+    
+    <template id="tpl-case-invelio">
+      <div class="case-detail">
+        <div class="case-top">
+          <div>
+            <div class="case-tag">Multi-Agent AI · 2 Distinct Architectures (On-Device &amp; Sectors Hackathon)</div>
+            <h3>INVELIO: Indonesian Stock Market Analyzer</h3>
+          </div>
+          <div class="case-links"><a class="case-link" href="https://github.com/viraftryn/Sectors-Hackathon" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub (Sectors Hackathon)</span></a><a class="case-link" href="https://github.com/sbharahap/INVELIO" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub (Offline)</span></a><a class="case-link" href="https://youtu.be/byrPK1equUQ" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube Teaser</span></a><a class="case-link" href="https://youtu.be/QfEIuxkaRyE" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube Judging Demo</span></a></div>
+        </div>
+        <p class="case-oneliner">Built in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026).</p>
+        <div class="metric-strip"><div class="metric-pill"><strong>2 Architectures</strong><span>On-Device Model vs Cloud Gemini API</span></div><div class="metric-pill"><strong>2,000 -&gt; 290</strong><span>API calls cut via dual-layer cache</span></div><div class="metric-pill"><strong>FastAPI + SwiftUI</strong><span>Backend &amp; native iOS client</span></div></div>
+        <div class="case-par">
+          <div class="par-col"><h4>Problem</h4><p>Retail investors spend hours switching between price charts, financial statements, foreign fund flows, and scattered news articles to evaluate Indonesian stocks (IDX).</p></div>
+          <div class="par-col"><h4>What I Built</h4><p>Designed two purpose-built architectures sharing the goal of explainable equity research: an on-device model stack powered by Qwen and ChromaDB, and a live hackathon stack integrating Sectors Financial API v2, Sectors MCP Server, Google Gemini API, and dual-layer caching.</p></div>
+          <div class="par-col"><h4>Outcome</h4><p>Delivered explainable IDX equity research, 5-pillar stock scoring, real-time volatility alerts, interactive AI chat, and backtested strategy analysis while cutting repeated API calls from around 2,000 to 290.</p></div>
+        </div>
+        <div class="editions-stack"><div class="edition-box">  <div class="edition-head">    <div>      <div class="edition-badge"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>Edition 1 · On-Device Model Architecture</span></div>      <h4>On-Device Model &amp; Backtesting Edition</h4>    </div>    <a class="case-link" href="https://github.com/sbharahap/INVELIO" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub (On-Device)</span></a>  </div>  <p class="edition-desc">Built to run equity analysis with an on-device model without relying on paid cloud LLM APIs. Combines a local Qwen model with ChromaDB vector retrieval over financial news and filings, PostgreSQL for historical IDX price and fundamental tables, and four coordinated LangGraph agents. Includes a 5-year IDX strategy backtesting pipeline benchmarked against IHSG.</p>  <div class="edition-stack"><span class="edition-chip">On-Device Qwen Model</span><span class="edition-chip">4 LangGraph Agents</span><span class="edition-chip">ChromaDB RAG</span><span class="edition-chip">PostgreSQL</span><span class="edition-chip">5-Year IDX Backtesting</span><span class="edition-chip">FastAPI</span></div>  <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/invelio_arch.jpg" alt="On-device edition: multi-agent RAG architecture and data flow" width="1400" height="787" style="max-height:380px;" data-zoom="1" data-caption="On-device edition: multi-agent RAG architecture and data flow" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>On-device edition: multi-agent RAG architecture and data flow</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/invelio_backtest.jpg" alt="On-device edition: 5-year IDX strategy backtesting vs IHSG benchmark" width="1400" height="813" style="max-height:380px;" data-zoom="1" data-caption="On-device edition: 5-year IDX strategy backtesting vs IHSG benchmark" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>On-device edition: 5-year IDX strategy backtesting vs IHSG benchmark</span></div></div></div></div></div><div class="edition-box edition-gold">  <div class="edition-head">    <div>      <div class="edition-badge"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><span>Edition 2 · Cloud Gemini API (Sectors Hackathon, Oct 2026)</span></div>      <h4>Sectors AI Hackathon Edition (Live Market API + MCP)</h4>    </div>    <a class="case-link" href="https://github.com/viraftryn/Sectors-Hackathon" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub (Sectors Hackathon)</span></a>  </div>  <p class="edition-desc">Re-architected for real-time IDX market intelligence using Sectors Financial API v2 and the Sectors MCP Server (by Supertype). Powered by Google Gemini API (with GPT-4o fallback) across five autonomous LangGraph agents: 5-Pillar Scoring, ReAct Chatbot with live SSE streaming, Volatility/Anomaly Alert, Market Intelligence, and Stock AI Insights, backed by dual-layer caching (In-Memory + Supabase PostgreSQL) that cut repeated API calls from around 2,000 to 290, plus a SwiftUI + Swift Charts iOS app.</p>  <div class="edition-stack"><span class="edition-chip">Google Gemini API</span><span class="edition-chip">Sectors API v2 &amp; MCP Server</span><span class="edition-chip">5 Autonomous LangGraph Agents</span><span class="edition-chip">SSE Streaming</span><span class="edition-chip">Supabase PostgreSQL</span><span class="edition-chip">SwiftUI + Swift Charts</span></div>  <div class="media-area"><div class="media-grid three-up"><div class="media-item"><div class="media-stage"><video controls playsinline preload="metadata" poster="../assets/media/invelio_app.jpg"><source src="../assets/media/invelio_demo.mp4" type="video/mp4"></video></div><div class="media-cap"><span>Hackathon edition: live SwiftUI iOS walkthrough (insights, portfolio &amp; AI chat)</span></div></div><div class="media-item">  <div class="media-stage yt-stage">    <div class="yt-frame">      <iframe src="https://www.youtube-nocookie.com/embed/QfEIuxkaRyE?rel=0"         title="Hackathon edition: official Judging Demo video (YouTube)" loading="lazy"         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"         allowfullscreen></iframe>    </div>  </div>  <div class="media-cap"><span>Hackathon edition: official Judging Demo video (YouTube)</span>    <a class="case-link" style="padding:3px 8px;font-size:11.5px;" href="https://youtu.be/QfEIuxkaRyE" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/invelio_sectors_flow.jpg" alt="Hackathon edition: 5-agent Gemini API, Sectors MCP Server &amp; dual-layer cache flow" width="1226" height="908" style="max-height:380px;" data-zoom="1" data-caption="Hackathon edition: 5-agent Gemini API, Sectors MCP Server &amp; dual-layer cache flow" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Hackathon edition: 5-agent Gemini API, Sectors MCP Server &amp; dual-layer cache flow</span></div></div></div></div></div></div>
+        
+        
+        <div class="tool-row"><span class="tool-pill">Python</span><span class="tool-pill">LangGraph</span><span class="tool-pill">Retrieval-Augmented Generation (RAG)</span><span class="tool-pill">FastAPI</span><span class="tool-pill">PostgreSQL</span><span class="tool-pill">ChromaDB</span><span class="tool-pill">SwiftUI</span></div>
+      </div>
+    </template>
+    
+    <template id="tpl-case-vireel">
+      <div class="case-detail">
+        <div class="case-top">
+          <div>
+            <div class="case-tag">Audio, Video &amp; NLP · On-Device Apple App</div>
+            <h3>VIREEL: AI-Powered Video Clipping App</h3>
+          </div>
+          <div class="case-links"><a class="case-link" href="https://github.com/angiebow/apple-tldw" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub Repo</span></a><a class="case-link" href="https://drive.google.com/file/d/1_yyx1PHOmW5ey5dCpcqH2jng5T6veRUg/view?usp=sharing" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Project Overview</span></a></div>
+        </div>
+        <p class="case-oneliner">Turns hour-long recordings into ranked short video clips on device so creators can pick strong moments quickly.</p>
+        <div class="metric-strip"><div class="metric-pill"><strong>88.7%</strong><span>Transcription accuracy</span></div><div class="metric-pill"><strong>&lt; 8 min</strong><span>To process 1-hour video</span></div><div class="metric-pill"><strong>On-device</strong><span>MLX Whisper + Llama 3.2</span></div></div>
+        <div class="case-par">
+          <div class="par-col"><h4>Problem</h4><p>Short-form video clipping has become a major social media trend, turning long podcasts, speeches, and interviews from public figures into punchy clips that capture memorable quotes and key moments for viral reach. Manually watching hour-long recordings to find and edit those moments takes hours.</p></div>
+          <div class="par-col"><h4>What I Built</h4><p>Engineered a local processing pipeline combining MLX Whisper speech-to-text, Llama 3.2 summarization, and BERT ranking models behind a FastAPI backend and native Swift interface.</p></div>
+          <div class="par-col"><h4>Outcome</h4><p>Measured 88.7% transcription accuracy (11.3% WER) and profiled each stage so a 1-hour recording finishes processing in under 8 minutes locally.</p></div>
+        </div>
+        
+        
+        <div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><video controls playsinline preload="metadata" poster="../assets/media/vireel_shorts.jpg"><source src="../assets/media/vireel_demo.mp4" type="video/mp4"></video></div><div class="media-cap"><span>VIREEL app walkthrough: automatic transcription, ranked shorts &amp; timeline editor</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/vireel_shorts.jpg" alt="Generated transcript, summary, and ranked short clip candidates" width="1280" height="831" data-zoom="1" data-caption="Generated transcript, summary, and ranked short clip candidates" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Generated transcript, summary, and ranked short clip candidates</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/vireel_editor.jpg" alt="Built-in short-form timeline editor and vertical preview" width="1280" height="831" data-zoom="1" data-caption="Built-in short-form timeline editor and vertical preview" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Built-in short-form timeline editor and vertical preview</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/vireel_arch.jpg" alt="End-to-end on-device audio, transcription, and clip scoring architecture" width="1400" height="788" data-zoom="1" data-caption="End-to-end on-device audio, transcription, and clip scoring architecture" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>End-to-end on-device audio, transcription, and clip scoring architecture</span></div></div></div></div>
+        <div class="tool-row"><span class="tool-pill">Python</span><span class="tool-pill">Swift</span><span class="tool-pill">FastAPI</span><span class="tool-pill">MLX</span><span class="tool-pill">Whisper</span><span class="tool-pill">BERT</span><span class="tool-pill">Hugging Face</span></div>
+      </div>
+    </template>
+    
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Background</span></div>
+          <div class="section-title-row">
+            <span class="sec-icon-badge"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <h2>Work experience</h2>
+          </div>
+        </div>
+        <div class="exp-list"><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer</div><div class="exp-date">Apr 2026 - Dec 2026</div></div><div class="exp-org">Apple Institute for AIML @ UC, Surabaya</div><ul><li>Engineered LLM, RAG, and multi-agent systems end to end, from document ingestion and vector retrieval to FastAPI services on AWS and native iOS/macOS apps built with SwiftUI, Core AI, Apple Foundation Models, MLX, CloudKit, SwiftData, and App Intents.</li><li>Evaluated prompts and retrieval quality using Langfuse traces, LLM-as-a-Judge checks, and validation guardrails, while profiling per-stage latency and caching to keep responses fast under resource constraints.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer Intern</div><div class="exp-date">Mar 2025 - Aug 2025</div></div><div class="exp-org">Apple Developer Academy @ Binus, Tangerang</div><ul><li>Partnered with Unilever Indonesia to test, refine, and strengthen an industrial PPE YOLO detection model through custom factory data curation and class balancing, raising mAP@50 from 78% to 92% across 16 live factory points in Surabaya.</li><li>Iterated on model reliability and mobile alert workflows from plant feedback while shaping product growth and monetization strategy.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">iOS Developer Intern</div><div class="exp-date">Mar 2024 - Dec 2024</div></div><div class="exp-org">Apple Developer Academy @ UC, Surabaya</div><ul><li>Built iOS applications using SwiftUI, SwiftData, and AVFoundation, integrating on-device Core ML and Python AI models across team projects from dataset preparation through mobile deployment.</li><li>Selected for Best Final Project at Apple Developer Academy @ UC 2024 (Top 3 applications in Indonesia).</li></ul></div></div>
+      </div>
+    </section>
+
+    
+        <section id="publications" class="section">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-kicker gold"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span>Research &amp; Competition</span></div>
+              <div class="section-title-row">
+                <span class="sec-icon-badge gold"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>
+                <h2>Publications &amp; Hackathon</h2>
+              </div>
+            </div>
+            <div class="two-col"><div class="info-card highlight-gold reveal">  <div class="info-head-row">    <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div>      <div class="info-meta gold">ICICyTA 2026 (Best Presenter) &middot; Dec 2026 <a class="case-link" style="padding:3px 9px;font-size:12px;" href="https://telkomuniversityofficial-my.sharepoint.com/:b:/r/personal/humic_telkomuniversity_ac_id/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fhumic%5Ftelkomuniversity%5Fac%5Fid%2FDocuments%2FICICyTA%202026%2FAsset%20Media%2FSertifikat%2FBest%20presenter%2FAmelia%20Citra%20Dewi%2C%20Regina%20Celine%20Adiwinata%2C%20Satria%20Baladewa%20Harahap%2Epdf&amp;parent=%2Fpersonal%2Fhumic%5Ftelkomuniversity%5Fac%5Fid%2FDocuments%2FICICyTA%202026%2FAsset%20Media%2FSertifikat%2FBest%20presenter&amp;share=cQr1uVPo8onHQILK53RxshE0EgUDabqon7rOoImKbc8jWQX0XQ" target="_blank" rel="noopener">Certificate <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>      <h3>On-Device Bacterial Colony Counting Using Deep Learning-Based Detection and Segmentation</h3>    </div>  </div>  <p>Presented at the 6th International Conference on Intelligent Cybernetics Technology &amp; Applications; in process for IEEE Xplore and Scopus indexing (98.1% mAP@50 with YOLO11s).</p>  <div style="margin-top:16px;"><div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/icicyta_stage.jpg" alt="Presenting On-Device Bacterial Colony Counting onstage at ICICyTA 2026" width="1400" height="643" style="max-height:260px;" data-zoom="1" data-caption="Presenting On-Device Bacterial Colony Counting onstage at ICICyTA 2026" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Presenting On-Device Bacterial Colony Counting onstage at ICICyTA 2026</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_icicyta.jpg" alt="Official Best Presenter Certificate, ICICyTA 2026" width="1400" height="969" style="max-height:260px;" data-zoom="1" data-caption="Official Best Presenter Certificate, ICICyTA 2026" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Official Best Presenter Certificate, ICICyTA 2026</span></div></div></div></div></div></div><div class="info-card reveal">  <div class="info-head-row">    <span class="info-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>    <div>      <div class="info-meta">ICOIACT 2024 (IEEE Xplore &amp; Scopus) &middot; Nov 2024 <a class="case-link" style="padding:3px 9px;font-size:12px;" href="https://ieeexplore.ieee.org/abstract/document/10913405/" target="_blank" rel="noopener">Paper <svg class="ic" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a></div>      <h3>Optimizing ANN Architecture for Classifying Student Stress Levels</h3>    </div>  </div>  <p>Presented at the 7th International Conference on Information and Communications Technology (ICOIACT 2024), JAIST, Japan. Published in IEEE Xplore and indexed in Scopus; reached 97% accuracy across optimizer and hyperparameter experiments.</p>  <div style="margin-top:16px;"><div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_icoiact.jpg" alt="Official Author Certificate, 7th ICOIACT 2024 (JAIST, Japan)" width="1400" height="988" style="max-height:260px;" data-zoom="1" data-caption="Official Author Certificate, 7th ICOIACT 2024 (JAIST, Japan)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Official Author Certificate, 7th ICOIACT 2024 (JAIST, Japan)</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/ieee_paper.jpg" alt="Published paper indexed on IEEE Xplore and Scopus" width="1067" height="716" style="max-height:260px;" data-zoom="1" data-caption="Published paper indexed on IEEE Xplore and Scopus" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Published paper indexed on IEEE Xplore and Scopus</span></div></div></div></div></div></div></div>
+            <div class="info-card highlight-gold reveal" style="margin-top:20px;">  <div class="case-top" style="margin-bottom:10px;">    <div class="info-head-row" style="margin-bottom:0;">      <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>      <div>        <div class="info-meta gold">AI Hackathon · October 2026</div>        <h3>Sectors AI Hackathon 2026: Autonomous IDX Stock Analysis</h3>      </div>    </div>    <div class="case-links"><a class="case-link" href="https://github.com/viraftryn/Sectors-Hackathon" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>Hackathon Repo</span></a></div>  </div>  <p>Built the Hackathon edition of INVELIO on top of Sectors Financial API v2 and the Sectors MCP Server (by Supertype), combining five LangGraph autonomous agents, Google Gemini API, FastAPI, Supabase PostgreSQL, and a SwiftUI iOS client for Indonesian Stock Exchange (IDX) research, scoring, and volatility alerts.</p>  <div class="yt-grid"><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/byrPK1equUQ?rel=0"       title="INVELIO Promotional Teaser (Sectors AI Hackathon 2026)" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>INVELIO Promotional Teaser (Sectors AI Hackathon 2026)</span>    <a href="https://youtu.be/byrPK1equUQ" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/QfEIuxkaRyE?rel=0"       title="INVELIO Judging Demo Walkthrough (Sectors AI Hackathon 2026)" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>INVELIO Judging Demo Walkthrough (Sectors AI Hackathon 2026)</span>    <a href="https://youtu.be/QfEIuxkaRyE" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div></div></div>
+          </div>
+        </section>
+        
+
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg><span>Capabilities</span></div>
+          <div class="section-title-row">
+            <span class="sec-icon-badge"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg></span>
+            <h2>Skills &amp; tools</h2>
+          </div>
+        </div>
+        <div class="skills-grid"><div class="skill-box reveal">  <div class="skill-box-head"><span class="skill-ic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><h3>Languages</h3></div>  <div class="tool-row"><span class="tool-pill">Python</span><span class="tool-pill">SQL</span><span class="tool-pill">Swift</span><span class="tool-pill">C++</span><span class="tool-pill">JavaScript</span></div></div><div class="skill-box reveal">  <div class="skill-box-head"><span class="skill-ic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg></span><h3>LLM &amp; Agentic AI</h3></div>  <div class="tool-row"><span class="tool-pill">LangGraph</span><span class="tool-pill">LangChain</span><span class="tool-pill">Retrieval-Augmented Generation (RAG)</span><span class="tool-pill">Hybrid Search (BM25 + Embeddings)</span><span class="tool-pill">Prompt Engineering</span><span class="tool-pill">Validation Guardrails</span><span class="tool-pill">LLM Evaluation (Langfuse, LLM-as-a-Judge)</span><span class="tool-pill">Model Benchmarking</span><span class="tool-pill">n8n</span></div></div><div class="skill-box reveal">  <div class="skill-box-head"><span class="skill-ic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></span><h3>Backend, Cloud &amp; Apple</h3></div>  <div class="tool-row"><span class="tool-pill">FastAPI</span><span class="tool-pill">REST APIs</span><span class="tool-pill">PostgreSQL</span><span class="tool-pill">ChromaDB</span><span class="tool-pill">Docker</span><span class="tool-pill">AWS (ECS, ECR, Bedrock, RDS, S3)</span><span class="tool-pill">SwiftUI</span><span class="tool-pill">SwiftData</span><span class="tool-pill">CloudKit</span><span class="tool-pill">Core AI</span><span class="tool-pill">Core ML</span><span class="tool-pill">Apple Foundation Models</span><span class="tool-pill">MLX</span><span class="tool-pill">App Intents</span><span class="tool-pill">WidgetKit</span><span class="tool-pill">Git / GitHub</span></div></div><div class="skill-box reveal">  <div class="skill-box-head"><span class="skill-ic"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg></span><h3>ML &amp; Data</h3></div>  <div class="tool-row"><span class="tool-pill">PyTorch</span><span class="tool-pill">TensorFlow</span><span class="tool-pill">Hugging Face</span><span class="tool-pill">BERT</span><span class="tool-pill">Whisper</span><span class="tool-pill">Scikit-learn</span><span class="tool-pill">Pandas</span><span class="tool-pill">NumPy</span><span class="tool-pill">XGBoost</span><span class="tool-pill">LightGBM</span><span class="tool-pill">CatBoost</span></div></div></div>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><span>Credentials</span></div>
+          <div class="section-title-row">
+            <span class="sec-icon-badge"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <h2>Education &amp; certifications</h2>
+          </div>
+        </div>
+        <div class="two-col"><div class="info-card reveal">  <div class="info-head-row" style="margin-bottom:4px;">    <span class="info-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>    <div>      <div class="info-meta">2020 - 2024</div>      <h3>Bachelor of Computer Science</h3>    </div>  </div>  <p style="padding-left:48px;">Universitas Negeri Surabaya, GPA: 3.86/4.00</p></div><div class="info-card reveal">  <div class="info-head-row" style="margin-bottom:4px;">    <span class="info-icon"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>    <div>      <div class="info-meta">Aug 2023 - Jan 2024</div>      <h3>Machine Learning Engineer Bootcamp</h3>    </div>  </div>  <p style="padding-left:48px;">Bangkit Academy by Google</p></div></div>
+        <h3 class="sub-heading"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span>Verified Certifications</span></h3><ul class="cert-list"><li class="cert-item reveal">  <span class="cert-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>  <div class="cert-body">    <strong>TensorFlow Developer Certificate</strong>    <span>TensorFlow &middot;       <a href="https://www.credential.net/7d10d963-2125-466a-9e95-882f40569602" target="_blank" rel="noopener">Verify <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>    </span>  </div></li><li class="cert-item reveal">  <span class="cert-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>  <div class="cert-body">    <strong>Machine Learning Specialization</strong>    <span>Stanford University x Coursera &middot;       <a href="https://www.coursera.org/account/accomplishments/specialization/FAJXTNT2MH3R" target="_blank" rel="noopener">Verify <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>    </span>  </div></li><li class="cert-item reveal">  <span class="cert-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>  <div class="cert-body">    <strong>DeepLearning.AI TensorFlow Developer</strong>    <span>Coursera x DeepLearning.AI &middot;       <a href="https://www.coursera.org/account/accomplishments/professional-cert/XRD3VLVQAGB2" target="_blank" rel="noopener">Verify <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>    </span>  </div></li><li class="cert-item reveal">  <span class="cert-badge"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>  <div class="cert-body">    <strong>Duolingo English Test (DET): 115 (IELTS 6.0 equivalent)</strong>    <span>Duolingo &middot;       <a href="https://drive.google.com/file/d/1M7p4BPwAAgSFQtpIijcffJXlK17AfGoA/view?usp=sharing" target="_blank" rel="noopener">Verify <svg class="ic" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>    </span>  </div></li></ul>
+      </div>
+    </section>
+
+    
+        <section id="awards" class="section">
+          <div class="container">
+            <div class="section-head">
+              <div class="section-kicker gold"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg><span>Achievements</span></div>
+              <div class="section-title-row">
+                <span class="sec-icon-badge gold"><svg class="ic" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span>
+                <h2>National Competition Achievements</h2>
+              </div>
+              <p>Verified national-level Olympiad medals across Indonesia in Mathematics, Informatics, and English.</p>
+            </div>
+            <div class="two-col"><div class="info-card highlight-gold reveal">  <div class="info-head-row">    <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div>      <div class="info-meta gold">BIMAGE Competition · National Level · OASE Edukasi · Mar 2022</div>      <h3>Gold Medal · National Mathematics Competition</h3>    </div>  </div>  <div style="margin-top:12px;"><div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_gold_math.jpg" alt="Gold Medal Certificate in Mathematics (National Level, BIMAGE Competition)" width="1400" height="990" style="max-height:280px;" data-zoom="1" data-caption="Gold Medal Certificate in Mathematics (National Level, BIMAGE Competition)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Gold Medal Certificate in Mathematics (National Level, BIMAGE Competition)</span></div></div></div></div></div></div><div class="info-card highlight-gold reveal">  <div class="info-head-row">    <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div>      <div class="info-meta gold">FOHKN Olympiad · National Level · OASE Edukasi · May 2022</div>      <h3>Silver Medal · National Informatics Olympiad</h3>    </div>  </div>  <div style="margin-top:12px;"><div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_silver_informatics.jpg" alt="Silver Medal Certificate in Informatics (National Level, FOHKN Olympiad)" width="1400" height="990" style="max-height:280px;" data-zoom="1" data-caption="Silver Medal Certificate in Informatics (National Level, FOHKN Olympiad)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Silver Medal Certificate in Informatics (National Level, FOHKN Olympiad)</span></div></div></div></div></div></div><div class="info-card highlight-gold reveal">  <div class="info-head-row">    <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div>      <div class="info-meta gold">FOHKN Olympiad · National Level · OASE Edukasi · May 2022</div>      <h3>Bronze Medal · National Mathematics Olympiad</h3>    </div>  </div>  <div style="margin-top:12px;"><div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_bronze_math.jpg" alt="Bronze Medal Certificate in Mathematics (National Level, FOHKN Olympiad)" width="1400" height="989" style="max-height:280px;" data-zoom="1" data-caption="Bronze Medal Certificate in Mathematics (National Level, FOHKN Olympiad)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Bronze Medal Certificate in Mathematics (National Level, FOHKN Olympiad)</span></div></div></div></div></div></div><div class="info-card highlight-gold reveal">  <div class="info-head-row">    <span class="info-icon gold"><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div>      <div class="info-meta gold">FOHKN Olympiad · National Level · OASE Edukasi · May 2022</div>      <h3>Bronze Medal · National English Olympiad</h3>    </div>  </div>  <div style="margin-top:12px;"><div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><img src="../assets/media/cert_bronze_english.jpg" alt="Bronze Medal Certificate in English (National Level, FOHKN Olympiad)" width="1400" height="989" style="max-height:280px;" data-zoom="1" data-caption="Bronze Medal Certificate in English (National Level, FOHKN Olympiad)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Bronze Medal Certificate in English (National Level, FOHKN Olympiad)</span></div></div></div></div></div></div></div>
+          </div>
+        </section>
+        
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-box reveal">
+          <div>
+            <h2>Get in touch</h2>
+            <p>Based in Sidoarjo / Surabaya, East Java. Open to full-time, remote, and hybrid roles.</p>
+          </div>
+          <div class="actions" style="margin-bottom:0;">
+            <a class="btn btn-primary" href="mailto:satriabaladewaharahap@gmail.com"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>satriabaladewaharahap@gmail.com</span></a>
+            <a class="btn" href="https://linkedin.com/in/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+            <a class="btn" href="https://github.com/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <div class="container">&copy; 2026 Satria Baladewa Harahap</div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title">
+    <div class="project-modal-dialog">
+      <div class="project-modal-bar">
+        <div id="project-modal-title" class="project-modal-bar-title">Project Details</div>
+        <button id="project-modal-close" class="modal-close-btn" type="button"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>Close (Esc)</span></button>
+      </div>
+      <div id="project-modal-scroll" class="project-modal-scroll">
+        <div id="project-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+    <button id="lightbox-close" class="lightbox-close" type="button">Close (Esc)</button>
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+  </div>
+
+  <script>(function() {
+  // 1. Theme toggle (defaults to dark, persists user choice)
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('satria-theme'); } catch (e) {}
+  if (saved === 'light' || saved === 'dark') {
+    root.setAttribute('data-theme', saved);
+  }
+  var toggleBtn = document.getElementById('theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('satria-theme', next); } catch (e) {}
+    });
+  }
+
+  // 2. Lightbox zoom (works on both page images & images inside Project Detail Modal)
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightbox-img');
+  var lbCap = document.getElementById('lightbox-cap');
+  function bindZoom(scope) {
+    if (!lb) return;
+    (scope || document).querySelectorAll('[data-zoom]').forEach(function(img) {
+      if (img.dataset.zoomBound) return;
+      img.dataset.zoomBound = '1';
+      img.addEventListener('click', function(e) {
+        e.stopPropagation();
+        lbImg.src = img.getAttribute('src');
+        lbImg.alt = img.getAttribute('alt') || '';
+        lbCap.textContent = img.getAttribute('data-caption') || '';
+        lb.classList.add('open');
+      });
+    });
+  }
+  function closeLb() { if (lb) lb.classList.remove('open'); }
+  if (lb) {
+    bindZoom(document);
+    document.getElementById('lightbox-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+  }
+
+  // 3. Interactive Project Detail Modal (Tiles Gallery)
+  var pModal = document.getElementById('project-modal');
+  var pBody = document.getElementById('project-modal-body');
+  var pTitle = document.getElementById('project-modal-title');
+  var pScroll = document.getElementById('project-modal-scroll');
+  function openProjectModal(caseId, titleText) {
+    var tpl = document.getElementById('tpl-' + caseId);
+    if (!tpl || !pModal || !pBody) return;
+    pBody.innerHTML = '';
+    pBody.appendChild(tpl.content.cloneNode(true));
+    if (pTitle) pTitle.textContent = titleText || 'Project Details';
+    pModal.classList.add('open');
+    document.body.classList.add('modal-open');
+    if (pScroll) pScroll.scrollTop = 0;
+    bindZoom(pBody);
+  }
+  function closeProjectModal() {
+    if (!pModal || !pBody) return;
+    pModal.classList.remove('open');
+    document.body.classList.remove('modal-open');
+    // Clearing modal body immediately stops any playing video or YouTube iframe
+    pBody.innerHTML = '';
+  }
+  document.querySelectorAll('[data-open-modal]').forEach(function(tile) {
+    var cid = tile.getAttribute('data-open-modal');
+    var ttl = tile.getAttribute('data-modal-title') || '';
+    tile.addEventListener('click', function() { openProjectModal(cid, ttl); });
+    tile.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectModal(cid, ttl);
+      }
+    });
+  });
+  var closeModalBtn = document.getElementById('project-modal-close');
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+  if (pModal) {
+    pModal.addEventListener('click', function(e) { if (e.target === pModal) closeProjectModal(); });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (lb && lb.classList.contains('open')) {
+        closeLb();
+      } else if (pModal && pModal.classList.contains('open')) {
+        closeProjectModal();
+      }
+    }
+  });
+
+  // 4. Category Filter Bar for Project Tiles
+  var filterBtns = document.querySelectorAll('[data-filter]');
+  if (filterBtns.length) {
+    var tiles = document.querySelectorAll('.project-tile[data-category]');
+    filterBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cat = btn.getAttribute('data-filter');
+        filterBtns.forEach(function(b) {
+          var isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+        tiles.forEach(function(tile) {
+          var show = (cat === 'all') || (tile.getAttribute('data-category') === cat);
+          tile.classList.toggle('is-hidden', !show);
+          if (show) tile.classList.add('in-view');
+        });
+      });
+    });
+  }
+
+  // 5. Subtle scroll reveal (progressive enhancement)
+  if ('IntersectionObserver' in window) {
+    document.body.classList.add('js-ready');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          obs.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+  }
+})();</script>
+</body>
+</html>

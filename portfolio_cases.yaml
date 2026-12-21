@@ -1,0 +1,651 @@
+# Visual Case Studies & Track Definitions for Portfolio Web
+# Reads verified summaries, skills, experiences, publications, and certifications from ../cv_system/pool.yaml.
+
+tracks:
+  full:
+    route: ""
+    preset: "full"
+    role_badge: "AI Engineer · LLM & Computer Vision"
+    headline: "Building LLM pipelines and computer vision systems that run in production."
+    cv_pdf: "Satria_AI_Engineer_Full.pdf"
+    work_heading: "Selected projects"
+    work_intro: "End-to-end AI systems spanning RAG, multi-agent apps, industrial computer vision, and on-device Apple software."
+    stats:
+      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "9 AI Projects", label: "Cloud AWS, industrial CCTV & on-device Apple apps", icon: "layers"}
+      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)", icon: "award"}
+    cases: [mira_ai, jobell, invelio, vireel, agarscope, optense, gocart, virtuka, dewafx]
+    show_publications: true
+    show_hackathon: true
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  llm:
+    route: "llm"
+    preset: "llm"
+    role_badge: "AI Engineer · LLM, RAG & Agentic AI"
+    headline: "Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools."
+    cv_pdf: "Satria_AI_Engineer_LLM.pdf"
+    work_heading: "LLM & backend AI projects"
+    work_intro: "Applications built with Python, FastAPI, PostgreSQL, ChromaDB, LangGraph, AWS, and Apple Foundation Models."
+    stats:
+      - {value: "Sectors 2026", label: "IDX AI Hackathon multi-agent build", icon: "trophy"}
+      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "< 8 min", label: "On-device processing for 1-hour video", icon: "clock"}
+    cases: [mira_ai, jobell, invelio, vireel]
+    show_publications: true
+    show_hackathon: true
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  cv:
+    route: "cv"
+    preset: "cv"
+    role_badge: "AI/ML Engineer · Computer Vision"
+    headline: "From dataset curation and labeling to factory CCTV and on-device vision."
+    cv_pdf: "Satria_AI_Engineer_Computer_Vision.pdf"
+    work_heading: "Computer vision projects"
+    work_intro: "Object detection, segmentation, multi-object tracking, and classification built in Python, PyTorch, OpenCV, TensorFlow, and Core ML."
+    stats:
+      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% accuracy)", icon: "shield"}
+      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)", icon: "award"}
+    cases: [optense, agarscope, gocart, virtuka]
+    show_publications: true
+    show_hackathon: false
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  mt_tech:
+    route: "mt-tech"
+    preset: "mt_tech"
+    role_badge: "Management Trainee · Technology & Operations"
+    headline: "Turning operational challenges into working products with business and engineering teams."
+    cv_pdf: "Satria_MT_Tech.pdf"
+    work_heading: "Selected impact highlights"
+    work_intro: "Real outcomes delivered alongside enterprise stakeholders, designers, and researchers."
+    stats:
+      - {value: "16 Factory Zones", label: "Unilever safety compliance monitoring, Surabaya", icon: "shield"}
+      - {value: "Top 3", label: "Best Final Project, Apple Developer Academy Indonesia", icon: "award"}
+      - {value: "92%", label: "Safety equipment detection accuracy", icon: "check"}
+    cases: [mt_unilever_rollout, mt_partner_delivery]
+    show_publications: false
+    show_hackathon: false
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  mt_commercial:
+    route: "mt-commercial"
+    preset: "mt_commercial"
+    role_badge: "Management Trainee · Commercial & Marketing"
+    headline: "Growing digital audiences and running data-backed ad campaigns."
+    cv_pdf: "Satria_MT_Commercial.pdf"
+    work_heading: "Selected commercial highlights"
+    work_intro: "Audience growth, daily content operations, and performance marketing backed by clear reporting."
+    stats:
+      - {value: "190K & 175K", label: "TikTok (+375%) & Instagram (+600%) followers", icon: "trending"}
+      - {value: "-75% CPR", label: "Meta Ads Cost Per Result cut (+73% leads)", icon: "chart"}
+      - {value: "6 months", label: "Consecutive Best Employee awards", icon: "award"}
+    cases: [bitorex_growth, lentera_ads]
+    show_publications: false
+    show_hackathon: false
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  general:
+    route: "general"
+    preset: "general"
+    role_badge: "Technology Product & Digital Growth"
+    headline: "Connecting software delivery, data analysis, and digital marketing growth."
+    cv_pdf: "Satria_General.pdf"
+    work_heading: "Selected highlights"
+    work_intro: "A cross-functional view covering industrial software rollout, audience growth, and paid performance campaigns."
+    stats:
+      - {value: "190K & 175K", label: "TikTok & Instagram followers grown at Bitorex", icon: "trending"}
+      - {value: "-75% CPR", label: "Meta Ads Cost Per Result cut (+73% leads)", icon: "chart"}
+      - {value: "16 Factory Zones", label: "Unilever safety compliance monitoring (Top 3 Academy)", icon: "shield"}
+    cases: [mt_unilever_rollout, bitorex_growth, mt_partner_delivery, lentera_ads]
+    show_publications: false
+    show_hackathon: true
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+  socmed:
+    route: "marketing"
+    preset: "socmed"
+    role_badge: "Social Media Specialist & Digital Marketer"
+    headline: "Scaling organic channels and paid campaigns through creative testing and analytics."
+    cv_pdf: "Satria_Social_Media_Digital_Marketing.pdf"
+    work_heading: "Marketing & content highlights"
+    work_intro: "Organic audience growth on TikTok and Instagram, Meta and Google Ads management, and AI-assisted content workflows."
+    stats:
+      - {value: "40K -> 190K", label: "TikTok follower growth (+375%)", icon: "trending"}
+      - {value: "25K -> 175K", label: "Instagram follower growth (+600%)", icon: "trending"}
+      - {value: "-75% CPR", label: "Meta Ads cost cut (+73% lead volume)", icon: "chart"}
+    cases: [bitorex_growth, lentera_ads, vireel_creator]
+    show_publications: false
+    show_hackathon: false
+    show_certifications: true
+
+  tutor_coding:
+    route: "tutor-coding"
+    preset: "tutor_coding"
+    role_badge: "Coding & AI Tutor · Junior & Senior High School"
+    headline: "Teaching junior and senior high school students to code and understand AI step by step."
+    cv_pdf: "Satria_Tutor_Coding_AI.pdf"
+    work_heading: "Coding, AI & STEM teaching demos"
+    work_intro: "Recorded live coding classes at Les Koding Indonesia alongside my math and STEM teaching portfolio for junior and senior high school learners."
+    stats:
+      - {value: "Live Classes", label: "Les Koding Indonesia · Multi-level cohorts", icon: "code"}
+      - {value: "Silver & Gold", label: "National Informatics & Math medals", icon: "award"}
+      - {value: "1,441+", label: "Step-by-step STEM & math explanations", icon: "book"}
+    cases: [tutor_coding_ai, tutor_math_utbk, tutor_zenius_colearn]
+    show_publications: false
+    show_hackathon: false
+    awards_key: "awards_gallery_coding"
+    show_certifications: true
+
+  tutor_math:
+    route: "tutor-math"
+    preset: "tutor_math"
+    role_badge: "Mathematics Tutor · Junior & Senior High School, UTBK"
+    headline: "Helping junior and senior high school students master Mathematics and UTBK problem solving."
+    cv_pdf: "Satria_Tutor_Math.pdf"
+    work_heading: "Mathematics lessons & teaching demos"
+    work_intro: "UTBK Quantitative Reasoning lessons, 1,441 written LaTeX solutions, handwritten video explanations, and live online classes."
+    stats:
+      - {value: "1,441+", label: "LaTeX math solutions authored at Zenius", icon: "book"}
+      - {value: "16 Chapters", label: "Senior high school UTBK HOTS video lessons", icon: "gradcap"}
+      - {value: "Gold & Bronze", label: "National Mathematics Olympiad medals", icon: "award"}
+    cases: [tutor_math_utbk, tutor_zenius_colearn, tutor_live_teaching]
+    show_publications: false
+    show_hackathon: false
+    awards_key: "awards_gallery_math"
+    show_certifications: true
+
+awards_gallery_coding:
+  kicker: "Achievements & Awards"
+  title: "National Olympiad Medals & AI Research Awards"
+  intro: "Verified national-level competition certificates across Indonesia in Informatics, Mathematics, and English, alongside international AI conference recognition."
+  items:
+    - title: "Silver Medal · National Informatics Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_silver_informatics.jpg"
+      caption: "Silver Medal Certificate in Informatics (National Level, FOHKN Olympiad)"
+    - title: "Gold Medal · National Mathematics Competition"
+      meta: "BIMAGE Competition · National Level · OASE Edukasi · Mar 2022"
+      file: "cert_gold_math.jpg"
+      caption: "Gold Medal Certificate in Mathematics (National Level, BIMAGE Competition)"
+    - title: "Best Presenter · ICICyTA 2026"
+      meta: "6th International Conference on Intelligent Cybernetics · Dec 2026"
+      file: "cert_icicyta.jpg"
+      caption: "Best Presenter Certificate at ICICyTA 2026 for Deep Learning Colony Counting research"
+    - title: "Bronze Medal · National Mathematics Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_bronze_math.jpg"
+      caption: "Bronze Medal Certificate in Mathematics (National Level, FOHKN Olympiad)"
+    - title: "Bronze Medal · National English Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_bronze_english.jpg"
+      caption: "Bronze Medal Certificate in English (National Level, FOHKN Olympiad)"
+
+awards_gallery_math:
+  kicker: "Achievements"
+  title: "National Competition Achievements"
+  intro: "Verified national-level Olympiad medals across Indonesia in Mathematics, Informatics, and English."
+  items:
+    - title: "Gold Medal · National Mathematics Competition"
+      meta: "BIMAGE Competition · National Level · OASE Edukasi · Mar 2022"
+      file: "cert_gold_math.jpg"
+      caption: "Gold Medal Certificate in Mathematics (National Level, BIMAGE Competition)"
+    - title: "Silver Medal · National Informatics Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_silver_informatics.jpg"
+      caption: "Silver Medal Certificate in Informatics (National Level, FOHKN Olympiad)"
+    - title: "Bronze Medal · National Mathematics Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_bronze_math.jpg"
+      caption: "Bronze Medal Certificate in Mathematics (National Level, FOHKN Olympiad)"
+    - title: "Bronze Medal · National English Olympiad"
+      meta: "FOHKN Olympiad · National Level · OASE Edukasi · May 2022"
+      file: "cert_bronze_english.jpg"
+      caption: "Bronze Medal Certificate in English (National Level, FOHKN Olympiad)"
+
+hackathon_card:
+  badge: "AI Hackathon · October 2026"
+  title: "Sectors AI Hackathon 2026: Autonomous IDX Stock Analysis"
+  description: "Built the Hackathon edition of INVELIO on top of Sectors Financial API v2 and the Sectors MCP Server (by Supertype), combining five LangGraph autonomous agents, Google Gemini API, FastAPI, Supabase PostgreSQL, and a SwiftUI iOS client for Indonesian Stock Exchange (IDX) research, scoring, and volatility alerts."
+  links:
+    - {label: "Hackathon Repo", url: "https://github.com/viraftryn/Sectors-Hackathon", icon: "github"}
+  youtube_videos:
+    - {id: "byrPK1equUQ", title: "INVELIO Promotional Teaser (Sectors AI Hackathon 2026)", url: "https://youtu.be/byrPK1equUQ"}
+    - {id: "QfEIuxkaRyE", title: "INVELIO Judging Demo Walkthrough (Sectors AI Hackathon 2026)", url: "https://youtu.be/QfEIuxkaRyE"}
+
+publication_media:
+  icicyta_2026:
+    - {file: "icicyta_stage.jpg", caption: "Presenting On-Device Bacterial Colony Counting onstage at ICICyTA 2026"}
+    - {file: "cert_icicyta.jpg", caption: "Official Best Presenter Certificate, ICICyTA 2026"}
+  icoiact_2024:
+    - {file: "cert_icoiact.jpg", caption: "Official Author Certificate, 7th ICOIACT 2024 (JAIST, Japan)"}
+    - {file: "ieee_paper.jpg", caption: "Published paper indexed on IEEE Xplore and Scopus"}
+
+cases:
+  mira_ai:
+    category: "llm"
+    category_label: "LLM Project"
+    tag: "RAG & AWS Cloud · With Metamorph (Jakarta)"
+    title: "MIRA AI: Market, Legal & Sharia Intelligence Platform"
+    thumb: "mira_ai_1.jpg"
+    one_liner: "Helps fintech companies research Indonesian financial regulations and Sharia compliance without digging through scattered legal documents."
+    metrics:
+      - {value: "AWS Cloud", label: "ECS, ECR, Bedrock, RDS & S3"}
+      - {value: "RAG", label: "Source-grounded answers"}
+      - {value: "Langfuse + Judge", label: "Trace & LLM-as-a-Judge evals"}
+    problem: "Local and global fintech teams entering Indonesia face complex OJK and Sharia rules where unsupported AI answers create compliance risk."
+    approach: "Architected a Retrieval-Augmented Generation pipeline on AWS using ECS and ECR for services, Amazon Bedrock for LLM inference, RDS for PostgreSQL, and S3 for regulatory document storage, with source grounding and abstention guardrails. Evaluated retrieval and answer faithfulness in Langfuse and LLM-as-a-Judge checks."
+    outcome: "Delivered a practical regulatory research assistant in collaboration with Metamorph, a Jakarta-based consulting firm."
+    tools: ["Python", "Retrieval-Augmented Generation (RAG)", "Validation Guardrails", "LLM Evaluation (Langfuse, LLM-as-a-Judge)", "AWS (ECS, ECR, Bedrock, RDS, S3)"]
+    links: []
+    video: {file: "mira_ai_demo.mp4", poster: "mira_ai_1.jpg", caption: "MIRA AI walkthrough: regulatory Q&A, verified OJK & Sharia citations, and research export"}
+    media:
+      - {file: "mira_ai_1.jpg", caption: "MIRA AI regulatory research workspace across desktop and mobile"}
+      - {file: "mira_ai_2.jpg", caption: "Regulation lookup filing verified OJK clauses directly into the research page"}
+      - {file: "mira_ai_3.jpg", caption: "End-to-end research workflow with inline legal citations and PDF export"}
+    flow_steps: []
+
+  jobell:
+    category: "llm"
+    category_label: "LLM Project"
+    tag: "Privacy-First & Human-Centered AI · macOS & iOS App"
+    title: "JOBELL: On-Device Job Analysis & Resume Tailoring"
+    thumb: "jobell_mac.jpg"
+    one_liner: "Privacy-first, human-centered macOS and iOS app that runs completely offline, reading job postings from screenshots or links and proposing evidence-backed resume edits while keeping you in full control of every final change."
+    metrics:
+      - {value: "100% Offline", label: "Privacy-first, personal files never leave device"}
+      - {value: "Human-Centered", label: "User reviews & approves every resume edit"}
+      - {value: "89.7-92.4%", label: "Requirement extraction precision"}
+    problem: "Tailoring resumes across dozens of job postings is slow, cloud AI tools raise privacy concerns with personal documents, and automated rewriters often alter wording or invent skills without letting the applicant stay in control."
+    approach: "Built a privacy-first native macOS and iOS app in SwiftUI with SwiftData, CloudKit sync, Apple Foundation Models, Vision OCR, PDFKit, WidgetKit, App Intents, and Core Text. Designed around human-centered AI: every suggestion waits for explicit review and approval so the user retains full authority over their resume, backed by hybrid retrieval (BM25 + semantic embeddings) and deterministic evidence validation."
+    outcome: "Tested across 50 hand-labeled job screenshots and 77 skill judgements, reaching 89.7% to 92.4% extraction precision while keeping all personal data offline, blocking unsupported claims, and exporting ATS-safe single-column PDFs or LaTeX only when the user confirms."
+    tools: ["Swift", "SwiftUI", "SwiftData", "CloudKit", "Apple Foundation Models", "Hybrid Search (BM25 + Embeddings)", "WidgetKit", "App Intents", "PDFKit", "Core Text", "Python"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/sbharahap/jobell", icon: "github"}
+    media:
+      - {file: "jobell_mac.jpg", caption: "macOS workspace: upload local source documents, pick a resume, and tailor per tracked posting", wide: true}
+      - {file: "jobell_mac_2.jpg", caption: "macOS human-centered review screen: inspect why each suggestion helps, verify source citations, and accept, reject, or edit before export", wide: true}
+      - {file: "jobell_analysis.jpg", caption: "iPhone posting analysis checking requirements against local documents"}
+      - {file: "jobell_widget.jpg", caption: "Interactive iOS Home Screen Widget powered by App Intents"}
+      - {file: "jobell_docs.jpg", caption: "Local document ingestion with privacy-first offline storage"}
+    flow_steps: []
+
+  invelio:
+    category: "llm"
+    category_label: "LLM Project"
+    tag: "Multi-Agent AI · 2 Distinct Architectures (On-Device & Sectors Hackathon)"
+    title: "INVELIO: Indonesian Stock Market Analyzer"
+    thumb: "invelio_app.jpg"
+    one_liner: "Built in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026)."
+    metrics:
+      - {value: "2 Architectures", label: "On-Device Model vs Cloud Gemini API"}
+      - {value: "2,000 -> 290", label: "API calls cut via dual-layer cache"}
+      - {value: "FastAPI + SwiftUI", label: "Backend & native iOS client"}
+    problem: "Retail investors spend hours switching between price charts, financial statements, foreign fund flows, and scattered news articles to evaluate Indonesian stocks (IDX)."
+    approach: "Designed two purpose-built architectures sharing the goal of explainable equity research: an on-device model stack powered by Qwen and ChromaDB, and a live hackathon stack integrating Sectors Financial API v2, Sectors MCP Server, Google Gemini API, and dual-layer caching."
+    outcome: "Delivered explainable IDX equity research, 5-pillar stock scoring, real-time volatility alerts, interactive AI chat, and backtested strategy analysis while cutting repeated API calls from around 2,000 to 290."
+    editions:
+      - badge: "Edition 1 · On-Device Model Architecture"
+        title: "On-Device Model & Backtesting Edition"
+        repo_label: "GitHub (On-Device)"
+        repo_url: "https://github.com/sbharahap/INVELIO"
+        summary: "Built to run equity analysis with an on-device model without relying on paid cloud LLM APIs. Combines a local Qwen model with ChromaDB vector retrieval over financial news and filings, PostgreSQL for historical IDX price and fundamental tables, and four coordinated LangGraph agents. Includes a 5-year IDX strategy backtesting pipeline benchmarked against IHSG."
+        stack: ["On-Device Qwen Model", "4 LangGraph Agents", "ChromaDB RAG", "PostgreSQL", "5-Year IDX Backtesting", "FastAPI"]
+        media:
+          - {file: "invelio_arch.jpg", caption: "On-device edition: multi-agent RAG architecture and data flow"}
+          - {file: "invelio_backtest.jpg", caption: "On-device edition: 5-year IDX strategy backtesting vs IHSG benchmark"}
+      - badge: "Edition 2 · Cloud Gemini API (Sectors Hackathon, Oct 2026)"
+        title: "Sectors AI Hackathon Edition (Live Market API + MCP)"
+        repo_label: "GitHub (Sectors Hackathon)"
+        repo_url: "https://github.com/viraftryn/Sectors-Hackathon"
+        summary: "Re-architected for real-time IDX market intelligence using Sectors Financial API v2 and the Sectors MCP Server (by Supertype). Powered by Google Gemini API (with GPT-4o fallback) across five autonomous LangGraph agents: 5-Pillar Scoring, ReAct Chatbot with live SSE streaming, Volatility/Anomaly Alert, Market Intelligence, and Stock AI Insights, backed by dual-layer caching (In-Memory + Supabase PostgreSQL) that cut repeated API calls from around 2,000 to 290, plus a SwiftUI + Swift Charts iOS app."
+        stack: ["Google Gemini API", "Sectors API v2 & MCP Server", "5 Autonomous LangGraph Agents", "SSE Streaming", "Supabase PostgreSQL", "SwiftUI + Swift Charts"]
+        video: {file: "invelio_demo.mp4", poster: "invelio_app.jpg", caption: "Hackathon edition: live SwiftUI iOS walkthrough (insights, portfolio & AI chat)"}
+        youtube_inline: {id: "QfEIuxkaRyE", title: "Hackathon edition: official Judging Demo video (YouTube)", url: "https://youtu.be/QfEIuxkaRyE"}
+        media:
+          - {file: "invelio_sectors_flow.jpg", caption: "Hackathon edition: 5-agent Gemini API, Sectors MCP Server & dual-layer cache flow"}
+    tools: ["Python", "LangGraph", "Retrieval-Augmented Generation (RAG)", "FastAPI", "PostgreSQL", "ChromaDB", "SwiftUI"]
+    links:
+      - {label: "GitHub (Sectors Hackathon)", url: "https://github.com/viraftryn/Sectors-Hackathon", icon: "github"}
+      - {label: "GitHub (Offline)", url: "https://github.com/sbharahap/INVELIO", icon: "github"}
+      - {label: "YouTube Teaser", url: "https://youtu.be/byrPK1equUQ", icon: "youtube"}
+      - {label: "YouTube Judging Demo", url: "https://youtu.be/QfEIuxkaRyE", icon: "youtube"}
+    media: []
+    flow_steps: []
+
+  vireel:
+    category: "llm"
+    category_label: "LLM Project"
+    tag: "Audio, Video & NLP · On-Device Apple App"
+    title: "VIREEL: AI-Powered Video Clipping App"
+    thumb: "vireel_shorts.jpg"
+    one_liner: "Turns hour-long recordings into ranked short video clips on device so creators can pick strong moments quickly."
+    metrics:
+      - {value: "88.7%", label: "Transcription accuracy"}
+      - {value: "< 8 min", label: "To process 1-hour video"}
+      - {value: "On-device", label: "MLX Whisper + Llama 3.2"}
+    problem: "Short-form video clipping has become a major social media trend, turning long podcasts, speeches, and interviews from public figures into punchy clips that capture memorable quotes and key moments for viral reach. Manually watching hour-long recordings to find and edit those moments takes hours."
+    approach: "Engineered a local processing pipeline combining MLX Whisper speech-to-text, Llama 3.2 summarization, and BERT ranking models behind a FastAPI backend and native Swift interface."
+    outcome: "Measured 88.7% transcription accuracy (11.3% WER) and profiled each stage so a 1-hour recording finishes processing in under 8 minutes locally."
+    tools: ["Python", "Swift", "FastAPI", "MLX", "Whisper", "BERT", "Hugging Face"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/angiebow/apple-tldw", icon: "github"}
+      - {label: "Project Overview", url: "https://drive.google.com/file/d/1_yyx1PHOmW5ey5dCpcqH2jng5T6veRUg/view?usp=sharing", icon: "external"}
+    video: {file: "vireel_demo.mp4", poster: "vireel_shorts.jpg", caption: "VIREEL app walkthrough: automatic transcription, ranked shorts & timeline editor"}
+    media:
+      - {file: "vireel_shorts.jpg", caption: "Generated transcript, summary, and ranked short clip candidates"}
+      - {file: "vireel_editor.jpg", caption: "Built-in short-form timeline editor and vertical preview"}
+      - {file: "vireel_arch.jpg", caption: "End-to-end on-device audio, transcription, and clip scoring architecture"}
+    flow_steps: []
+
+  vireel_creator:
+    tag: "AI Content Tool · Creator Workflow"
+    title: "VIREEL: Automated Short-Form Video Clipping"
+    thumb: "vireel_shorts.jpg"
+    one_liner: "Developed an AI tool that transcribes hour-long videos and ranks the strongest short-form segments automatically in under 8 minutes."
+    metrics:
+      - {value: "< 8 min", label: "Processes 1-hour video"}
+      - {value: "88.7%", label: "Transcription accuracy"}
+      - {value: "Swift", label: "Desktop app interface"}
+    problem: "Short-form video clipping is one of the fastest-growing trends on TikTok and Instagram Reels, turning long podcasts, speeches, and talks from public figures into punchy clips with memorable quotes for viral reach. Finding and cutting those moments manually takes hours."
+    approach: "Combined speech transcription (Whisper) with language models (Llama 3.2 and BERT) inside a clean desktop interface with a built-in vertical timeline editor."
+    outcome: "Cut manual review time significantly while running completely locally on Apple hardware."
+    tools: ["Python", "Swift", "Whisper", "BERT", "Content Strategy"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/angiebow/apple-tldw", icon: "github"}
+      - {label: "Project Overview", url: "https://drive.google.com/file/d/1_yyx1PHOmW5ey5dCpcqH2jng5T6veRUg/view?usp=sharing", icon: "external"}
+    video: {file: "vireel_demo.mp4", poster: "vireel_shorts.jpg", caption: "VIREEL demo: turning long video into ranked Reels & TikTok clips"}
+    media:
+      - {file: "vireel_shorts.jpg", caption: "Ranked short clip suggestions with auto-summary"}
+      - {file: "vireel_editor.jpg", caption: "Timeline editor with vertical preview for Reels & TikTok"}
+    flow_steps: []
+
+  optense:
+    category: "cv"
+    category_label: "Computer Vision Project"
+    tag: "Production Computer Vision · With Unilever Indonesia"
+    title: "OPTENSE (MST): Industrial PPE Compliance Monitoring"
+    thumb: "optense_unilever.jpg"
+    one_liner: "Live CCTV workplace safety compliance monitoring deployed across 16 critical factory points at Unilever Indonesia in Rungkut, Surabaya, sending instant alerts to supervisors."
+    metrics:
+      - {value: "92%", label: "Final YOLO mAP@50"}
+      - {value: "16 points", label: "Live Unilever CCTV zones"}
+      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)"}
+    problem: "Factory HSE supervisors cannot watch every camera feed continuously to verify whether workers wear required safety and hygiene gear."
+    approach: "Deployed a live detection pipeline using YOLO and SORT multi-object tracking on existing 2 MP IP cameras (detecting up to 8 m away) with an iOS alert app. Collected and annotated 10,000+ factory and public images with augmentation and class balancing."
+    outcome: "Raised mAP@50 from 71% (initial prototype) to 78% (tuning) to 92% through dataset cleaning, deployed across 16 Unilever factory zones, and selected as Best Final Project (Top 3 apps across Apple Developer Academy Indonesia 2024)."
+    tools: ["Python", "PyTorch", "Ultralytics YOLO", "OpenCV", "Roboflow", "Multi-Object Tracking (SORT, Kalman Filter, MobileNetV3 Re-ID)", "Swift"]
+    links:
+      - {label: "Project Overview", url: "https://drive.google.com/file/d/1gWVnIHvSHSxIRHbWOSl3v9KWfgqvrZsp/view?usp=sharing", icon: "external"}
+    media:
+      - {file: "optense_unilever.jpg", caption: "Field deployment with the team at Unilever factory, Surabaya"}
+      - {file: "optense_hairnet.jpg", caption: "Site visit to Unilever Indonesia factory in Surabaya, Indonesia"}
+      - {file: "optense_app.jpg", caption: "iOS supervisor alert screens showing real-time violation captures"}
+      - {file: "optense_arch.jpg", caption: "Optense System Architecture: IP CCTV feeds, AI processor, alert server, and SwiftUI supervisor interface", wide: true}
+      - {file: "optense_exposure.jpg", caption: "Media coverage of Optense (MS-T) on IDN Times, Liputan 6, and Uzone.id", wide: true}
+    flow_steps: []
+
+  agarscope:
+    category: "cv"
+    category_label: "Computer Vision Project"
+    tag: "Computer Vision R&D · ICICyTA 2026 Best Presenter"
+    title: "AGARSCOPE: Automated Bacterial Colony Counting"
+    thumb: "agarscope_ui.jpg"
+    one_liner: "Offline macOS application that isolates Petri dishes and counts bacterial colonies 90x faster than manual counting, built with a PhD microbiologist and awarded Best Presenter at ICICyTA 2026."
+    metrics:
+      - {value: "90x Faster", label: "Colony counting vs manual counting"}
+      - {value: "24,448", label: "Annotated Petri dish images"}
+      - {value: "99.5%", label: "U2-Net dish Dice score"}
+    problem: "Counting microbial colonies on Petri dishes by hand is slow and inconsistent, especially when colonies are small, dense, or overlapping."
+    approach: "Curated and audited 24,448 images across 4 datasets, trained U2-Net to isolate the inner dish (99.5% Dice, 99.0% IoU), and benchmarked YOLO alongside zero-shot FastSAM-s across OpenCV preprocessing experiments (grayscale, CLAHE, CIELAB). Migrated the full stack from a Python server to on-device Core ML in a native macOS SwiftUI app."
+    outcome: "Delivered 90x faster colony counting than manual counting, with YOLO reaching 98.1% mAP@50 on benchmark plates and FastSAM-s achieving a 4.63 MAE per plate on laboratory-style test images; awarded Best Presenter at ICICyTA 2026."
+    tools: ["Python", "PyTorch", "OpenCV", "Ultralytics YOLO", "Instance Segmentation (U2-Net, FastSAM)", "Core ML", "SwiftUI"]
+    links:
+      - {label: "Project Overview", url: "https://drive.google.com/file/d/1J0-920MjW9lWMp9ccIgYDK3MGq1k3zFO/view?usp=sharing", icon: "external"}
+    video: {file: "agarscope_demo.mp4", poster: "agarscope_poster.jpg", caption: "Live macOS AgarScope walkthrough: iPhone Continuity Camera capture & colony counting"}
+    media:
+      - {file: "agarscope_ui.jpg", caption: "macOS AgarScope UI detecting 235 colonies on a Petri dish"}
+      - {file: "agarscope_setup.jpg", caption: "Custom backlit lightbox, iPhone Continuity Camera, and live macOS AgarScope app capturing a Petri dish"}
+      - {file: "agarscope_preproc.jpg", caption: "Preprocessing comparison: RGB, Grayscale, CLAHE, Gray+CLAHE, CIELAB+CLAHE", wide: true}
+    flow_steps: []
+
+  gocart:
+    category: "cv"
+    category_label: "Computer Vision Project"
+    tag: "Real-Time Edge Vision · iPadOS App"
+    title: "GO CART: Barcode-Free Smart Retail Checkout"
+    thumb: "gocart_cart.jpg"
+    one_liner: "iPadOS smart cart app that lets shoppers drop groceries into the cart, pay directly on the cart-mounted iPad, and walk out without queuing at the cashier."
+    metrics:
+      - {value: "89.8%", label: "YOLO mAP@50"}
+      - {value: "1,618", label: "Collected & annotated images"}
+      - {value: "50% Lighter", label: "Core ML vs standard Float32 model"}
+    problem: "Supermarket shoppers lose time waiting in long cashier checkout queues just to scan every barcode individually. Go Cart removes the cashier line so shoppers drop groceries into the cart, pay directly on the cart-mounted iPad, and leave."
+    approach: "Collected, annotated, preprocessed, and augmented 1,618 product images across 12 grocery items. Trained YOLO detectors and paired them on iPadOS with SwiftUI, AVFoundation camera capture, Core ML, Apple Vision 21-point hand tracking, MobileNetV3 Re-ID, Kalman filtering, and 3-frame skipping to keep CPU usage low."
+    outcome: "Exported to a half-precision Core ML model (50% smaller file size than standard full-precision Float32 models) with on-device Swift post-processing and frame-to-frame box smoothing so product bounding boxes stay steady without flickering, delivering responsive cashier-free checkout directly on iPad."
+    tools: ["Swift", "SwiftUI", "AVFoundation", "Core ML", "Apple Vision", "Ultralytics YOLO", "OpenCV", "Roboflow"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/sbharahap/retail/tree/main/retailapp", icon: "github"}
+    video: {file: "gocart_demo.mp4", poster: "gocart_cart.jpg", caption: "Live iPadOS demo: automatic product detection and cart updates"}
+    media:
+      - {file: "gocart_hand.jpg", caption: "Live product bounding box with Apple Vision 21-point hand skeleton"}
+      - {file: "gocart_cart.jpg", caption: "Multi-item tracking updating the checkout basket automatically"}
+    flow_steps: []
+
+  virtuka:
+    category: "cv"
+    category_label: "Computer Vision Project"
+    tag: "Image Classification · TensorFlow & Android"
+    title: "VIRTUKA: Face-Shape Eyewear Recommendation & Try-On"
+    thumb: "virtuka_tryon.jpg"
+    one_liner: "Android app built during Bangkit Academy that classifies 6 face shapes to recommend matching eyeglass frames with real-time virtual try-on."
+    metrics:
+      - {value: "97%", label: "Test accuracy (0.97 F1)"}
+      - {value: "4,800", label: "Balanced face images"}
+      - {value: "32 / 1,200", label: "Test misclassifications"}
+    problem: "Many eyewear buyers struggle to pick frames that fit their face shape, leading to slow decisions and post-purchase regret."
+    approach: "Consolidated Kaggle face-shape sources into 4,800 balanced images across 6 classes (Diamond, Oblong, Oval, Round, Square, Triangle) and compared EfficientNet transfer learning against a custom TensorFlow Sequential CNN."
+    outcome: "Fixed overfitting through optimizer and hyperparameter tuning; the custom CNN beat transfer learning with 97% test accuracy (only 32 errors out of 1,200 test images)."
+    tools: ["Python", "TensorFlow", "CNN", "Transfer Learning (EfficientNet)", "Hyperparameter Tuning"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/VIRTUKA-BangkitAcademy", icon: "github"}
+    media:
+      - {file: "virtuka_tryon.jpg", caption: "Real-time virtual glasses overlay on live face capture"}
+      - {file: "virtuka_rec.jpg", caption: "Personalized eyewear recommendations matched to face shape"}
+    flow_steps: []
+
+  dewafx:
+    category: "ml"
+    category_label: "Machine Learning Project"
+    tag: "Algorithmic Trading · Python, MetaTrader 5 & SwiftUI"
+    title: "DEWA FX: Algorithmic Gold (XAUUSD) Trading System"
+    thumb: "dewafx_present.jpg"
+    one_liner: "Automated gold (XAUUSD) trading and live monitoring system combining a gradient-boosting ensemble with multi-timeframe rules, bridged from Python to MetaTrader 5 and a native SwiftUI app."
+    metrics:
+      - {value: "71.4%", label: "Best live forward-test win rate"}
+      - {value: "6 Strategies", label: "Forward-tested in live markets"}
+      - {value: "Python -> MT5", label: "Automated execution + SwiftUI app"}
+    problem: "Manual intraday gold trading suffers from slow reaction times, inconsistent execution, and emotional bias across volatile multi-timeframe sessions."
+    approach: "Built a tabular machine learning pipeline pairing XGBoost, LightGBM, and CatBoost with rule-based Smart Money Concepts entry timing, validated via walk-forward testing and connected from a Python API to MetaTrader 5 and a SwiftUI monitoring app."
+    outcome: "Forward-tested six parallel strategies in live market conditions, with the top strategy reaching a 71.4% win rate under automated signal execution and real-time mobile monitoring."
+    tools: ["Python", "XGBoost", "LightGBM", "CatBoost", "Scikit-learn", "Pandas", "FastAPI", "SwiftUI"]
+    links:
+      - {label: "Project Overview", url: "https://drive.google.com/drive/folders/1mn0bKCHCBIDc1Sncn5i571_X8HH7cMqK?usp=sharing", icon: "external"}
+    media:
+      - {file: "dewafx_present.jpg", caption: "Presenting the DEWA FX algorithmic gold trading architecture and live validation"}
+      - {file: "dewafx_signals.jpg", caption: "SwiftUI mobile companion displaying live gold signals and execution tracking"}
+    flow_steps: []
+
+  mt_unilever_rollout:
+    tag: "Enterprise Compliance Monitoring · Unilever Indonesia & Best Final Project"
+    title: "Workplace Safety Compliance Monitoring at Unilever Surabaya"
+    thumb: "optense_unilever.jpg"
+    one_liner: "Took a workplace safety prototype from Apple Developer Academy's Best Final Project (Top 3 in Indonesia) to live safety compliance monitoring across 16 factory points at Unilever Indonesia."
+    metrics:
+      - {value: "16 points", label: "Live Unilever safety compliance zones"}
+      - {value: "92%", label: "Detection accuracy"}
+      - {value: "Top 3", label: "Best Final Project, Apple Developer Academy Indonesia"}
+    problem: "Factory safety supervisors could not manually monitor every zone for personal protective equipment and hygiene compliance around the clock."
+    approach: "Worked directly with Unilever Indonesia stakeholders to understand site workflows, gather feedback on missing safety gear categories, and coordinate product iterations with designers and engineers from prototype to factory rollout."
+    outcome: "Reached 92% detection accuracy across 16 live points in Unilever's Surabaya personal wash factory and earned Best Final Project recognition across Apple Developer Academy Indonesia."
+    tools: ["Stakeholder Communication", "Product Scoping", "Cross-Functional Collaboration", "Performance Benchmarking"]
+    links: []
+    media:
+      - {file: "optense_unilever.jpg", caption: "On-site deployment with Unilever Indonesia team in Surabaya"}
+      - {file: "optense_hairnet.jpg", caption: "Site visit to Unilever Indonesia factory in Surabaya, Indonesia"}
+      - {file: "optense_app.jpg", caption: "Mobile alert interface built for HSE supervisors"}
+      - {file: "optense_exposure.jpg", caption: "Press coverage across IDN Times, Liputan 6, and Uzone.id", wide: true}
+    flow_steps: []
+
+  mt_partner_delivery:
+    tag: "Cross-Partner Product Delivery · Apple Institute for AIML @ UC"
+    title: "Delivering Applied Software Products with External Partners"
+    thumb: "mira_ai_1.jpg"
+    one_liner: "Scoped, evaluated, and shipped working software solutions alongside a Jakarta consulting firm (Metamorph) and a PhD microbiologist."
+    metrics:
+      - {value: "2 partners", label: "Consulting & lab research"}
+      - {value: "End-to-end", label: "Scoping to rollout"}
+      - {value: "Best Presenter", label: "ICICyTA 2026 conference"}
+    problem: "External teams often struggle to turn manual compliance reviews or repetitive lab counting into reliable software that fits daily operations."
+    approach: "Translated partner requirements into testable prototypes, defined clear evaluation targets before release, and coordinated delivery across data preparation, testing, and desktop or cloud rollout."
+    outcome: "Delivered working tools tailored to each partner's real constraints, from regulatory research workflows with Metamorph to an offline lab counting application."
+    tools: ["Product Scoping", "Stakeholder Communication", "Data Analysis", "Cross-Functional Collaboration", "Technical Presentation"]
+    links: []
+    media:
+      - {file: "mira_ai_1.jpg", caption: "Regulatory research product delivered with Jakarta consulting partner"}
+      - {file: "agarscope_setup.jpg", caption: "Practical hardware and software workflow tested with lab partner"}
+    flow_steps: []
+
+  bitorex_growth:
+    tag: "Organic Social Media Growth · PT Tito Digital Kreasi (Bitorex)"
+    title: "Scaling TikTok (40K to 190K) & Instagram (25K to 175K)"
+    thumb: "bitorex_tiktok.jpg"
+    one_liner: "Grew TikTok from 40K to 190K (+375%) and Instagram from 25K to 175K (+600%) over 2 years through daily economic, forex, and crypto carousel and video content."
+    metrics:
+      - {value: "40K -> 190K", label: "TikTok followers (+375%)"}
+      - {value: "25K -> 175K", label: "Instagram followers (+600%)"}
+      - {value: "6 months", label: "Awarded Best Employee streak"}
+    problem: "Breaking through in finance, forex, and crypto media requires turning fast-moving market news into clear, engaging daily posts without losing consistency."
+    approach: "Planned and produced daily Instagram carousels, Stories, and TikTok Reels covering economic news, forex, stocks, and crypto. Streamlined daily production with ChatGPT copywriting alongside Leonardo AI and Gemini visuals."
+    outcome: "Grew TikTok by +375% (40K to 190K) and Instagram by +600% (25K to 175K) with viral posts reaching 100K to 5M views; awarded Best Employee for 6 consecutive months."
+    tools: ["Content Strategy", "Carousel & Short-Form Video Production (Instagram & TikTok)", "Copywriting", "Canva", "CapCut", "ChatGPT", "Leonardo AI", "Gemini (Nano Banana)"]
+    links: []
+    media:
+      - {file: "bitorex_tiktok.jpg", caption: "Bitorex Post TikTok channel (@bitorexpost, 200K+ followers & 6.1M likes)"}
+      - {file: "bitorex_ig.jpg", caption: "Bitorex Post verified Instagram channel (@bitorexpost, 200K+ followers)"}
+    flow_steps: []
+
+  lentera_ads:
+    tag: "Paid Performance Marketing · PT Lentera Alam Nusantara"
+    title: "Meta Ads, Google Ads & Conversion Landing Pages"
+    thumb: "lentera_dashboard.jpg"
+    one_liner: "Managed paid advertising across Meta Ads and Google Ads with Facebook Pixel tracking, cutting Meta Ads Cost Per Result (CPR) by 75% while raising lead volume by 73%."
+    metrics:
+      - {value: "-75% CPR", label: "Cost Per Result: Rp 21,322 to Rp 5,294"}
+      - {value: "+73% Leads", label: "23 up to 38 campaign leads"}
+      - {value: "+195% ATC", label: "20 up to 59 Add-to-Cart events"}
+    problem: "Running paid campaigns without clean audience research and conversion tracking wastes ad budget on low-intent clicks."
+    approach: "Researched product-fit audience segments, configured Facebook Pixel tracking, wrote campaign briefs, and built promotional landing pages on Zoho Landing Page."
+    outcome: "Cut Meta Ads Cost Per Result (CPR) by 75% (Rp 21,322 to Rp 5,294), lowered Cost Per Mille (CPM) by 17% and Cost Per Click (CPC) by 23%, and grew leads by 73% and Add-to-Cart events by 195% across consecutive campaigns."
+    tools: ["Meta Ads (Facebook & Instagram Ads)", "Meta Business Suite", "Google Ads", "Facebook Pixel", "Audience Targeting & Segmentation", "Campaign Performance Analysis", "Zoho Landing Page"]
+    links: []
+    media:
+      - {file: "lentera_dashboard.jpg", caption: "Meta Ads Manager performance metrics across consecutive campaigns"}
+      - {file: "lentera_comparison.jpg", caption: "Campaign 1 vs Campaign 2 comparison: -75% CPR, +73% leads, +195% Add-to-Cart"}
+    flow_steps: []
+
+  tutor_coding_ai:
+    tag: "Live Coding & AI Instruction · Les Koding Indonesia"
+    title: "Teaching Coding & AI Fundamentals to Junior & Senior High School Students"
+    thumb_yt: "llUkmHnebvk"
+    one_liner: "Live weekly online classes guiding junior and senior high school students through programming logic, hands-on projects, and practical AI foundations."
+    metrics:
+      - {value: "Live Classes", label: "Interactive group coding sessions"}
+      - {value: "Junior & Senior HS", label: "Multi-level student cohorts"}
+      - {value: "Project-Based", label: "Live coding & step-by-step debugging"}
+    problem: "School students learning to code often struggle when lessons stay overly theoretical or move too fast without guided debugging."
+    approach: "Taught structured multi-level weekly sessions at Les Koding Indonesia, combining live screen-shared coding, clear analogies, and real-time troubleshooting drawn from my work as an AI/ML Engineer."
+    outcome: "Helped junior and senior high school students build working code step by step with confidence, bridging foundational programming logic toward modern Python and AI workflows."
+    tools: ["Coding & AI Instruction (Junior & Senior High School)", "Live Online Teaching", "Python", "JavaScript", "C++", "PyTorch", "TensorFlow", "Git / GitHub"]
+    links:
+      - {label: "Live Coding Session 1 (YouTube)", url: "https://youtu.be/llUkmHnebvk", icon: "youtube"}
+      - {label: "Live Coding Session 2 (YouTube)", url: "https://www.youtube.com/watch?v=IBCRvOH6FHg&t=515s", icon: "youtube"}
+      - {label: "Live Coding Session 3 (YouTube)", url: "https://youtu.be/MSGIWgc6dwo", icon: "youtube"}
+    youtube_videos:
+      - {id: "llUkmHnebvk", title: "Live Coding Class Sample 1 · Les Koding Indonesia", url: "https://youtu.be/llUkmHnebvk"}
+      - {id: "IBCRvOH6FHg", start: 515, title: "Live Coding Class Sample 2 · Les Koding Indonesia", url: "https://www.youtube.com/watch?v=IBCRvOH6FHg&t=515s"}
+      - {id: "MSGIWgc6dwo", title: "Live Coding Class Sample 3 · Les Koding Indonesia", url: "https://youtu.be/MSGIWgc6dwo"}
+    media: []
+    flow_steps: []
+
+  tutor_math_utbk:
+    tag: "Senior High School Mathematics & UTBK Prep · PT Beta Solusi Edukasi (Beta Belajar)"
+    title: "16-Chapter Senior High School Mathematics & UTBK Quantitative Reasoning Series"
+    thumb: "tutor_betabelajar.jpg"
+    one_liner: "Recorded 16 full-chapter senior high school math video lessons focused on Quantitative Reasoning and HOTS questions for university entrance exam (UTBK) preparation."
+    metrics:
+      - {value: "16 Chapters", label: "Full senior high school UTBK modules"}
+      - {value: "UTBK HOTS", label: "Quantitative Reasoning problem sets"}
+      - {value: "Pen Tablet", label: "Handwritten visual derivations"}
+    problem: "High school students preparing for UTBK frequently get stuck on Higher-Order Thinking Skills (HOTS) math questions that combine multiple algebraic concepts."
+    approach: "Scripted, solved on a pen tablet, recorded, and edited 16 structured math chapters at Beta Belajar, walking students through every algebraic manipulation and checking common exam traps."
+    outcome: "Delivered a reusable 16-chapter UTBK math curriculum that makes complex quadratic equations and quantitative reasoning accessible for self-paced senior high school learners."
+    tools: ["Mathematics Instruction (Junior & Senior High School, UTBK)", "Video Lesson Production", "Pen Tablet Instruction", "Video Editing", "Problem Solving"]
+    links:
+      - {label: "Watch Math Lesson (YouTube)", url: "https://www.youtube.com/watch?v=vvTuK0PH--g&t=20s", icon: "youtube"}
+    youtube_videos:
+      - {id: "vvTuK0PH--g", start: 20, title: "Penalaran Kuantitatif: Persamaan Kuadrat Soal HOTS 1 · Beta Belajar", url: "https://www.youtube.com/watch?v=vvTuK0PH--g&t=20s"}
+    media:
+      - {file: "tutor_betabelajar.jpg", caption: "Handwritten UTBK Quantitative Reasoning lesson screenshot (Beta Belajar)"}
+    flow_steps: []
+
+  tutor_zenius_colearn:
+    tag: "Online Mathematics Teaching · Zenius (ZenBot) & CoLearn"
+    title: "1,441 Written LaTeX Solutions & Hundreds of Video Explanations"
+    thumb: "tutor_zenius.jpg"
+    one_liner: "Solved 1,441 junior and senior high school math questions in clean LaTeX at Zenius alongside hundreds of handwritten video solutions at CoLearn."
+    metrics:
+      - {value: "1,441", label: "LaTeX math solutions at Zenius"}
+      - {value: "Hundreds", label: "Handwritten math videos at CoLearn"}
+      - {value: "Junior & Senior HS", label: "Algebra, trigonometry & linear systems"}
+    problem: "Students studying independently after school need clear, error-free explanations that show not just the final answer, but why each step works."
+    approach: "Authored 1,441 step-by-step written solutions on ZenBot (Dec 2020 to Jan 2022) using LaTeX and MS Word Equation, and produced hundreds of pen-tablet video explanations for CoLearn (Mar to May 2021) covering junior and senior high school topics."
+    outcome: "Built a strong track record of clear, concise mathematical communication across both written LaTeX formats and recorded video lessons for Indonesian school curricula."
+    tools: ["Mathematics Instruction (Junior & Senior High School, UTBK)", "LaTeX & MS Word Equation", "Pen Tablet Instruction", "Video Lesson Production", "Microsoft Word / PowerPoint"]
+    links: []
+    media:
+      - {file: "tutor_zenius.jpg", caption: "Zenius ZenBot: step-by-step LaTeX math solution for senior high school linear systems (SPLTV)"}
+      - {file: "tutor_colearn.jpg", caption: "CoLearn: handwritten pen-tablet trigonometry video explanation for senior high school students"}
+    flow_steps: []
+
+  tutor_live_teaching:
+    tag: "Live Weekly Online Classes · Les Koding Indonesia"
+    title: "Live Group Instruction & Logical Problem Solving (Junior & Senior High School)"
+    thumb_yt: "llUkmHnebvk"
+    one_liner: "Weekly live online classes guiding junior and senior high school students step by step through structured logic, programming exercises, and interactive Q&A."
+    metrics:
+      - {value: "Live Classes", label: "Interactive weekly group teaching"}
+      - {value: "Junior & Senior HS", label: "Multi-level student cohorts"}
+      - {value: "Nov 2026 - Now", label: "Active online instructor"}
+    problem: "Online learners easily lose focus when lessons are one-way lectures instead of guided, interactive problem-solving sessions."
+    approach: "Led structured weekly classes at Les Koding Indonesia, breaking multi-step logic problems into clear examples, checking student understanding live, and walking through mistakes patiently."
+    outcome: "Demonstrated clear classroom communication, pacing, and student engagement across live online cohorts for junior and senior high school students."
+    tools: ["Live Online Teaching", "Problem Solving", "Coding & AI Instruction (Junior & Senior High School)", "Python", "Video Lesson Production"]
+    links:
+      - {label: "Live Class Sample 1 (YouTube)", url: "https://youtu.be/llUkmHnebvk", icon: "youtube"}
+      - {label: "Live Class Sample 2 (YouTube)", url: "https://www.youtube.com/watch?v=IBCRvOH6FHg&t=515s", icon: "youtube"}
+      - {label: "Live Class Sample 3 (YouTube)", url: "https://youtu.be/MSGIWgc6dwo", icon: "youtube"}
+    youtube_videos:
+      - {id: "llUkmHnebvk", title: "Live Online Class Sample 1 · Les Koding Indonesia", url: "https://youtu.be/llUkmHnebvk"}
+      - {id: "IBCRvOH6FHg", start: 515, title: "Live Online Class Sample 2 · Les Koding Indonesia", url: "https://www.youtube.com/watch?v=IBCRvOH6FHg&t=515s"}
+      - {id: "MSGIWgc6dwo", title: "Live Online Class Sample 3 · Les Koding Indonesia", url: "https://youtu.be/MSGIWgc6dwo"}
+    media: []
+    flow_steps: []
