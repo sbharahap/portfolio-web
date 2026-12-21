@@ -531,7 +531,7 @@ cases:
     flow_steps: []
 
   mt_partner_delivery:
-    tag: "Cross-Partner Product Delivery · Apple Institute for AIML @ UC"
+    tag: "Cross-Partner Product Delivery · Apple Developer Institute for AIML @ UC"
     title: "Delivering Applied Software Products with External Partners"
     thumb: "mira_ai_1.jpg"
     one_liner: "Scoped, evaluated, and shipped working software solutions alongside a Jakarta consulting firm (Metamorph) and a PhD microbiologist."
