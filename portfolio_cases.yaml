@@ -12,9 +12,9 @@ tracks:
     work_intro: "End-to-end AI systems spanning RAG, multi-agent apps, industrial computer vision, and on-device Apple software."
     stats:
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
-      - {value: "9 AI Projects", label: "Cloud AWS, industrial CCTV & on-device Apple apps", icon: "layers"}
+      - {value: "10 AI Projects", label: "Cloud AWS, local Ollama, industrial CCTV & Apple apps", icon: "layers"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)", icon: "award"}
-    cases: [mira_ai, jobell, invelio, vireel, agarscope, optense, gocart, virtuka, dewafx]
+    cases: [mira_ai, tanya_ai, jobell, invelio, vireel, agarscope, optense, gocart, virtuka, dewafx]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
@@ -27,12 +27,12 @@ tracks:
     headline: "Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools."
     cv_pdf: "Satria_AI_Engineer_LLM.pdf"
     work_heading: "LLM & backend AI projects"
-    work_intro: "Applications built with Python, FastAPI, PostgreSQL, ChromaDB, LangGraph, AWS, and Apple Foundation Models."
+    work_intro: "Applications built with Python, Ollama, LangGraph, FastAPI, PostgreSQL, ChromaDB, SQLite, Docker, AWS, and Apple Foundation Models."
     stats:
       - {value: "Sectors 2026", label: "IDX AI Hackathon multi-agent build", icon: "trophy"}
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "< 8 min", label: "On-device processing for 1-hour video", icon: "clock"}
-    cases: [mira_ai, jobell, invelio, vireel]
+    cases: [mira_ai, tanya_ai, jobell, invelio, vireel]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
@@ -251,6 +251,31 @@ cases:
       - {file: "mira_ai_1.jpg", caption: "MIRA AI regulatory research workspace across desktop and mobile"}
       - {file: "mira_ai_2.jpg", caption: "Regulation lookup filing verified OJK clauses directly into the research page"}
       - {file: "mira_ai_3.jpg", caption: "End-to-end research workflow with inline legal citations and PDF export"}
+    flow_steps: []
+
+  tanya_ai:
+    category: "llm"
+    category_label: "LLM Project"
+    tag: "Local LLM, Multi-Provider RAG & Evaluation · Ollama + LangGraph"
+    title: "TANYA AI: Multi-Agent Document Q&A App"
+    thumb: "tanya_ai_ui.jpg"
+    one_liner: "Lets users create separate AI assistants for different document sets (such as HR handbooks and Legal regulations), citing the exact file and page or section while refusing to guess when information is missing."
+    metrics:
+      - {value: "3 LLM Providers", label: "Ollama (LiteLLM), OpenAI & OpenRouter"}
+      - {value: "100% Refusal", label: "Zero leaks on out-of-scope & cross-agent tests"}
+      - {value: "Offline Local AI", label: "Local Qwen3 8B, embeddings & Tesseract OCR"}
+    problem: "Companies often need separate internal assistants for HR policies and Legal documents without sending sensitive PDFs or DOCX files to cloud APIs, yet basic document chat tools mix unrelated files or invent unsupported answers."
+    approach: "Built a single-user local web app in Python and Streamlit with SQLite, ChromaDB, and a 5-stage LangGraph pipeline (contextualize, retrieve, generate, validate citations, verify claims). Designed a custom provider interface supporting Ollama via LiteLLM (Qwen3 8B), OpenAI, and OpenRouter with automatic fallback to local Ollama, plus local multilingual-e5-small embeddings, TF-IDF reranking, and Tesseract OCR with manual extraction review for scanned PDFs."
+    outcome: "Evaluated locally across 20 Indonesian HR and Legal questions using a Llama 3.1 8B judge: refused 100% of out-of-scope and cross-agent questions instead of guessing, and grounded every factual claim across all 15 answered questions in cited source text (with 1 missed retrieval case documented openly). Backed by automated pytest checks and a non-root Docker Compose setup with telemetry disabled."
+    tools: ["Python", "Ollama", "LiteLLM", "LangGraph", "Retrieval-Augmented Generation (RAG)", "Sentence Transformers", "ChromaDB", "SQLite", "Tesseract OCR", "Docker Compose", "pytest", "Streamlit"]
+    links:
+      - {label: "GitHub Repo", url: "https://github.com/sbharahap/Satria_Takehometest", icon: "github"}
+      - {label: "Evaluation Report", url: "https://github.com/sbharahap/Satria_Takehometest/blob/main/docs/EVALUATION.md", icon: "external"}
+      - {label: "YouTube Demo", url: "https://youtu.be/LL-Q6VXTZcg", icon: "youtube"}
+    youtube_videos:
+      - {id: "LL-Q6VXTZcg", title: "Tanya AI Walkthrough: Isolated HR & Legal Agents, Citations & Provider Switching", url: "https://youtu.be/LL-Q6VXTZcg"}
+    media:
+      - {file: "tanya_ai_ui.jpg", caption: "Tanya AI interface: side-by-side PDF and extracted text review with active agent selector and local Ollama fallback status", wide: true}
     flow_steps: []
 
   jobell:
