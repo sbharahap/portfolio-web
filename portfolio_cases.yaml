@@ -503,7 +503,7 @@ cases:
     outcome: "Forward-tested six parallel strategies in live market conditions, with the top strategy reaching a 71.4% win rate under automated signal execution and real-time mobile monitoring."
     tools: ["Python", "XGBoost", "LightGBM", "CatBoost", "Scikit-learn", "Pandas", "FastAPI", "SwiftUI"]
     links:
-      - {label: "Project Overview", url: "https://drive.google.com/drive/folders/1mn0bKCHCBIDc1Sncn5i571_X8HH7cMqK?usp=sharing", icon: "external"}
+      - {label: "GitHub Repo", url: "https://github.com/sbharahap/dewa-fx", icon: "github"}
     media:
       - {file: "dewafx_present.jpg", caption: "Presenting the DEWA FX algorithmic gold trading architecture and live validation"}
       - {file: "dewafx_signals.jpg", caption: "SwiftUI mobile companion displaying live gold signals and execution tracking"}
