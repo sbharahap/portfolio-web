@@ -840,20 +840,22 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 13px;
+  padding: 7px 14px;
   border-radius: 8px;
-  border: 1px solid var(--btn-blue-border);
-  background: var(--btn-blue-bg);
-  color: var(--btn-blue-ink);
+  border: 1px solid #F87171;
+  background: #DC2626;
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 .modal-close-btn:hover {
-  background: var(--btn-blue-hover-bg);
-  color: var(--btn-blue-hover-ink);
+  background: #EF4444;
+  border-color: #FCA5A5;
+  color: #FFFFFF;
+  transform: translateY(-1px);
 }
 .project-modal-scroll {
   overflow-y: auto;
@@ -1468,16 +1470,17 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   position: fixed;
   top: 18px;
   right: 22px;
-  background: var(--btn-blue-bg);
-  border: 1px solid var(--btn-blue-border);
-  color: var(--btn-blue-ink);
+  background: #DC2626;
+  border: 1px solid #F87171;
+  color: #FFFFFF;
   font-size: 13.5px;
   font-weight: 600;
   padding: 8px 15px;
   border-radius: 8px;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
-.lightbox-close:hover { background: var(--btn-blue-hover-bg); color: #FFFFFF; }
+.lightbox-close:hover { background: #EF4444; border-color: #FCA5A5; color: #FFFFFF; }
 
 /* Subtle scroll reveal */
 .reveal {
