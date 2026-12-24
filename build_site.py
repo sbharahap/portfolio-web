@@ -1945,10 +1945,30 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
                 cat_counts[ck] = 0
             cat_counts[ck] += 1
     tiles_html = "".join(tile_parts)
+
+    other_cases_html = ""
+    other_ids_list = page_cfg.get("other_cases", [])
+    if other_ids_list:
+        other_tiles = []
+        for cid in other_ids_list:
+            t_html, d_html = render_case_tile_and_template(cid, cases_map, asset_prefix)
+            other_tiles.append(t_html)
+            tpl_parts.append(d_html)
+        other_heading = page_cfg.get("other_work_heading", "Other portfolio projects")
+        other_intro = page_cfg.get("other_work_intro", "")
+        other_intro_html = f'<p class="other-work-intro" style="color:var(--muted);margin:6px 0 22px;max-width:680px;font-size:15px;">{esc(other_intro)}</p>' if other_intro else ""
+        other_cases_html = (
+            f'<div style="margin-top:44px;">'
+            f'  <h3 class="sub-heading" style="margin-top:0;margin-bottom:4px;">{icon_svg("folder", 18)}<span>{esc(other_heading)}</span></h3>'
+            f'  {other_intro_html}'
+            f'  <div class="tiles-grid">{"".join(other_tiles)}</div>'
+            f'</div>'
+        )
+
     templates_html = "".join(tpl_parts)
 
     filter_bar_html = ""
-    if len(cat_order) >= 2:
+    if len(cat_order) >= 2 and not other_ids_list:
         f_btns = [
             f'<button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">'
             f'<span>All Projects</span><span class="filter-count">{len(case_ids_list)}</span></button>'
@@ -2223,6 +2243,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
         </div>
         {filter_bar_html}
         <div class="tiles-grid">{tiles_html}</div>
+        {other_cases_html}
         {templates_html}
       </div>
     </section>
@@ -2376,23 +2397,29 @@ def main():
             depth = len(route.split("/"))
             asset_prefix = ("../" * depth) + "assets/"
             case_ids = [p["id"] for p in merged.get("projects", []) if p["id"] in cases_map]
+            all_ai_case_ids = list(cases_doc["tracks"]["full"].get("cases", []))
+            other_case_ids = [cid for cid in all_ai_case_ids if cid not in case_ids and cid in cases_map]
             page_cfg = {
                 "route": route,
                 "preset_data": merged,
-                "role_badge": ov.get("portfolio_role_label", "Tailored Technical Portfolio"),
+                "role_badge": ov.get("portfolio_role_label", "AI Engineer · Computer Vision & LLM"),
                 "headline": "Native Apple apps, on-device computer vision, and media pipelines.",
                 "custom_summary": ov.get("summary"),
                 "cv_pdf": ov.get("portfolio_cv_pdf", ""),
                 "work_heading": "Selected Apple, vision & media projects",
                 "work_intro": "Projects focused on Swift, SwiftUI, AVFoundation, Core AI, Core ML, Apple Vision, and on-device media processing.",
+                "other_work_heading": "Other Portfolio Projects",
+                "other_work_intro": "Additional AI, RAG, computer vision, and machine learning projects across cloud AWS, local Ollama, and industrial deployments.",
+                "other_cases": other_case_ids,
                 "stats": [
-                    {"value": "4 Native Apps", "label": "macOS, iPadOS & iOS in Swift & SwiftUI", "icon": "cpu"},
-                    {"value": "50% Lighter ML", "label": "Half-precision Core ML + 21-point hand tracking", "icon": "layers"},
-                    {"value": "Top 3 Indonesia", "label": "Best Final Project, Apple Developer Academy @ UC", "icon": "shield"},
+                    {"value": "3 Years", "label": "AI/ML experience across full-time & internship roles", "icon": "briefcase"},
+                    {"value": "10 AI Projects", "label": "Cloud AWS, local Ollama, industrial CCTV & Apple apps", "icon": "layers"},
+                    {"value": "Best Final Project", "label": "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", "icon": "award"},
                 ],
                 "cases": case_ids,
                 "show_publications": True,
-                "show_hackathon": False,
+                "show_hackathon": True,
+                "awards_key": "awards_gallery_math",
                 "show_certifications": True,
             }
             html_out = render_page(page_cfg, pool, cases_doc, asset_prefix)

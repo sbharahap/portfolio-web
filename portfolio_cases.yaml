@@ -13,7 +13,7 @@ tracks:
     stats:
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "10 AI Projects", label: "Cloud AWS, local Ollama, industrial CCTV & Apple apps", icon: "layers"}
-      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)", icon: "award"}
+      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [mira_ai, tanya_ai, jobell, invelio, vireel, agarscope, optense, gocart, virtuka, dewafx]
     show_publications: true
     show_hackathon: true
@@ -49,7 +49,7 @@ tracks:
     stats:
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% accuracy)", icon: "shield"}
-      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC (1 of 3 in Indonesia)", icon: "award"}
+      - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [optense, agarscope, gocart, virtuka]
     show_publications: true
     show_hackathon: false
