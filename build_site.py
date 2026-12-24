@@ -2357,22 +2357,24 @@ def main():
         write_route(route, html_out)
         built.append(f"/{route}" if route else "/")
 
-    # 2. Build optional per-company Tailored Pages (/p/<slug>) for overrides that set `portfolio_slug`
+    # 2. Build optional per-company Tailored Pages (/p/<slug> or /<portfolio_route>)
     if os.path.isdir(APPS_DIR):
         for fn in sorted(os.listdir(APPS_DIR)):
             if not fn.endswith(".yaml") or fn.startswith("_"):
                 continue
             ov = load_yaml(os.path.join(APPS_DIR, fn))
+            custom_route = ov.get("portfolio_route")
             slug = ov.get("portfolio_slug")
-            if not slug:
+            if not custom_route and not slug:
                 continue
             base_preset = load_yaml(os.path.join(PRESETS_DIR, f"{ov['preset']}.yaml"))
             merged = dict(base_preset)
             for k in ("skill_groups", "experiences", "projects", "publications", "certifications"):
                 if k in ov:
                     merged[k] = ov[k]
-            route = f"p/{slug}"
-            asset_prefix = "../../assets/"
+            route = custom_route.strip("/") if custom_route else f"p/{slug}"
+            depth = len(route.split("/"))
+            asset_prefix = ("../" * depth) + "assets/"
             case_ids = [p["id"] for p in merged.get("projects", []) if p["id"] in cases_map]
             page_cfg = {
                 "route": route,
