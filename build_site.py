@@ -2403,7 +2403,7 @@ def main():
                 "route": route,
                 "preset_data": merged,
                 "role_badge": ov.get("portfolio_role_label", "AI Engineer · Computer Vision & LLM"),
-                "headline": "Native Apple apps, on-device computer vision, and media pipelines.",
+                "headline": "Building on-device computer vision and AI apps for iOS, iPadOS, and macOS.",
                 "custom_summary": ov.get("summary"),
                 "cv_pdf": ov.get("portfolio_cv_pdf", ""),
                 "work_heading": "Selected Apple, vision & media projects",
