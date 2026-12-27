@@ -60,6 +60,12 @@
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
   --radius: 12px;
   --maxw: 1120px;
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --t-fast: 140ms;
+  --t-med: 260ms;
+  --t-slow: 520ms;
 }
 
 html[data-theme="light"] {
@@ -107,6 +113,14 @@ html[data-theme="light"] {
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+::selection {
+  background: var(--volt-tint);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--volt-solid);
+  outline-offset: 2px;
+}
 body {
   margin: 0;
   background-color: var(--bg);
@@ -150,6 +164,18 @@ a:hover { text-decoration: underline; }
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--volt);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0.9;
+}
 .nav-inner {
   max-width: var(--maxw);
   margin: 0 auto;
@@ -184,15 +210,33 @@ a:hover { text-decoration: underline; }
   font-weight: 500;
 }
 .nav-links a.nav-item {
+  position: relative;
   color: var(--body);
-  padding: 5px 8px;
+  padding: 5px 9px;
   border-radius: 7px;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
 }
-.nav-links a.nav-item:hover {
+.nav-links a.nav-item::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--volt-solid);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--t-med) var(--ease-out);
+}
+.nav-links a.nav-item:hover,
+.nav-links a.nav-item.active {
   color: var(--ink);
   background: var(--surface-2);
   text-decoration: none;
+}
+.nav-links a.nav-item.active::after {
+  transform: scaleX(1);
 }
 .theme-toggle {
   display: inline-flex;
@@ -205,13 +249,16 @@ a:hover { text-decoration: underline; }
   background: var(--btn-blue-bg);
   color: var(--btn-blue-ink);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 .theme-toggle:hover {
   background: var(--btn-blue-hover-bg);
   color: var(--btn-blue-hover-ink);
   transform: translateY(-1px);
 }
+.theme-toggle:active { transform: scale(0.94); }
+.theme-toggle svg { transition: transform 240ms var(--ease-out); }
+.theme-toggle.is-spinning svg { transform: rotate(180deg); }
 .theme-toggle .icon-moon { display: none; }
 html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
 html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
@@ -304,6 +351,12 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   box-shadow: 0 6px 18px var(--volt-card-glow);
   text-decoration: none;
 }
+.btn:active,
+.nav-cta:active,
+.filter-btn:active,
+.case-link:active {
+  transform: scale(0.975);
+}
 .btn-primary {
   background: var(--volt);
   border-color: var(--volt-border);
@@ -360,6 +413,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 17.5px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
   line-height: 1.2;
 }
@@ -497,6 +551,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
 }
 .filter-count {
   font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
   opacity: 0.85;
   padding: 1px 6px;
   border-radius: 999px;
@@ -517,6 +572,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   gap: 20px;
 }
 .project-tile {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -525,14 +581,37 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   flex-direction: column;
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform var(--t-med) var(--ease-out), border-color var(--t-med) var(--ease-out), box-shadow var(--t-med) var(--ease-out);
 }
+.project-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(217, 70, 239, 0.10),
+    rgba(56, 189, 248, 0.04) 45%,
+    transparent 70%
+  );
+  transition: opacity 280ms var(--ease-out);
+}
+.project-tile:hover::after { opacity: 1; }
 .project-tile:hover,
 .project-tile:focus-visible {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--volt-border);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), 0 0 24px var(--volt-card-glow);
   outline: none;
+}
+.project-tile:active { transform: translateY(-1px) scale(0.992); }
+.project-tile.filter-enter {
+  animation: tileFilterIn 340ms var(--ease-out) both;
+}
+@keyframes tileFilterIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: none; }
 }
 .tile-thumb {
   position: relative;
@@ -652,6 +731,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
 .tile-metric strong {
   color: var(--accent);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   margin-right: 4px;
 }
 .tile-footer {
@@ -674,13 +754,15 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border: 1px solid var(--btn-blue-border);
   background: var(--btn-blue-bg);
   color: var(--btn-blue-ink);
-  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
 }
+.tile-cta .ic { transition: transform var(--t-med) var(--ease-out); }
 .project-tile:hover .tile-cta {
   background: var(--btn-blue-hover-bg);
   border-color: var(--volt-border);
   color: var(--btn-blue-hover-ink);
 }
+.project-tile:hover .tile-cta .ic { transform: translateX(3px); }
 
 /* Project Detail Modal */
 .project-modal {
@@ -694,8 +776,17 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   padding: 24px 18px;
   align-items: center;
   justify-content: center;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
 }
-.project-modal.open { display: flex; }
+.project-modal.open {
+  display: flex;
+  opacity: 1;
+}
+.project-modal.closing {
+  opacity: 0;
+  transition: opacity 160ms var(--ease-in);
+}
 .project-modal-dialog {
   width: 100%;
   max-width: 980px;
@@ -707,11 +798,18 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalIn 0.18s ease-out;
+  transform: translateY(14px) scale(0.98);
+  opacity: 0;
+  transition: transform 320ms var(--ease-out), opacity 240ms var(--ease-out);
 }
-@keyframes modalIn {
-  from { opacity: 0; transform: translateY(10px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.project-modal.open .project-modal-dialog {
+  transform: none;
+  opacity: 1;
+}
+.project-modal.closing .project-modal-dialog {
+  transform: translateY(8px) scale(0.985);
+  opacity: 0;
+  transition: transform 160ms var(--ease-in), opacity 140ms var(--ease-in);
 }
 .project-modal-bar {
   display: flex;
@@ -1390,8 +1488,17 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   align-items: center;
   justify-content: center;
   padding: 24px;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out);
 }
-.lightbox.open { display: flex; }
+.lightbox.open {
+  display: flex;
+  opacity: 1;
+}
+.lightbox.closing {
+  opacity: 0;
+  transition: opacity 150ms var(--ease-in);
+}
 .lightbox-inner {
   max-width: 94vw;
   max-height: 90vh;
@@ -1399,6 +1506,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   flex-direction: column;
   align-items: center;
   gap: 12px;
+  transform: scale(0.97);
+  transition: transform 240ms var(--ease-out);
+}
+.lightbox.open .lightbox-inner { transform: none; }
+.lightbox.closing .lightbox-inner {
+  transform: scale(0.97);
+  transition: transform 150ms var(--ease-in);
 }
 .lightbox img {
   max-width: 94vw;
@@ -1423,15 +1537,30 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   padding: 8px 15px;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
 }
 .lightbox-close:hover { background: #EF4444; border-color: #FCA5A5; color: #FFFFFF; }
+.lightbox-close:active { transform: scale(0.96); }
 
-/* Subtle scroll reveal */
+/* Rehearsed Hero Entrance & Purposeful Scroll Reveal */
+.hero-anim {
+  animation: heroEnter var(--t-slow) var(--ease-out) both;
+}
+.hero-anim-1 { animation-delay: 40ms; }
+.hero-anim-2 { animation-delay: 100ms; }
+.hero-anim-3 { animation-delay: 160ms; }
+.hero-anim-4 { animation-delay: 220ms; }
+.hero-anim-5 { animation-delay: 270ms; }
+.hero-anim-portrait { animation-delay: 140ms; }
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
 .reveal {
   opacity: 1;
   transform: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 480ms var(--ease-out), transform 480ms var(--ease-out);
 }
 .js-ready .reveal {
   opacity: 0;
@@ -1440,6 +1569,47 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
 .js-ready .reveal.in-view {
   opacity: 1;
   transform: none;
+}
+.exp-card::before {
+  transition: transform 380ms var(--ease-out), box-shadow 380ms var(--ease-out);
+}
+.js-ready .exp-card:not(.in-view)::before {
+  transform: scale(0.5);
+  box-shadow: 0 0 0 0 var(--volt-tint);
+}
+.js-ready .exp-card.in-view::before {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-anim,
+  .project-tile.filter-enter {
+    animation: none !important;
+  }
+  .js-ready .reveal,
+  .js-ready .exp-card:not(.in-view)::before {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .project-tile::after { display: none; }
+  .project-tile:hover,
+  .stat-card:hover,
+  .btn:hover,
+  .nav-cta:hover,
+  .filter-btn:hover,
+  .cert-item:hover {
+    transform: none !important;
+  }
+  .project-tile:hover .tile-thumb img,
+  .project-tile:hover .tile-cta .ic,
+  .theme-toggle.is-spinning svg {
+    transform: none !important;
+  }
+  .project-modal-dialog,
+  .lightbox-inner {
+    transform: none !important;
+  }
 }
 
 @media (max-width: 860px) {
@@ -1473,6 +1643,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
         <a class="nav-cta" href="../assets/cv/Satria_Tutor_Coding_AI.pdf" target="_blank" rel="noopener"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download CV</span></a>
       </nav>
     </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -1480,18 +1651,18 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>Coding &amp; AI Tutor · Junior &amp; Senior High School</span></div>
-            <h1>Teaching junior and senior high school students to code and understand AI step by step.</h1>
-            <p class="hero-summary">Computer Science graduate and AI/ML Engineer who teaches Coding and AI to junior and senior high school students. Leads live weekly coding classes at Les Koding Indonesia and builds applied AI systems in Python, PyTorch, and Swift, backed by prior mathematics teaching at Beta Belajar, Zenius, and CoLearn. Combines real software engineering practice with clear, step-by-step instruction and national medals in Informatics and Mathematics.</p>
-            <div class="actions">
+            <div class="eyebrow hero-anim hero-anim-1"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg><span>Coding &amp; AI Tutor · Junior &amp; Senior High School</span></div>
+            <h1 class="hero-anim hero-anim-2">Teaching junior and senior high school students to code and understand AI step by step.</h1>
+            <p class="hero-summary hero-anim hero-anim-3">Computer Science graduate and AI/ML Engineer who teaches Coding and AI to junior and senior high school students. Leads live weekly coding classes at Les Koding Indonesia and builds applied AI systems in Python, PyTorch, and Swift, backed by prior mathematics teaching at Beta Belajar, Zenius, and CoLearn. Combines real software engineering practice with clear, step-by-step instruction and national medals in Informatics and Mathematics.</p>
+            <div class="actions hero-anim hero-anim-4">
               <a class="btn btn-primary" href="../assets/cv/Satria_Tutor_Coding_AI.pdf" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Download CV (PDF)</span></a>
               <a class="btn" href="mailto:satriabaladewaharahap@gmail.com"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z"/><polyline points="22,8 12,13 2,8"/></svg><span>Email Me</span></a>
               <a class="btn" href="https://linkedin.com/in/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
               <a class="btn" href="https://github.com/sbharahap" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
             </div>
-            <div class="stat-row"><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>    <div class="stat-val">Live Classes</div>  </div>  <div class="stat-lbl">Les Koding Indonesia · Multi-level cohorts</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon gold"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div class="stat-val">Silver &amp; Gold</div>  </div>  <div class="stat-lbl">National Informatics &amp; Math medals</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>    <div class="stat-val">1,441+</div>  </div>  <div class="stat-lbl">Step-by-step STEM &amp; math explanations</div></div></div>
+            <div class="stat-row hero-anim hero-anim-5"><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>    <div class="stat-val">Live Classes</div>  </div>  <div class="stat-lbl">Les Koding Indonesia · Multi-level cohorts</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon gold"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg></span>    <div class="stat-val">Silver &amp; Gold</div>  </div>  <div class="stat-lbl">National Informatics &amp; Math medals</div></div><div class="stat-card">  <div class="stat-head">    <span class="stat-icon"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>    <div class="stat-val">1,441+</div>  </div>  <div class="stat-lbl">Step-by-step STEM &amp; math explanations</div></div></div>
           </div>
-          <div class="portrait-frame">
+          <div class="portrait-frame hero-anim hero-anim-portrait">
             <img src="../assets/media/satria_portrait.jpg" alt="Satria Baladewa Harahap" width="960" height="960">
             <div class="portrait-meta">
               <div class="portrait-line"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Sidoarjo / Surabaya, Indonesia</span></div>
@@ -1735,7 +1906,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   </div>
 
   <script>(function() {
-  // 1. Theme toggle (defaults to dark, persists user choice)
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Theme toggle (defaults to dark, persists user choice, subtle spin feedback)
   var root = document.documentElement;
   var saved = null;
   try { saved = localStorage.getItem('satria-theme'); } catch (e) {}
@@ -1748,13 +1921,61 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
       var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('satria-theme', next); } catch (e) {}
+      if (!reducedMotion) {
+        toggleBtn.classList.add('is-spinning');
+        setTimeout(function() { toggleBtn.classList.remove('is-spinning'); }, 260);
+      }
     });
   }
 
-  // 2. Lightbox zoom (works on both page images & images inside Project Detail Modal)
+  // 2. Top Reading Progress Hairline + Active Nav Section Spy (rAF throttled)
+  var progBar = document.getElementById('scroll-progress');
+  var navItems = Array.prototype.slice.call(document.querySelectorAll('.nav-item[href^="#"]'));
+  var trackedSections = navItems.map(function(a) {
+    var sec = document.querySelector(a.getAttribute('href'));
+    return sec ? { link: a, el: sec } : null;
+  }).filter(Boolean);
+  var scrollTicking = false;
+  function updateScrollState() {
+    scrollTicking = false;
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    if (progBar && docH > 0) {
+      var pct = Math.min(1, Math.max(0, window.scrollY / docH));
+      progBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
+    }
+    if (trackedSections.length) {
+      var y = window.scrollY + 130;
+      var activeLink = null;
+      for (var i = 0; i < trackedSections.length; i++) {
+        if (trackedSections[i].el.offsetTop <= y) activeLink = trackedSections[i].link;
+      }
+      navItems.forEach(function(a) { a.classList.toggle('active', a === activeLink); });
+    }
+  }
+  window.addEventListener('scroll', function() {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScrollState);
+    }
+  }, { passive: true });
+  updateScrollState();
+
+  // 3. Pointer-tracked subtle specular spotlight on project tiles
+  if (!reducedMotion && window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.project-tile').forEach(function(tile) {
+      tile.addEventListener('pointermove', function(e) {
+        var r = tile.getBoundingClientRect();
+        tile.style.setProperty('--mx', (e.clientX - r.left).toFixed(1) + 'px');
+        tile.style.setProperty('--my', (e.clientY - r.top).toFixed(1) + 'px');
+      });
+    });
+  }
+
+  // 4. Lightbox zoom with smooth enter + exit (works on page & modal images)
   var lb = document.getElementById('lightbox');
   var lbImg = document.getElementById('lightbox-img');
   var lbCap = document.getElementById('lightbox-cap');
+  var lbTimer = null;
   function bindZoom(scope) {
     if (!lb) return;
     (scope || document).querySelectorAll('[data-zoom]').forEach(function(img) {
@@ -1762,42 +1983,77 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
       img.dataset.zoomBound = '1';
       img.addEventListener('click', function(e) {
         e.stopPropagation();
+        if (lbTimer) { clearTimeout(lbTimer); lbTimer = null; }
+        lb.classList.remove('closing');
         lbImg.src = img.getAttribute('src');
         lbImg.alt = img.getAttribute('alt') || '';
         lbCap.textContent = img.getAttribute('data-caption') || '';
+        lb.style.display = 'flex';
+        void lb.offsetWidth;
         lb.classList.add('open');
       });
     });
   }
-  function closeLb() { if (lb) lb.classList.remove('open'); }
+  function closeLb() {
+    if (!lb || !lb.classList.contains('open')) return;
+    if (reducedMotion) {
+      lb.classList.remove('open', 'closing');
+      lb.style.display = 'none';
+      return;
+    }
+    lb.classList.add('closing');
+    lb.classList.remove('open');
+    lbTimer = setTimeout(function() {
+      lb.classList.remove('closing');
+      lb.style.display = 'none';
+      lbTimer = null;
+    }, 160);
+  }
   if (lb) {
     bindZoom(document);
     document.getElementById('lightbox-close').addEventListener('click', closeLb);
     lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
   }
 
-  // 3. Interactive Project Detail Modal (Tiles Gallery)
+  // 5. Interactive Project Detail Modal with choreographed enter + exit
   var pModal = document.getElementById('project-modal');
   var pBody = document.getElementById('project-modal-body');
   var pTitle = document.getElementById('project-modal-title');
   var pScroll = document.getElementById('project-modal-scroll');
+  var modalTimer = null;
   function openProjectModal(caseId, titleText) {
     var tpl = document.getElementById('tpl-' + caseId);
     if (!tpl || !pModal || !pBody) return;
+    if (modalTimer) { clearTimeout(modalTimer); modalTimer = null; }
+    pModal.classList.remove('closing');
     pBody.innerHTML = '';
     pBody.appendChild(tpl.content.cloneNode(true));
     if (pTitle) pTitle.textContent = titleText || 'Project Details';
-    pModal.classList.add('open');
+    pModal.style.display = 'flex';
     document.body.classList.add('modal-open');
     if (pScroll) pScroll.scrollTop = 0;
     bindZoom(pBody);
+    void pModal.offsetWidth;
+    pModal.classList.add('open');
   }
   function closeProjectModal() {
-    if (!pModal || !pBody) return;
+    if (!pModal || !pBody || !pModal.classList.contains('open')) return;
+    if (reducedMotion) {
+      pModal.classList.remove('open', 'closing');
+      pModal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+      pBody.innerHTML = '';
+      return;
+    }
+    pModal.classList.add('closing');
     pModal.classList.remove('open');
-    document.body.classList.remove('modal-open');
-    // Clearing modal body immediately stops any playing video or YouTube iframe
-    pBody.innerHTML = '';
+    modalTimer = setTimeout(function() {
+      pModal.classList.remove('closing');
+      pModal.style.display = 'none';
+      document.body.classList.remove('modal-open');
+      pBody.innerHTML = '';
+      modalTimer = null;
+    }, 170);
   }
   document.querySelectorAll('[data-open-modal]').forEach(function(tile) {
     var cid = tile.getAttribute('data-open-modal');
@@ -1826,10 +2082,10 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
     }
   });
 
-  // 4. Category Filter Bar for Project Tiles (supports multi-category tags)
+  // 6. FLIP-Animated Category Filter Bar for Project Tiles
   var filterBtns = document.querySelectorAll('[data-filter]');
   if (filterBtns.length) {
-    var tiles = document.querySelectorAll('.project-tile[data-categories]');
+    var tiles = Array.prototype.slice.call(document.querySelectorAll('.project-tile[data-categories]'));
     filterBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         var cat = btn.getAttribute('data-filter');
@@ -1838,23 +2094,72 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           b.classList.toggle('active', isAct);
           b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
+
+        // FIRST: record rects of currently visible tiles
+        var firstRects = new Map();
+        if (!reducedMotion) {
+          tiles.forEach(function(t) {
+            if (!t.classList.contains('is-hidden')) {
+              firstRects.set(t, t.getBoundingClientRect());
+            }
+          });
+        }
+
+        // Toggle visibility
+        var newlyShown = [];
         tiles.forEach(function(tile) {
           var cats = (tile.getAttribute('data-categories') || '').split(' ');
           var show = (cat === 'all') || (cats.indexOf(cat) !== -1);
+          var wasHidden = tile.classList.contains('is-hidden');
+          tile.classList.remove('filter-enter');
+          tile.style.animationDelay = '';
           tile.classList.toggle('is-hidden', !show);
-          if (show) tile.classList.add('in-view');
+          if (show) {
+            tile.classList.add('in-view');
+            if (wasHidden) newlyShown.push(tile);
+          }
+        });
+
+        if (reducedMotion) return;
+
+        // LAST + INVERT + PLAY for surviving tiles
+        tiles.forEach(function(tile) {
+          if (tile.classList.contains('is-hidden') || !firstRects.has(tile)) return;
+          var first = firstRects.get(tile);
+          var last = tile.getBoundingClientRect();
+          var dx = first.left - last.left;
+          var dy = first.top - last.top;
+          if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+            tile.style.transition = 'none';
+            tile.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            tile.getBoundingClientRect();
+            tile.style.transition = 'transform 360ms cubic-bezier(0.16, 1, 0.3, 1)';
+            tile.style.transform = '';
+            setTimeout(function() { tile.style.transition = ''; }, 380);
+          }
+        });
+
+        // Gentle staggered arrival for newly visible tiles (capped stagger)
+        newlyShown.forEach(function(tile, idx) {
+          tile.style.animationDelay = Math.min(idx * 35, 175) + 'ms';
+          tile.classList.add('filter-enter');
         });
       });
     });
   }
 
-  // 5. Subtle scroll reveal (progressive enhancement)
-  if ('IntersectionObserver' in window) {
+  // 7. Purposeful Scroll Reveal with capped sibling stagger
+  if ('IntersectionObserver' in window && !reducedMotion) {
     document.body.classList.add('js-ready');
     var obs = new IntersectionObserver(function(entries) {
+      var batchIdx = 0;
       entries.forEach(function(en) {
         if (en.isIntersecting) {
+          var delay = Math.min(batchIdx * 45, 180);
+          batchIdx++;
+          en.target.style.transitionDelay = delay + 'ms';
           en.target.classList.add('in-view');
+          setTimeout(function(el) { el.style.transitionDelay = ''; }, 560 + delay, en.target);
           obs.unobserve(en.target);
         }
       });
