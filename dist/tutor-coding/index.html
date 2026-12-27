@@ -1023,6 +1023,54 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   gap: 8px;
 }
 
+/* Interactive Embedded Slide Deck inside Modal */
+.deck-embed-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.deck-embed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.deck-embed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.deck-embed-title .ic { color: var(--volt-text); }
+.deck-embed-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #080B0F;
+}
+.deck-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.deck-embed-hint {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 9px 15px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
 /* Responsive YouTube Embeds */
 .yt-grid {
   display: grid;
@@ -1527,6 +1575,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           <div class="par-col"><h4>Outcome</h4><p>Helped junior and senior high school students build working code step by step with confidence, bridging foundational programming logic toward modern Python and AI workflows.</p></div>
         </div>
         
+        
         <div class="yt-grid yt-three"><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/llUkmHnebvk?rel=0"       title="Live Coding Class Sample 1 · Les Koding Indonesia" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>Live Coding Class Sample 1 · Les Koding Indonesia</span>    <a href="https://youtu.be/llUkmHnebvk" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/IBCRvOH6FHg?rel=0&start=515"       title="Live Coding Class Sample 2 · Les Koding Indonesia" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>Live Coding Class Sample 2 · Les Koding Indonesia</span>    <a href="https://www.youtube.com/watch?v=IBCRvOH6FHg&amp;t=515s" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/MSGIWgc6dwo?rel=0"       title="Live Coding Class Sample 3 · Les Koding Indonesia" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>Live Coding Class Sample 3 · Les Koding Indonesia</span>    <a href="https://youtu.be/MSGIWgc6dwo" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div></div>
         
         <div class="tool-row"><span class="tool-pill">Coding &amp; AI Instruction (Junior &amp; Senior High School)</span><span class="tool-pill">Live Online Teaching</span><span class="tool-pill">Python</span><span class="tool-pill">JavaScript</span><span class="tool-pill">C++</span><span class="tool-pill">PyTorch</span><span class="tool-pill">TensorFlow</span><span class="tool-pill">Git / GitHub</span></div>
@@ -1550,6 +1599,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           <div class="par-col"><h4>Outcome</h4><p>Delivered a reusable 16-chapter UTBK math curriculum that makes complex quadratic equations and quantitative reasoning accessible for self-paced senior high school learners.</p></div>
         </div>
         
+        
         <div class="yt-grid yt-single"><div class="yt-card">  <div class="yt-frame">    <iframe src="https://www.youtube-nocookie.com/embed/vvTuK0PH--g?rel=0&start=20"       title="Penalaran Kuantitatif: Persamaan Kuadrat Soal HOTS 1 · Beta Belajar" loading="lazy"       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"       allowfullscreen></iframe>  </div>  <div class="yt-cap">    <span>Penalaran Kuantitatif: Persamaan Kuadrat Soal HOTS 1 · Beta Belajar</span>    <a href="https://www.youtube.com/watch?v=vvTuK0PH--g&amp;t=20s" target="_blank" rel="noopener"><svg class="ic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg><span>YouTube</span></a>  </div></div></div>
         <div class="media-area"><div class="media-grid"><div class="media-item"><div class="media-stage"><img src="../assets/media/tutor_betabelajar.jpg" alt="Handwritten UTBK Quantitative Reasoning lesson screenshot (Beta Belajar)" width="768" height="1024" data-zoom="1" data-caption="Handwritten UTBK Quantitative Reasoning lesson screenshot (Beta Belajar)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Handwritten UTBK Quantitative Reasoning lesson screenshot (Beta Belajar)</span></div></div></div></div>
         <div class="tool-row"><span class="tool-pill">Mathematics Instruction (Junior &amp; Senior High School, UTBK)</span><span class="tool-pill">Video Lesson Production</span><span class="tool-pill">Pen Tablet Instruction</span><span class="tool-pill">Video Editing</span><span class="tool-pill">Problem Solving</span></div>
@@ -1572,6 +1622,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           <div class="par-col"><h4>How I Teach</h4><p>Authored 1,441 step-by-step written solutions on ZenBot (Dec 2020 to Jan 2022) using LaTeX and MS Word Equation, and produced hundreds of pen-tablet video explanations for CoLearn (Mar to May 2021) covering junior and senior high school topics.</p></div>
           <div class="par-col"><h4>Outcome</h4><p>Built a strong track record of clear, concise mathematical communication across both written LaTeX formats and recorded video lessons for Indonesian school curricula.</p></div>
         </div>
+        
         
         
         <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/tutor_zenius.jpg" alt="Zenius ZenBot: step-by-step LaTeX math solution for senior high school linear systems (SPLTV)" width="768" height="1024" data-zoom="1" data-caption="Zenius ZenBot: step-by-step LaTeX math solution for senior high school linear systems (SPLTV)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Zenius ZenBot: step-by-step LaTeX math solution for senior high school linear systems (SPLTV)</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/tutor_colearn.jpg" alt="CoLearn: handwritten pen-tablet trigonometry video explanation for senior high school students" width="768" height="1024" data-zoom="1" data-caption="CoLearn: handwritten pen-tablet trigonometry video explanation for senior high school students" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>CoLearn: handwritten pen-tablet trigonometry video explanation for senior high school students</span></div></div></div></div>
@@ -1775,10 +1826,10 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
     }
   });
 
-  // 4. Category Filter Bar for Project Tiles
+  // 4. Category Filter Bar for Project Tiles (supports multi-category tags)
   var filterBtns = document.querySelectorAll('[data-filter]');
   if (filterBtns.length) {
-    var tiles = document.querySelectorAll('.project-tile[data-category]');
+    var tiles = document.querySelectorAll('.project-tile[data-categories]');
     filterBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         var cat = btn.getAttribute('data-filter');
@@ -1788,7 +1839,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
         tiles.forEach(function(tile) {
-          var show = (cat === 'all') || (tile.getAttribute('data-category') === cat);
+          var cats = (tile.getAttribute('data-categories') || '').split(' ');
+          var show = (cat === 'all') || (cats.indexOf(cat) !== -1);
           tile.classList.toggle('is-hidden', !show);
           if (show) tile.classList.add('in-view');
         });

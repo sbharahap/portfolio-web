@@ -1023,6 +1023,54 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   gap: 8px;
 }
 
+/* Interactive Embedded Slide Deck inside Modal */
+.deck-embed-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.deck-embed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.deck-embed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.deck-embed-title .ic { color: var(--volt-text); }
+.deck-embed-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #080B0F;
+}
+.deck-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.deck-embed-hint {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 9px 15px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
 /* Responsive YouTube Embeds */
 .yt-grid {
   display: grid;
@@ -1495,7 +1543,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
     </article>
     
     <article class="project-tile reveal" role="button" tabindex="0" data-open-modal="case-mt_partner_delivery" data-modal-title="Delivering Applied Software Products with External Partners">
-      <div class="tile-thumb">  <img src="../assets/media/mira_ai_1.jpg" alt="Delivering Applied Software Products with External Partners" width="1400" height="988" loading="lazy">  </div>
+      <div class="tile-thumb">  <img src="../assets/media/mira_ai_1.jpg" alt="Delivering Applied Software Products with External Partners" width="1920" height="1080" loading="lazy">  </div>
       <div class="tile-body">
         
         <div class="tile-tag">Cross-Partner Product Delivery · Apple Developer Institute for AIML @ UC</div>
@@ -1542,6 +1590,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
         </div>
         
         
+        
         <div class="media-area"><div class="media-grid three-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/optense_unilever.jpg" alt="On-site deployment with Unilever Indonesia team in Surabaya" width="1248" height="702" data-zoom="1" data-caption="On-site deployment with Unilever Indonesia team in Surabaya" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>On-site deployment with Unilever Indonesia team in Surabaya</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/optense_hairnet.jpg" alt="Site visit to Unilever Indonesia factory in Surabaya, Indonesia" width="648" height="387" data-zoom="1" data-caption="Site visit to Unilever Indonesia factory in Surabaya, Indonesia" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Site visit to Unilever Indonesia factory in Surabaya, Indonesia</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/optense_app.jpg" alt="Mobile alert interface built for HSE supervisors" width="1400" height="925" data-zoom="1" data-caption="Mobile alert interface built for HSE supervisors" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Mobile alert interface built for HSE supervisors</span></div></div><div class="media-item media-wide"><div class="media-stage"><img src="../assets/media/optense_exposure.jpg" alt="Press coverage across IDN Times, Liputan 6, and Uzone.id" width="1600" height="693" data-zoom="1" data-caption="Press coverage across IDN Times, Liputan 6, and Uzone.id" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Press coverage across IDN Times, Liputan 6, and Uzone.id</span></div></div></div></div>
         <div class="tool-row"><span class="tool-pill">Stakeholder Communication</span><span class="tool-pill">Product Scoping</span><span class="tool-pill">Cross-Functional Collaboration</span><span class="tool-pill">Performance Benchmarking</span></div>
       </div>
@@ -1563,6 +1612,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           <div class="par-col"><h4>What I Built</h4><p>Planned and produced daily Instagram carousels, Stories, and TikTok Reels covering economic news, forex, stocks, and crypto. Streamlined daily production with ChatGPT copywriting alongside Leonardo AI and Gemini visuals.</p></div>
           <div class="par-col"><h4>Outcome</h4><p>Grew TikTok by +375% (40K to 190K) and Instagram by +600% (25K to 175K) with viral posts reaching 100K to 5M views; awarded Best Employee for 6 consecutive months.</p></div>
         </div>
+        
         
         
         <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/bitorex_tiktok.jpg" alt="Bitorex Post TikTok channel (@bitorexpost, 200K+ followers &amp; 6.1M likes)" width="720" height="1565" data-zoom="1" data-caption="Bitorex Post TikTok channel (@bitorexpost, 200K+ followers &amp; 6.1M likes)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Bitorex Post TikTok channel (@bitorexpost, 200K+ followers &amp; 6.1M likes)</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/bitorex_ig.jpg" alt="Bitorex Post verified Instagram channel (@bitorexpost, 200K+ followers)" width="720" height="1565" data-zoom="1" data-caption="Bitorex Post verified Instagram channel (@bitorexpost, 200K+ followers)" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Bitorex Post verified Instagram channel (@bitorexpost, 200K+ followers)</span></div></div></div></div>
@@ -1588,7 +1638,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
         </div>
         
         
-        <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/mira_ai_1.jpg" alt="Regulatory research product delivered with Jakarta consulting partner" width="1400" height="988" data-zoom="1" data-caption="Regulatory research product delivered with Jakarta consulting partner" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Regulatory research product delivered with Jakarta consulting partner</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/agarscope_setup.jpg" alt="Practical hardware and software workflow tested with lab partner" width="1400" height="1050" data-zoom="1" data-caption="Practical hardware and software workflow tested with lab partner" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Practical hardware and software workflow tested with lab partner</span></div></div></div></div>
+        
+        <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/mira_ai_1.jpg" alt="Regulatory research product delivered with Jakarta consulting partner" width="1920" height="1080" data-zoom="1" data-caption="Regulatory research product delivered with Jakarta consulting partner" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Regulatory research product delivered with Jakarta consulting partner</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/agarscope_setup.jpg" alt="Practical hardware and software workflow tested with lab partner" width="1400" height="1050" data-zoom="1" data-caption="Practical hardware and software workflow tested with lab partner" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Practical hardware and software workflow tested with lab partner</span></div></div></div></div>
         <div class="tool-row"><span class="tool-pill">Product Scoping</span><span class="tool-pill">Stakeholder Communication</span><span class="tool-pill">Data Analysis</span><span class="tool-pill">Cross-Functional Collaboration</span><span class="tool-pill">Technical Presentation</span></div>
       </div>
     </template>
@@ -1611,6 +1662,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
         </div>
         
         
+        
         <div class="media-area"><div class="media-grid two-up"><div class="media-item"><div class="media-stage"><img src="../assets/media/lentera_dashboard.jpg" alt="Meta Ads Manager performance metrics across consecutive campaigns" width="1400" height="788" data-zoom="1" data-caption="Meta Ads Manager performance metrics across consecutive campaigns" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Meta Ads Manager performance metrics across consecutive campaigns</span></div></div><div class="media-item"><div class="media-stage"><img src="../assets/media/lentera_comparison.jpg" alt="Campaign 1 vs Campaign 2 comparison: -75% CPR, +73% leads, +195% Add-to-Cart" width="1400" height="788" data-zoom="1" data-caption="Campaign 1 vs Campaign 2 comparison: -75% CPR, +73% leads, +195% Add-to-Cart" loading="lazy"><span class="zoom-hint" aria-hidden="true"><svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span></div><div class="media-cap"><span>Campaign 1 vs Campaign 2 comparison: -75% CPR, +73% leads, +195% Add-to-Cart</span></div></div></div></div>
         <div class="tool-row"><span class="tool-pill">Meta Ads (Facebook &amp; Instagram Ads)</span><span class="tool-pill">Meta Business Suite</span><span class="tool-pill">Google Ads</span><span class="tool-pill">Facebook Pixel</span><span class="tool-pill">Audience Targeting &amp; Segmentation</span><span class="tool-pill">Campaign Performance Analysis</span><span class="tool-pill">Zoho Landing Page</span></div>
       </div>
@@ -1628,7 +1680,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
             <h2>Work experience</h2>
           </div>
         </div>
-        <div class="exp-list"><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer</div><div class="exp-date">Apr 2026 - Dec 2026</div></div><div class="exp-org">Apple Developer Institute for AIML @ UC, Surabaya</div><ul><li>Partnered with external stakeholders, including a Jakarta consulting firm and a PhD microbiologist, to scope, evaluate, and ship cloud and native Apple (iOS/macOS) AI applications.</li><li>Defined benchmark targets to compare candidate models before launch and improved inference speed across working prototypes.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">Social Media Specialist</div><div class="exp-date">Jun 2024 - Mar 2026</div></div><div class="exp-org">PT Tito Digital Kreasi (Bitorex), Surabaya</div><ul><li>Grew TikTok from 40K to 190K (+375%) and Instagram from 25K to 175K (+600%) followers over 2 years (100K to 5M views per viral post) through daily economic, forex, and crypto content; awarded Best Employee for 6 consecutive months.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer Intern</div><div class="exp-date">Mar 2025 - Aug 2025</div></div><div class="exp-org">Apple Developer Academy @ Binus, Tangerang</div><ul><li>Partnered with Unilever Indonesia to test, refine, and strengthen an AI workplace safety detection model from factory feedback, achieving 92% accuracy across 16 live points in Surabaya.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">iOS Developer Intern</div><div class="exp-date">Mar 2024 - Dec 2024</div></div><div class="exp-org">Apple Developer Academy @ UC, Surabaya</div><ul><li>Built iOS applications using SwiftUI, SwiftData, and AVFoundation with integrated Core ML and Python AI models; selected for Best Final Project 2024 (Top 3 in Indonesia).</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">Digital Marketing Intern</div><div class="exp-date">Feb 2023 - Jun 2023</div></div><div class="exp-org">PT Lentera Alam Nusantara, Surabaya</div><ul><li>Managed Meta Ads and Google Ads campaigns with Facebook Pixel tracking and Zoho Landing Page builds, cutting Meta Ads Cost Per Result (CPR) by 75% while raising leads by 73%, Cost Per Mille (CPM) down 17%, and Cost Per Click (CPC) down 23%.</li></ul></div></div>
+        <div class="exp-list"><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer</div><div class="exp-date">Apr 2026 - Dec 2026</div></div><div class="exp-org">Apple Developer Institute for AIML @ UC, Surabaya</div><ul><li>Partnered with external stakeholders, including a Jakarta consulting firm and a PhD microbiologist, to scope, evaluate, and ship cloud and native Apple (iOS/macOS) AI applications.</li><li>Defined benchmark targets to compare candidate models before launch and improved inference speed across working prototypes.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">Social Media Specialist</div><div class="exp-date">Jun 2024 - Mar 2026</div></div><div class="exp-org">PT Tito Digital Kreasi (Bitorex), Surabaya</div><ul><li>Grew TikTok from 40K to 190K (+375%) and Instagram from 25K to 175K (+600%) followers over 2 years (100K to 5M views per viral post) through daily economic, forex, and crypto content; awarded Best Employee for 6 consecutive months.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">AI/ML Engineer Intern</div><div class="exp-date">Mar 2025 - Aug 2025</div></div><div class="exp-org">Apple Developer Academy @ Binus, Tangerang</div><ul><li>Partnered with Unilever Indonesia to test, refine, and strengthen an AI workplace safety detection model from factory feedback, achieving 92% accuracy across 16 live points in Surabaya.</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">iOS Developer Intern</div><div class="exp-date">Mar 2024 - Dec 2024</div></div><div class="exp-org">Apple Developer Academy @ UC, Surabaya</div><ul><li>Built iOS applications using Apple frameworks including SwiftUI, SwiftData, and AVFoundation with integrated Core ML and Python AI models; selected for Best Final Project 2024 (Top 3 in Indonesia).</li></ul></div><div class="exp-card reveal"><div class="exp-head"><div class="exp-title">Digital Marketing Intern</div><div class="exp-date">Feb 2023 - Jun 2023</div></div><div class="exp-org">PT Lentera Alam Nusantara, Surabaya</div><ul><li>Managed Meta Ads and Google Ads campaigns with Facebook Pixel tracking and Zoho Landing Page builds, cutting Meta Ads Cost Per Result (CPR) by 75% while raising leads by 73%, Cost Per Mille (CPM) down 17%, and Cost Per Click (CPC) down 23%.</li></ul></div></div>
       </div>
     </section>
 
@@ -1826,10 +1878,10 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
     }
   });
 
-  // 4. Category Filter Bar for Project Tiles
+  // 4. Category Filter Bar for Project Tiles (supports multi-category tags)
   var filterBtns = document.querySelectorAll('[data-filter]');
   if (filterBtns.length) {
-    var tiles = document.querySelectorAll('.project-tile[data-category]');
+    var tiles = document.querySelectorAll('.project-tile[data-categories]');
     filterBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         var cat = btn.getAttribute('data-filter');
@@ -1839,7 +1891,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
           b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
         tiles.forEach(function(tile) {
-          var show = (cat === 'all') || (tile.getAttribute('data-category') === cat);
+          var cats = (tile.getAttribute('data-categories') || '').split(' ');
+          var show = (cat === 'all') || (cats.indexOf(cat) !== -1);
           tile.classList.toggle('is-hidden', !show);
           if (show) tile.classList.add('in-view');
         });

@@ -1156,6 +1156,54 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   gap: 8px;
 }
 
+/* Interactive Embedded Slide Deck inside Modal */
+.deck-embed-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.deck-embed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.deck-embed-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.deck-embed-title .ic { color: var(--volt-text); }
+.deck-embed-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #080B0F;
+}
+.deck-embed-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.deck-embed-hint {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 9px 15px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
 /* Responsive YouTube Embeds */
 .yt-grid {
   display: grid;
@@ -1636,10 +1684,10 @@ SITE_JS = """
     }
   });
 
-  // 4. Category Filter Bar for Project Tiles
+  // 4. Category Filter Bar for Project Tiles (supports multi-category tags)
   var filterBtns = document.querySelectorAll('[data-filter]');
   if (filterBtns.length) {
-    var tiles = document.querySelectorAll('.project-tile[data-category]');
+    var tiles = document.querySelectorAll('.project-tile[data-categories]');
     filterBtns.forEach(function(btn) {
       btn.addEventListener('click', function() {
         var cat = btn.getAttribute('data-filter');
@@ -1649,7 +1697,8 @@ SITE_JS = """
           b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
         tiles.forEach(function(tile) {
-          var show = (cat === 'all') || (tile.getAttribute('data-category') === cat);
+          var cats = (tile.getAttribute('data-categories') || '').split(' ');
+          var show = (cat === 'all') || (cats.indexOf(cat) !== -1);
           tile.classList.toggle('is-hidden', !show);
           if (show) tile.classList.add('in-view');
         });
@@ -1831,7 +1880,13 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
         cat_cls = f" cat-{html.escape(cat_key)}" if cat_key in ("llm", "cv", "ml") else ""
         cat_badge_html = f'<div class="tile-cat-row"><span class="tile-cat-badge{cat_cls}">{icon_svg(cat_ic, 12)}<span>{esc(cat_label)}</span></span></div>'
 
-    cat_attr = f' data-category="{html.escape(cat_key)}"' if cat_key else ""
+    all_cat_keys = []
+    if cat_key:
+        all_cat_keys.append(cat_key)
+    for ec in c.get("extra_categories", []) or []:
+        if ec.get("key") and ec["key"] not in all_cat_keys:
+            all_cat_keys.append(ec["key"])
+    cat_attr = f' data-categories="{html.escape(" ".join(all_cat_keys))}"' if all_cat_keys else ""
 
     tile_html = f"""
     <article class="project-tile reveal" role="button" tabindex="0"{cat_attr} data-open-modal="case-{html.escape(cid)}" data-modal-title="{esc(c["title"])}">
@@ -1893,6 +1948,28 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
             )
         editions_html = f'<div class="editions-stack">{"".join(ed_cards)}</div>'
 
+    deck_html = ""
+    if c.get("interactive_deck"):
+        dk = c["interactive_deck"]
+        dk_rel = dk["path"].lstrip("/")
+        if os.path.isfile(os.path.join(ASSETS_DIR, dk_rel)):
+            dk_url = f'{asset_prefix}{html.escape(dk_rel)}'
+            dk_title = esc(dk.get("title", "Interactive Slide Deck"))
+            deck_html = (
+                f'<div class="deck-embed-box">'
+                f'  <div class="deck-embed-head">'
+                f'    <span class="deck-embed-title">{icon_svg("layers", 15)}<span>{dk_title}</span></span>'
+                f'    <a class="case-link" style="padding:5px 11px;font-size:12px;" href="{dk_url}" target="_blank" rel="noopener">'
+                f'      {icon_svg("external", 13)}<span>Open Fullscreen Deck</span>'
+                f'    </a>'
+                f'  </div>'
+                f'  <div class="deck-embed-frame">'
+                f'    <iframe src="{dk_url}" title="{dk_title}" loading="lazy" allowfullscreen></iframe>'
+                f'  </div>'
+                f'  <div class="deck-embed-hint">Click inside the deck and use arrow keys or on-screen controls to browse slides. Open Fullscreen Deck for the sharpest view.</div>'
+                f'</div>'
+            )
+
     yt_html = render_youtube_grid(c.get("youtube_videos"))
     visual_html = render_media_gallery(c.get("media"), c.get("video"), asset_prefix)
     tools_html = "".join(f'<span class="tool-pill">{esc(t)}</span>' for t in c.get("tools", []))
@@ -1916,6 +1993,7 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
           <div class="par-col"><h4>Outcome</h4><p>{esc(c["outcome"])}</p></div>
         </div>
         {editions_html}
+        {deck_html}
         {yt_html}
         {visual_html}
         <div class="tool-row">{tools_html}</div>
@@ -1959,6 +2037,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     tile_parts = []
     tpl_parts = []
     cat_order = []
+    primary_cats = set()
     cat_labels = {}
     cat_counts = {}
     case_ids_list = page_cfg.get("cases", [])
@@ -1969,11 +2048,23 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
         ck = cases_map[cid].get("category")
         cl = cases_map[cid].get("category_label")
         if ck and cl:
+            primary_cats.add(ck)
             if ck not in cat_counts:
                 cat_order.append(ck)
                 cat_labels[ck] = cl
                 cat_counts[ck] = 0
             cat_counts[ck] += 1
+        for ec in cases_map[cid].get("extra_categories", []) or []:
+            eck = ec.get("key")
+            ecl = ec.get("label")
+            if eck and ecl:
+                if eck not in cat_counts:
+                    cat_order.append(eck)
+                    cat_labels[eck] = ecl
+                    cat_counts[eck] = 0
+                cat_counts[eck] += 1
+    preferred_cats = ["llm", "cv", "apple_ai", "ml"]
+    cat_order = [k for k in preferred_cats if k in cat_counts] + [k for k in cat_order if k not in preferred_cats]
     tiles_html = "".join(tile_parts)
 
     other_cases_html = ""
@@ -1998,7 +2089,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     templates_html = "".join(tpl_parts)
 
     filter_bar_html = ""
-    if len(cat_order) >= 2 and not other_ids_list:
+    if len(primary_cats) >= 2 and not other_ids_list:
         f_btns = [
             f'<button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">'
             f'<span>All Projects</span><span class="filter-count">{len(case_ids_list)}</span></button>'
@@ -2443,7 +2534,7 @@ def main():
                 "other_cases": other_case_ids,
                 "stats": [
                     {"value": "3 Years", "label": "AI/ML experience across full-time & internship roles", "icon": "briefcase"},
-                    {"value": "10 AI Projects", "label": "Cloud AWS, local Ollama, industrial CCTV & Apple apps", "icon": "layers"},
+                    {"value": "10 AI Projects", "label": "LLMs, computer vision, and native Apple apps in production", "icon": "layers"},
                     {"value": "Best Final Project", "label": "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", "icon": "award"},
                 ],
                 "cases": case_ids,
