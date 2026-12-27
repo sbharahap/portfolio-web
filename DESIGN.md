@@ -3,12 +3,12 @@
 Committed visual system captured for Impeccable consistency across all 10 generated portfolio routes (`/`, `/llm`, `/cv`, `/applevision`, `/mt-tech`, `/mt-commercial`, `/general`, `/marketing`, `/tutor-coding`, `/tutor-math`).
 
 ## 1. Pinned Visual Identity (Owner-Approved)
-- **Theme default:** High-focus warm charcoal Dark (`#0D1117` canvas, `#151B23` surface, `#1B232E` raised) with full Light mode parity (`#F6F7F9` canvas, `#FFFFFF` surface, `#F1F5F9` raised) persisted via `localStorage['satria-theme']`.
+- **Theme default:** Calm Anti-Glare Warm Alabaster Light Mode (`#F3F2EE` matte paper-stone canvas, `#FAF9F6` soft warm-white cards, `#ECEAE4` secondary surface, `#E7E5DE` matte media stage — avoids harsh `#FFFFFF` eye glare) with full Dark Mode parity (`#0D1117` canvas, `#151B23` surface, `#1B232E` raised) persisted via `localStorage['satria-theme-v2']`.
 - **Color Hierarchy (60-30-10):**
-  - **60% Neutrals:** Dark charcoal / light slate surfaces and 3 text roles (`--ink`, `--body`, `--muted`).
-  - **30% Technical Blue (`--accent`):** `#38BDF8` (dark) / `#0284C7` (light) for technical metrics, badges, links, and dates.
-  - **10% Signature Vivid Magenta-Violet (`--volt`):** `linear-gradient(135deg, #A855F7 0%, #EC4899 100%)` (dark) / `#9333EA -> #DB2777` (light) reserved strictly for primary CTAs, active filter states, portrait & contact focus borders, and scroll progress.
-  - **Semantic Accents:** Warm Gold (`--gold`) for awards/publications/hackathons; Emerald (`--emerald`) for verified certifications and Computer Vision category tags.
+  - **60% Neutrals:** Warm alabaster/stone (light) or warm charcoal (dark) surfaces with 3 WCAG AA text roles (`--ink: #171923`, `--body: #424B5A`, `--muted: #616B7C` in light mode).
+  - **30% Technical Blue (`--accent`):** `#0369A1` (light) / `#38BDF8` (dark) with subtle 9% tinted fills for technical metrics, badges, links, and dates.
+  - **10% Signature Magenta-Violet (`--volt`):** `linear-gradient(135deg, #8B2FC9 0%, #DB2777 100%)` (light) / `#A855F7 -> #EC4899` (dark) reserved for primary CTAs, active filter states, scroll progress, and calm 34% opacity portrait/contact focus borders.
+  - **Semantic Accents:** Mineral Gold (`#B45309` light / `#FBBF24` dark) for awards/publications/hackathons; Mineral Emerald (`#047857` light / `#34D399` dark) for verified certifications and Computer Vision category tags.
 - **Typography:** `Plus Jakarta Sans` (600, 700) for headings and display figures; `Inter` (400, 500, 600) for body copy and controls; `font-variant-numeric: tabular-nums` on stat values, counts, and metric chips.
 
 ## 2. Motion Thesis (GPU-Only, Zero Dependencies)
