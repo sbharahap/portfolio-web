@@ -14,7 +14,7 @@ tracks:
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "10 AI Projects", label: "LLMs, computer vision, and native Apple apps in production", icon: "layers"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
-    cases: [mira_ai, agarscope, tanya_ai, optense, invelio, gocart, jobell, virtuka, vireel, dewafx]
+    cases: [invelio, agarscope, mira_ai, optense, tanya_ai, gocart, jobell, virtuka, vireel, dewafx]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
@@ -32,7 +32,7 @@ tracks:
       - {value: "Sectors 2026", label: "IDX AI Hackathon multi-agent build", icon: "trophy"}
       - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "< 8 min", label: "On-device processing for 1-hour-long video", icon: "clock"}
-    cases: [mira_ai, tanya_ai, jobell, invelio, vireel]
+    cases: [invelio, mira_ai, tanya_ai, jobell, vireel]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
