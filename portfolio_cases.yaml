@@ -313,34 +313,35 @@ cases:
     tag: "Multi-Agent AI · 2 Distinct Architectures (On-Device & Sectors Hackathon)"
     title: "INVELIO: Indonesian Stock Market Analyzer"
     thumb: "invelio_app.jpg"
-    one_liner: "Built in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026)."
+    one_liner: "Built with my team in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026)."
     metrics:
       - {value: "2 Architectures", label: "On-Device Model vs Cloud Gemini API"}
       - {value: "2,000 -> 290", label: "API calls cut via dual-layer cache"}
-      - {value: "FastAPI + SwiftUI", label: "Backend & native iOS client"}
+      - {value: "5-Yr Backtest", label: "Outperformed IHSG across both editions"}
     problem: "Retail investors spend hours switching between price charts, financial statements, foreign fund flows, and scattered news articles to evaluate Indonesian stocks (IDX)."
-    approach: "Designed two purpose-built architectures sharing the goal of explainable equity research: an on-device model stack powered by Qwen and ChromaDB, and a live hackathon stack integrating Sectors Financial API v2, Sectors MCP Server, Google Gemini API, and dual-layer caching."
-    outcome: "Delivered explainable IDX equity research, 5-pillar stock scoring, real-time volatility alerts, interactive AI chat, and backtested strategy analysis while cutting repeated API calls from around 2,000 to 290."
+    approach: "Worked with my team across both architectures for explainable Indonesian stock research: an on-device Qwen and ChromaDB multi-agent pipeline (Edition 1) and the cloud Sectors AI Hackathon platform (Edition 2). In the Hackathon build, I focused on core backend engineering: building the 5-Pillar Scoring Agent with Gemini reasoning, migrating and hardening the Sectors Financial API v2 client, creating the alerts and portfolio endpoints, and setting up Docker and automated backend tests."
+    outcome: "Grounded every financial figure directly in live Sectors API v2 and MCP tool calls rather than LLM memory, backed by 120 automated backend tests and dual-layer caching that cut repeated API calls from around 2,000 to 290. Across 5-year historical IDX simulations, both editions outperformed the IHSG market benchmark."
     editions:
       - badge: "Edition 1 · On-Device Model Architecture"
         title: "On-Device Model & Backtesting Edition"
         repo_label: "GitHub (On-Device)"
         repo_url: "https://github.com/sbharahap/INVELIO"
-        summary: "Built to run equity analysis with an on-device model without relying on paid cloud LLM APIs. Combines a local Qwen model with ChromaDB vector retrieval over financial news and filings, PostgreSQL for historical IDX price and fundamental tables, and four coordinated LangGraph agents. Includes a 5-year IDX strategy backtest (2021 to 2025) comparing IHSG against weekly swing and monthly value rebalancing, where the portfolio rotates each week or month into the AI's top 5 recommended stocks by selling stocks that drop out of the top 5 and buying newly ranked ones."
+        summary: "Built with my team to run equity analysis with an on-device model without relying on paid cloud LLM APIs. Combines a local Qwen model with ChromaDB vector retrieval over financial news and filings, PostgreSQL for historical IDX price and fundamental tables, and four coordinated LangGraph agents. Across a 5-year IDX rebalancing simulation (2021 to 2025, IDR 1.0 billion starting capital) rotating into the AI's top 5 recommended stocks by selling stocks that drop out and buying newly ranked ones, weekly swing rebalancing returned +183.2% and monthly value rebalancing returned +165.2%, compared to +44.2% for IHSG."
         stack: ["On-Device Qwen Model", "4 LangGraph Agents", "ChromaDB RAG", "PostgreSQL", "FastAPI"]
         media:
           - {file: "invelio_arch.jpg", caption: "On-device edition: multi-agent RAG architecture and data flow"}
-          - {file: "invelio_backtest.jpg", caption: "5-year IDX backtest (2021 to 2025): weekly swing and monthly value portfolios rotating into the AI's top 5 recommended stocks vs IHSG"}
+          - {file: "invelio_backtest.jpg", caption: "5-year IDX backtest (2021 to 2025): weekly swing (+183.2%) and monthly value (+165.2%) top-5 rebalancing vs IHSG (+44.2%)"}
       - badge: "Edition 2 · Cloud Gemini API (Sectors Hackathon, Oct 2026)"
         title: "Sectors AI Hackathon Edition (Live Market API + MCP)"
         repo_label: "GitHub (Sectors Hackathon)"
         repo_url: "https://github.com/viraftryn/Sectors-Hackathon"
-        summary: "Re-architected for real-time IDX market intelligence using Sectors Financial API v2 and the Sectors MCP Server (by Supertype). Powered by Google Gemini API (with GPT-4o fallback) across five autonomous LangGraph agents: 5-Pillar Scoring, ReAct Chatbot with live SSE streaming, Volatility/Anomaly Alert, Market Intelligence, and Stock AI Insights, backed by dual-layer caching (In-Memory + Supabase PostgreSQL) that cut repeated API calls from around 2,000 to 290, plus a SwiftUI + Swift Charts iOS app."
+        summary: "Re-architected with the same team for real-time IDX market intelligence using Sectors Financial API v2 and the Sectors MCP Server (by Supertype). Powered by Google Gemini API (with GPT-4o fallback) across five autonomous LangGraph agents: 5-Pillar Scoring, ReAct Chatbot with live SSE streaming, Volatility/Anomaly Alert, Market Intelligence, and Stock AI Insights, backed by dual-layer caching (In-Memory + Supabase PostgreSQL) that cut repeated API calls from around 2,000 to 290 and 120 automated backend pytest checks. In a separate 5-year fee-adjusted simulation (2022 to 2026, including 0.3% trading fees), the balanced Top-5 strategy returned +24.8% with a -31.4% max drawdown, compared to -8.9% and a -41.5% max drawdown for IHSG."
         stack: ["Google Gemini API", "Sectors API v2 & MCP Server", "5 Autonomous LangGraph Agents", "SSE Streaming", "Supabase PostgreSQL", "SwiftUI + Swift Charts"]
         video: {file: "invelio_demo.mp4", poster: "invelio_app.jpg", caption: "Hackathon edition: live SwiftUI iOS walkthrough (insights, portfolio & AI chat)"}
         youtube_inline: {id: "QfEIuxkaRyE", title: "Hackathon edition: official Judging Demo video (YouTube)", url: "https://youtu.be/QfEIuxkaRyE"}
         media:
           - {file: "invelio_sectors_flow.jpg", caption: "Hackathon edition: 5-agent Gemini API, Sectors MCP Server & dual-layer cache flow"}
+          - {file: "invelio_sectors_backtest.jpg", caption: "Hackathon edition: 5-year fee-adjusted backtest (2022 to 2026) comparing INVELIO Top-5 Balanced (+24.8%, -31.4% max drawdown) vs IHSG (-8.9%, -41.5% max drawdown)"}
     tools: ["Python", "LangGraph", "Retrieval-Augmented Generation (RAG)", "FastAPI", "PostgreSQL", "ChromaDB", "SwiftUI"]
     links:
       - {label: "GitHub (Sectors Hackathon)", url: "https://github.com/viraftryn/Sectors-Hackathon", icon: "github"}
@@ -506,14 +507,14 @@ cases:
     tag: "Algorithmic Trading · Python, MetaTrader 5 & SwiftUI"
     title: "DEWA FX: Algorithmic Gold (XAUUSD) Trading System"
     thumb: "dewafx_present.jpg"
-    one_liner: "Automated gold (XAUUSD) trading and live monitoring system combining a gradient-boosting ensemble with multi-timeframe rules, bridged from Python to MetaTrader 5 and a native SwiftUI app."
+    one_liner: "Automated gold (XAUUSD) trading and live monitoring system benchmarking gradient-boosting ensembles (XGBoost, LightGBM, CatBoost) alongside rule-based strategies, bridged from Python to MetaTrader 5 and a native SwiftUI app."
     metrics:
-      - {value: "71.4%", label: "Best live forward-test win rate"}
-      - {value: "6 Strategies", label: "Forward-tested in live markets"}
-      - {value: "Python -> MT5", label: "Automated execution + SwiftUI app"}
+      - {value: "52.7% · 1.44 PF", label: "LightGBM OOS backtest (596 trades)"}
+      - {value: "71.4% (20/28)", label: "Top live strategy over 6 weeks"}
+      - {value: "6 Live Systems", label: "3 ML + 3 rule-based bridged to MT5"}
     problem: "Manual intraday gold trading suffers from slow reaction times, inconsistent execution, and emotional bias across volatile multi-timeframe sessions."
-    approach: "Built a tabular machine learning pipeline pairing XGBoost, LightGBM, and CatBoost with rule-based Smart Money Concepts entry timing, validated via walk-forward testing and connected from a Python API to MetaTrader 5 and a SwiftUI monitoring app."
-    outcome: "Forward-tested six parallel strategies in live market conditions, with the top strategy reaching a 71.4% win rate under automated signal execution and real-time mobile monitoring."
+    approach: "Built a tabular machine learning pipeline combining XGBoost, LightGBM, and CatBoost probability ensembles alongside three rule-based Order Block strategies, connected from a Python REST server to MetaTrader 5 and a SwiftUI monitoring app. Trained ML models strictly on historical 2004 to 2025 data and evaluated them on a separate out-of-sample window (January to May 2026) to prevent data leakage, paired with Monte Carlo drawdown checks."
+    outcome: "Across the 5-month out-of-sample backtest (January to May 2026), the best LightGBM ensemble reached a 52.7% win rate and 1.44 profit factor across 596 trades (+61,987 pips). In a 6-week live forward-test of all six parallel systems (June 5 to July 17, 2026), the live XGBoost and LightGBM ensemble netted +1,171 pips (1.27 profit factor across 27 filled trades), while the top rule-based M15 Order Block strategy closed 28 filled trades with 20 profitable exits (71.4%: 10 full take-profit hits, 10 partial-profit breakeven exits, and 8 stop-losses), netting +1,675 pips at a 2.35 profit factor and 535.6 pips max drawdown."
     tools: ["Python", "XGBoost", "LightGBM", "CatBoost", "Scikit-learn", "Pandas", "FastAPI", "SwiftUI"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/dewa-fx", icon: "github"}
