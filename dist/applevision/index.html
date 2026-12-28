@@ -13,57 +13,61 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <script>try{var t=localStorage.getItem('satria-theme-v2');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
   <style>:root {
-  /* Default: Low-Glare Warm Matte Stone Light Theme (Kindle/Paper Comfort) + Technical Blue + Refined Magenta-Violet */
+  /* Default: Low-Glare Warm Matte Stone Canvas + Vivid Luminous Accents (Blue, Green, Orange, Magenta-Violet) */
   --bg: #E4E1DA;
-  --bg-glow: rgba(131, 40, 191, 0.045);
-  --bg-glow-2: rgba(3, 94, 145, 0.04);
+  --bg-glow: rgba(168, 85, 247, 0.065);
+  --bg-glow-2: rgba(2, 132, 199, 0.055);
   --surface: #EEECE6;
-  --surface-2: #DDD9D0;
-  --surface-hover: #E7E4DC;
+  --surface-2: #E0DDD4;
+  --surface-hover: #E8E5DD;
   --media-bg: #D6D2C8;
   --nav-bg: rgba(228, 225, 218, 0.90);
   --modal-backdrop: rgba(20, 22, 28, 0.56);
   --border: rgba(28, 31, 38, 0.11);
   --border-strong: rgba(28, 31, 38, 0.19);
-  --ink: #1C1F26;
-  --body: #3E4552;
+  --ink: #171A21;
+  --body: #3C4350;
   --muted: #555D6B;
-  --accent: #035E91;
-  --accent-solid: #0369A1;
-  --accent-hover: #074C75;
-  --accent-tint: rgba(3, 94, 145, 0.10);
-  --accent-border: rgba(3, 94, 145, 0.28);
-  /* Signature 10% Refined Magenta-Violet Accent (eye-catching without harsh neon vibration) */
-  --volt: linear-gradient(135deg, #8328BF 0%, #C41E6B 100%);
-  --volt-hover: linear-gradient(135deg, #7320AB 0%, #AE185E 100%);
-  --volt-solid: #9333EA;
-  --volt-ink: #F8F7F4;
-  --volt-text: #7A1882;
-  --volt-tint: rgba(147, 51, 234, 0.10);
-  --volt-border: rgba(147, 51, 234, 0.32);
-  --volt-glow: rgba(131, 40, 191, 0.22);
-  --volt-card-glow: rgba(131, 40, 191, 0.08);
-  --spotlight-1: rgba(131, 40, 191, 0.06);
-  --spotlight-2: rgba(3, 94, 145, 0.04);
+  /* Vivid Electric Azure Blue */
+  --accent: #0072E5;
+  --accent-solid: #0284C7;
+  --accent-hover: #005BB8;
+  --accent-tint: rgba(0, 114, 229, 0.14);
+  --accent-border: rgba(0, 114, 229, 0.44);
+  --accent-glow: rgba(0, 114, 229, 0.22);
+  /* Signature 10% Vivid Magenta-Violet Accent */
+  --volt: linear-gradient(135deg, #9333EA 0%, #EC4899 100%);
+  --volt-hover: linear-gradient(135deg, #7E22CE 0%, #DB2777 100%);
+  --volt-solid: #C026D3;
+  --volt-ink: #FFFFFF;
+  --volt-text: #A21CAF;
+  --volt-tint: rgba(217, 70, 239, 0.15);
+  --volt-border: rgba(217, 70, 239, 0.45);
+  --volt-glow: rgba(192, 38, 211, 0.30);
+  --volt-card-glow: rgba(168, 85, 247, 0.14);
+  --spotlight-1: rgba(217, 70, 239, 0.09);
+  --spotlight-2: rgba(0, 114, 229, 0.06);
   /* Calm warm-stone secondary buttons */
   --btn-blue-bg: #EEECE6;
   --btn-blue-border: rgba(28, 31, 38, 0.18);
-  --btn-blue-ink: #1C1F26;
-  --btn-blue-hover-bg: #DDD9D0;
-  --btn-blue-hover-ink: #1C1F26;
+  --btn-blue-ink: #171A21;
+  --btn-blue-hover-bg: #E0DDD4;
+  --btn-blue-hover-ink: #171A21;
   --count-bg: rgba(28, 31, 38, 0.08);
-  /* Mineral Gold for Publications/Hackathon/Medals */
-  --gold: #9A4506;
-  --gold-tint: rgba(180, 83, 9, 0.11);
-  --gold-border: rgba(180, 83, 9, 0.30);
-  /* Mineral Emerald for Verified Certifications & CV badges */
-  --emerald: #046A4D;
-  --emerald-tint: rgba(4, 106, 77, 0.10);
-  --emerald-border: rgba(4, 106, 77, 0.30);
+  /* Vivid Luminous Orange-Amber for Publications/Hackathon/Medals/ML */
+  --gold: #D95B00;
+  --gold-tint: rgba(249, 115, 22, 0.16);
+  --gold-border: rgba(234, 88, 12, 0.48);
+  --gold-glow: rgba(249, 115, 22, 0.24);
+  /* Vivid Luminous Emerald Green for Verified Certifications & CV badges */
+  --emerald: #008A5E;
+  --emerald-tint: rgba(16, 185, 129, 0.16);
+  --emerald-border: rgba(16, 185, 129, 0.50);
+  --emerald-glow: rgba(16, 185, 129, 0.24);
   --shadow: 0 10px 26px rgba(28, 31, 38, 0.08), 0 2px 6px rgba(28, 31, 38, 0.04);
   --shadow-sm: 0 2px 8px rgba(28, 31, 38, 0.05), 0 1px 2px rgba(28, 31, 38, 0.035);
-  --tile-hover-shadow: 0 12px 28px rgba(28, 31, 38, 0.10), 0 2px 10px var(--volt-card-glow);
-  --focus-card-shadow: 0 12px 30px rgba(28, 31, 38, 0.09), 0 0 22px var(--volt-card-glow);
+  --tile-hover-shadow: 0 12px 28px rgba(28, 31, 38, 0.10), 0 2px 14px var(--volt-card-glow);
+  --focus-card-shadow: 0 12px 30px rgba(28, 31, 38, 0.09), 0 0 26px var(--volt-card-glow);
   --radius: 12px;
   --maxw: 1120px;
   /* Motion tokens */
@@ -94,6 +98,7 @@ html[data-theme="dark"] {
   --accent-hover: #38BDF8;
   --accent-tint: rgba(56, 189, 248, 0.14);
   --accent-border: rgba(56, 189, 248, 0.38);
+  --accent-glow: rgba(56, 189, 248, 0.22);
   --volt: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
   --volt-hover: linear-gradient(135deg, #B86BFF 0%, #F472B6 100%);
   --volt-solid: #D946EF;
@@ -114,9 +119,11 @@ html[data-theme="dark"] {
   --gold: #FBBF24;
   --gold-tint: rgba(251, 191, 36, 0.18);
   --gold-border: rgba(251, 191, 36, 0.44);
+  --gold-glow: rgba(251, 191, 36, 0.22);
   --emerald: #34D399;
   --emerald-tint: rgba(52, 211, 153, 0.20);
   --emerald-border: rgba(52, 211, 153, 0.52);
+  --emerald-glow: rgba(52, 211, 153, 0.22);
   --shadow: 0 12px 34px rgba(0, 0, 0, 0.38);
   --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.24);
   --tile-hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), 0 0 24px var(--volt-card-glow);
@@ -415,11 +422,15 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   height: 28px;
   border-radius: 7px;
   background: var(--accent-tint);
+  border: 1px solid var(--accent-border);
   color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 .stat-icon.gold {
   background: var(--gold-tint);
+  border-color: var(--gold-border);
   color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
 }
 .stat-val {
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -509,12 +520,14 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
   color: var(--volt-text);
+  box-shadow: 0 0 14px var(--volt-card-glow);
   flex-shrink: 0;
 }
 .sec-icon-badge.gold {
   background: var(--gold-tint);
   border-color: var(--gold-border);
   color: var(--gold);
+  box-shadow: 0 0 14px var(--gold-glow);
 }
 .section-head h2 {
   font-size: clamp(23px, 2.9vw, 30px);
@@ -1352,7 +1365,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   height: 32px;
   border-radius: 8px;
   background: var(--volt-tint);
+  border: 1px solid var(--volt-border);
   color: var(--volt-text);
+  box-shadow: 0 0 12px var(--volt-card-glow);
 }
 .skill-box h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
 
@@ -1386,6 +1401,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
   color: var(--volt-text);
+  box-shadow: 0 0 12px var(--volt-card-glow);
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -1393,6 +1409,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   background: var(--gold-tint);
   border-color: var(--gold-border);
   color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
 }
 .info-card h3 { font-size: 16.8px; font-weight: 700; line-height: 1.35; }
 .info-meta {
@@ -1453,7 +1470,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border: 1px solid var(--emerald-border);
   color: var(--emerald);
   flex-shrink: 0;
-  box-shadow: 0 0 14px rgba(52, 211, 153, 0.16);
+  box-shadow: 0 0 14px var(--emerald-glow);
 }
 .cert-body { display: flex; flex-direction: column; gap: 3px; }
 .cert-item strong { font-size: 14.2px; color: var(--ink); line-height: 1.35; }

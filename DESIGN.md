@@ -6,9 +6,9 @@ Committed visual system captured for Impeccable consistency across all 10 genera
 - **Theme default:** Low-Glare Warm Matte Stone Light Mode (`#E4E1DA` matte stone canvas, `#EEECE6` soft warm-parchment cards, `#DDD9D0` secondary surface, `#D6D2C8` matte media stage — eliminates white Retina screen glare while keeping cards bright and legible) with full Dark Mode parity (`#0D1117` canvas, `#151B23` surface, `#1B232E` raised) persisted via `localStorage['satria-theme-v2']`.
 - **Color Hierarchy (60-30-10):**
   - **60% Neutrals:** Matte warm stone (light) or warm charcoal (dark) surfaces with 3 WCAG AA text roles (`--ink: #1C1F26`, `--body: #3E4552`, `--muted: #555D6B` in light mode).
-  - **30% Technical Blue (`--accent`):** `#035E91` (light) / `#38BDF8` (dark) with subtle 10% tinted fills for technical metrics, badges, links, and dates.
-  - **10% Signature Magenta-Violet (`--volt`):** `linear-gradient(135deg, #8328BF 0%, #C41E6B 100%)` (light) / `#A855F7 -> #EC4899` (dark) reserved for primary CTAs, active filter states, scroll progress, and calm 32% opacity portrait/contact focus borders.
-  - **Semantic Accents:** Mineral Gold (`#9A4506` light / `#FBBF24` dark) for awards/publications/hackathons; Mineral Emerald (`#046A4D` light / `#34D399` dark) for verified certifications and Computer Vision category tags.
+  - **30% Electric Blue (`--accent`):** `#0072E5` (light) / `#38BDF8` (dark) with vivid 14% tinted fills and subtle luminous badge glow for technical metrics, badges, links, and dates.
+  - **10% Signature Vivid Magenta-Violet (`--volt`):** `linear-gradient(135deg, #9333EA 0%, #EC4899 100%)` (light) / `#A855F7 -> #EC4899` (dark) reserved for primary CTAs, active filter states, scroll progress, and luminous icon accents.
+  - **Semantic Accents:** Vivid Orange-Amber (`#D95B00` light / `#FBBF24` dark) for awards/publications/hackathons/ML; Vivid Emerald (`#008A5E` light / `#34D399` dark) for verified certifications and Computer Vision category tags — all paired with luminous tint + soft glow so icons and badges pop cleanly against the matte stone canvas.
 - **Typography:** `Plus Jakarta Sans` (600, 700) for headings and display figures; `Inter` (400, 500, 600) for body copy and controls; `font-variant-numeric: tabular-nums` on stat values, counts, and metric chips.
 
 ## 2. Motion Thesis (GPU-Only, Zero Dependencies)
