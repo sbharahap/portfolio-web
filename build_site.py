@@ -1279,54 +1279,6 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   gap: 8px;
 }
 
-/* Interactive Embedded Slide Deck inside Modal */
-.deck-embed-box {
-  background: var(--surface-2);
-  border: 1px solid var(--border-strong);
-  border-radius: 13px;
-  overflow: hidden;
-  margin-bottom: 20px;
-}
-.deck-embed-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-.deck-embed-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.deck-embed-title .ic { color: var(--volt-text); }
-.deck-embed-frame {
-  position: relative;
-  width: 100%;
-  padding-top: 56.25%;
-  background: #080B0F;
-}
-.deck-embed-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-.deck-embed-hint {
-  font-size: 12px;
-  color: var(--muted);
-  padding: 9px 15px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-}
-
 /* Responsive YouTube Embeds */
 .yt-grid {
   display: grid;
@@ -1787,6 +1739,12 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   .edition-box { padding: 16px; }
   .contact-box { padding: 24px; }
 }
+@media (max-width: 440px) {
+  .nav-inner { padding: 11px 16px; gap: 10px; }
+  .brand { font-size: 14px; gap: 8px; }
+  .nav-links { gap: 10px; }
+  .nav-cta { padding: 7px 11px; font-size: 12.5px; }
+}
 """.strip()
 
 SITE_JS = """
@@ -1900,16 +1858,19 @@ SITE_JS = """
     lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
   }
 
-  // 5. Interactive Project Detail Modal with choreographed enter + exit
+  // 5. Interactive Project Detail Modal with choreographed enter + exit & focus restoration
   var pModal = document.getElementById('project-modal');
   var pBody = document.getElementById('project-modal-body');
   var pTitle = document.getElementById('project-modal-title');
   var pScroll = document.getElementById('project-modal-scroll');
+  var closeModalBtn = document.getElementById('project-modal-close');
   var modalTimer = null;
+  var lastFocusedEl = null;
   function openProjectModal(caseId, titleText) {
     var tpl = document.getElementById('tpl-' + caseId);
     if (!tpl || !pModal || !pBody) return;
     if (modalTimer) { clearTimeout(modalTimer); modalTimer = null; }
+    lastFocusedEl = document.activeElement;
     pModal.classList.remove('closing');
     pBody.innerHTML = '';
     pBody.appendChild(tpl.content.cloneNode(true));
@@ -1920,14 +1881,24 @@ SITE_JS = """
     bindZoom(pBody);
     void pModal.offsetWidth;
     pModal.classList.add('open');
+    if (closeModalBtn) closeModalBtn.focus({ preventScroll: true });
   }
   function closeProjectModal() {
     if (!pModal || !pBody || !pModal.classList.contains('open')) return;
+    // Immediately pause any HTML5 video so audio never lingers during close animation
+    pBody.querySelectorAll('video').forEach(function(v) { try { v.pause(); } catch (e) {} });
+    var restoreFocus = function() {
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus({ preventScroll: true });
+      }
+      lastFocusedEl = null;
+    };
     if (reducedMotion) {
       pModal.classList.remove('open', 'closing');
       pModal.style.display = 'none';
       document.body.classList.remove('modal-open');
       pBody.innerHTML = '';
+      restoreFocus();
       return;
     }
     pModal.classList.add('closing');
@@ -1938,6 +1909,7 @@ SITE_JS = """
       document.body.classList.remove('modal-open');
       pBody.innerHTML = '';
       modalTimer = null;
+      restoreFocus();
     }, 170);
   }
   document.querySelectorAll('[data-open-modal]').forEach(function(tile) {
@@ -1951,7 +1923,6 @@ SITE_JS = """
       }
     });
   });
-  var closeModalBtn = document.getElementById('project-modal-close');
   if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
   if (pModal) {
     pModal.addEventListener('click', function(e) { if (e.target === pModal) closeProjectModal(); });
@@ -2007,8 +1978,9 @@ SITE_JS = """
 
         if (reducedMotion) return;
 
-        // LAST + INVERT + PLAY for surviving tiles
+        // LAST + INVERT + PLAY for surviving tiles (race-safe per-tile timer)
         tiles.forEach(function(tile) {
+          if (tile._flipTimer) { clearTimeout(tile._flipTimer); tile._flipTimer = null; }
           if (tile.classList.contains('is-hidden') || !firstRects.has(tile)) return;
           var first = firstRects.get(tile);
           var last = tile.getBoundingClientRect();
@@ -2020,7 +1992,10 @@ SITE_JS = """
             tile.getBoundingClientRect();
             tile.style.transition = 'transform 360ms cubic-bezier(0.16, 1, 0.3, 1)';
             tile.style.transform = '';
-            setTimeout(function() { tile.style.transition = ''; }, 380);
+            tile._flipTimer = setTimeout(function() {
+              tile.style.transition = '';
+              tile._flipTimer = null;
+            }, 380);
           }
         });
 
@@ -2120,7 +2095,7 @@ def render_media_gallery(media_list, video_obj, asset_prefix, max_img_h=None, yo
 
     non_wide_count = sum(1 for b in blocks if "media-wide" not in b)
     grid_cls = "media-grid"
-    if non_wide_count == 2:
+    if non_wide_count in (2, 4):
         grid_cls += " two-up"
     elif non_wide_count == 3:
         grid_cls += " three-up"
@@ -2280,28 +2255,6 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
             )
         editions_html = f'<div class="editions-stack">{"".join(ed_cards)}</div>'
 
-    deck_html = ""
-    if c.get("interactive_deck"):
-        dk = c["interactive_deck"]
-        dk_rel = dk["path"].lstrip("/")
-        if os.path.isfile(os.path.join(ASSETS_DIR, dk_rel)):
-            dk_url = f'{asset_prefix}{html.escape(dk_rel)}'
-            dk_title = esc(dk.get("title", "Interactive Slide Deck"))
-            deck_html = (
-                f'<div class="deck-embed-box">'
-                f'  <div class="deck-embed-head">'
-                f'    <span class="deck-embed-title">{icon_svg("layers", 15)}<span>{dk_title}</span></span>'
-                f'    <a class="case-link" style="padding:5px 11px;font-size:12px;" href="{dk_url}" target="_blank" rel="noopener">'
-                f'      {icon_svg("external", 13)}<span>Open Fullscreen Deck</span>'
-                f'    </a>'
-                f'  </div>'
-                f'  <div class="deck-embed-frame">'
-                f'    <iframe src="{dk_url}" title="{dk_title}" loading="lazy" allowfullscreen></iframe>'
-                f'  </div>'
-                f'  <div class="deck-embed-hint">Click inside the deck and use arrow keys or on-screen controls to browse slides. Open Fullscreen Deck for the sharpest view.</div>'
-                f'</div>'
-            )
-
     yt_html = render_youtube_grid(c.get("youtube_videos"))
     visual_html = render_media_gallery(c.get("media"), c.get("video"), asset_prefix)
     tools_html = "".join(f'<span class="tool-pill">{esc(t)}</span>' for t in c.get("tools", []))
@@ -2325,7 +2278,6 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
           <div class="par-col"><h4>Outcome</h4><p>{esc(c["outcome"])}</p></div>
         </div>
         {editions_html}
-        {deck_html}
         {yt_html}
         {visual_html}
         <div class="tool-row">{tools_html}</div>
@@ -2632,7 +2584,10 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
   <meta name="description" content="{esc(summary_text)}">
   <meta property="og:title" content="{esc(prof["name"])} | {esc(page_cfg["role_badge"])}">
   <meta property="og:description" content="{esc(page_cfg["headline"])}">
+  <meta property="og:image" content="https://sbharahap.my.id/assets/media/satria_portrait.jpg">
   <meta property="og:type" content="website">
+  <meta name="theme-color" content="#E4E1DA">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%239333EA'/%3E%3Cstop offset='1' stop-color='%23EC4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
