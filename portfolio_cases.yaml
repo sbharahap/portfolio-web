@@ -292,9 +292,9 @@ cases:
       - {value: "Human-Centered", label: "User reviews & approves every resume edit"}
       - {value: "92%", label: "Requirement extraction precision"}
     problem: "Tailoring resumes across dozens of job postings is slow, cloud AI tools raise privacy concerns with personal documents, and automated rewriters often alter wording or invent skills without letting the applicant stay in control."
-    approach: "Built a privacy-first native macOS and iOS app in SwiftUI with SwiftData, CloudKit sync, Apple Foundation Models, Vision OCR, PDFKit, WidgetKit, App Intents, and Core Text. Designed around human-centered AI: every suggestion waits for explicit review and approval so the user retains full authority over their resume, backed by hybrid retrieval (BM25 + semantic embeddings) and deterministic evidence validation."
+    approach: "Built a privacy-first native macOS and iOS app in SwiftUI with SwiftData, CloudKit sync, Apple Foundation Models, Vision OCR, PDFKit, WidgetKit, App Intents, and Core Text. Designed around human-centered AI: every suggestion waits for explicit review and approval so the user retains full authority over their resume, backed by hybrid retrieval (semantic & lexical search) and deterministic evidence validation."
     outcome: "Tested across 50 hand-labeled job screenshots and 77 skill judgements on the OS27 model, reaching 92% requirement precision while keeping all personal data offline, blocking unsupported claims, and exporting ATS-safe single-column PDFs or LaTeX only when the user confirms."
-    tools: ["Swift", "SwiftUI", "SwiftData", "CloudKit", "Apple Foundation Models", "Hybrid Search (BM25 + Embeddings)", "WidgetKit", "App Intents", "PDFKit", "Core Text", "Python"]
+    tools: ["Swift", "SwiftUI", "SwiftData", "CloudKit", "Apple Foundation Models", "Hybrid Search (Semantic & Lexical Search)", "WidgetKit", "App Intents", "PDFKit", "Core Text", "Python"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/jobell", icon: "github"}
     media:
