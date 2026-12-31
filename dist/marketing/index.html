@@ -1995,7 +1995,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   var closeModalBtn = document.getElementById('project-modal-close');
   var modalTimer = null;
   var lastFocusedEl = null;
-  function openProjectModal(caseId, titleText) {
+  function openProjectModal(caseId, titleText, syncHash) {
     var tpl = document.getElementById('tpl-' + caseId);
     if (!tpl || !pModal || !pBody) return;
     if (modalTimer) { clearTimeout(modalTimer); modalTimer = null; }
@@ -2011,11 +2011,17 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
     void pModal.offsetWidth;
     pModal.classList.add('open');
     if (closeModalBtn) closeModalBtn.focus({ preventScroll: true });
+    if (syncHash !== false && caseId.indexOf('case-') === 0 && window.history && history.replaceState) {
+      history.replaceState(null, '', '#project-' + caseId.slice(5));
+    }
   }
   function closeProjectModal() {
     if (!pModal || !pBody || !pModal.classList.contains('open')) return;
     // Immediately pause any HTML5 video so audio never lingers during close animation
     pBody.querySelectorAll('video').forEach(function(v) { try { v.pause(); } catch (e) {} });
+    if (window.location.hash.indexOf('#project-') === 0 && window.history && history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
     var restoreFocus = function() {
       if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
         lastFocusedEl.focus({ preventScroll: true });
@@ -2041,6 +2047,19 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
       restoreFocus();
     }, 170);
   }
+  function openFromHash() {
+    var h = window.location.hash || '';
+    if (h.indexOf('#project-') !== 0) return;
+    var slug = h.slice('#project-'.length).replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!slug) return;
+    var tile = document.querySelector('[data-open-modal="case-' + slug + '"]');
+    if (!tile) return;
+    var workSec = document.getElementById('work');
+    if (workSec) workSec.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+    openProjectModal('case-' + slug, tile.getAttribute('data-modal-title') || '', false);
+  }
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
   document.querySelectorAll('[data-open-modal]').forEach(function(tile) {
     var cid = tile.getAttribute('data-open-modal');
     var ttl = tile.getAttribute('data-modal-title') || '';
