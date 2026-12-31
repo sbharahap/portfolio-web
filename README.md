@@ -1,48 +1,52 @@
-# Satria Baladewa Harahap — Modular Web Portfolio
+# Satria Baladewa Harahap Portfolio (`sbharahap.my.id`)
 
-Static, multi-route web portfolio built from a single verified data store (`../cv_system/pool.yaml`) plus visual case studies (`portfolio_cases.yaml`), ready for free static hosting on **Vercel**.
+Static, multi-route web portfolio generated from a single source of truth (`../cv_system/pool.yaml` plus `portfolio_cases.yaml`) and deployed to Vercel from `dist/`.
 
-## Unlisted Track Routes
+Live site: [https://sbharahap.my.id](https://sbharahap.my.id)
 
-Each career track has its own clean URL with **no cross-track switcher** in the navigation bar:
+## How it works
 
-| Route | Purpose |
-|---|---|
-| `/` | Default landing — **AI Engineer (Full: LLM + Computer Vision)** |
-| `/llm` | AI Engineer — **LLM, RAG & Agentic AI** |
-| `/cv` | AI/ML Engineer — **Computer Vision** |
-| `/mt-tech` | Management Trainee — **Technology & Operations** (<1 yr full-time) |
-| `/mt-commercial` | Management Trainee — **Commercial & Marketing** (<2 yrs full-time) |
-| `/general` | General — **All experiences** |
-| `/marketing` | **Social Media Specialist & Digital Marketer** |
-| `/p/<slug>` | Optional tailored page for priority companies (generated when an override in `../cv_system/applications/` defines `portfolio_slug:`) |
+Each career track is compiled into its own standalone HTML page with matching CV PDF downloads, verified metrics, zero-crop screenshots, video demos, and automated guardrail checks (`audit_html`) that block unverified claims or private contact info from reaching public pages.
 
-## Build Locally
-
-```bash
-python3 /Users/satriabaladewaharahap/Desktop/Portfolio/portfolio_web/build_site.py
+```mermaid
+flowchart LR
+    POOL["cv_system/pool.yaml + presets/*.yaml"] --> BUILD["build_site.py"]
+    CASES["portfolio_cases.yaml + assets/"] --> BUILD
+    APPS["cv_system/applications/*.yaml"] --> BUILD
+    BUILD --> AUDIT["audit_html() Guardrail Checks"]
+    AUDIT --> DIST["dist/ (10 Static Routes)"]
+    DIST --> VERCEL["Vercel (sbharahap.my.id)"]
 ```
 
-Preview locally:
+## Live routes
+
+| Route | Target role / track |
+| :--- | :--- |
+| `/` | AI Engineer (Full: LLM, RAG & Computer Vision) |
+| `/applevision` | AI Engineer (Apple Frameworks, On-Device Vision & Media) |
+| `/llm` | AI Engineer (LLM, RAG & Agentic AI) |
+| `/cv` | AI/ML Engineer (Computer Vision) |
+| `/mt-tech` | Management Trainee (Technology & Operations) |
+| `/mt-commercial` | Management Trainee (Commercial & Marketing) |
+| `/general` | General Technology Product & Digital Growth |
+| `/marketing` | Social Media Specialist & Digital Marketer |
+| `/tutor-coding` | Coding & AI Tutor (Junior & Senior High School) |
+| `/tutor-math` | Mathematics Tutor (Junior & Senior High School, UTBK) |
+
+## Features
+
+- Warm matte stone light mode default with dark mode toggle (`localStorage`)
+- Multi-category project filtering (`All`, `LLM`, `Computer Vision`, `On-Device Apple AI`, `Machine Learning`) with FLIP transitions
+- Project detail modal with fullscreen image lightbox and local MP4 / YouTube demos
+- Complete `@media (prefers-reduced-motion: reduce)` support and zero external JS dependencies
+
+## Build locally
+
 ```bash
-python3 -m http.server 8080 --directory /Users/satriabaladewaharahap/Desktop/Portfolio/portfolio_web/dist
+python3 build_site.py
+python3 -m http.server 8080 --directory dist
 ```
 
-## Adding Screenshots / Videos Later (0 Code Edits)
+## Deploy
 
-Drop images into `portfolio_web/assets/media/` using these filenames and re-run `python3 build_site.py`:
-- **JOBELL:** `jobell_mac.png`, `jobell_ios.png`
-- **MIRA AI:** `mira_ai_1.png`, `mira_ai_2.png`
-- **INVELIO:** `invelio_1.png`, `invelio_2.png`
-- **VIREEL:** `vireel_1.png`, `vireel_2.png`
-- **Bitorex:** `bitorex_1.png`, `bitorex_2.png`
-- **Lentera Alam:** `lentera_1.png`
-
-## Adding Downloadable CV PDFs
-
-Export your Overleaf PDFs and place them into `portfolio_web/assets/cv/` using the filenames in `portfolio_cases.yaml` (e.g. `Satria_AI_Engineer_Computer_Vision.pdf`). The **Download CV (PDF)** button appears automatically on any route whose PDF exists.
-
-## Deploy to Vercel (Free)
-
-1. Push `portfolio_web/` (or just `portfolio_web/dist/` + `vercel.json`) to a GitHub repo, or run `npx vercel --prod` inside `portfolio_web/`.
-2. In Vercel project settings, set **Output Directory** to `dist` (already configured in `vercel.json`).
+Push `dist/` and `vercel.json` to `main`. Vercel serves `dist/` directly as configured in `vercel.json`.
