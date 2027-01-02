@@ -6,54 +6,87 @@ tracks:
     route: ""
     preset: "full"
     role_badge: "AI Engineer · LLM & Computer Vision"
-    headline: "Building LLM pipelines and computer vision systems that run in production."
+    headline: "I build computer vision and LLM systems."
+    custom_summary: "I helped deploy PPE safety monitoring across 16 factory zones at Unilever Indonesia, built an AWS regulatory RAG assistant with Metamorph, and shipped native on-device AI apps for macOS and iOS."
     cv_pdf: "Satria_AI_Engineer_Full.pdf"
     work_heading: "Selected projects"
     work_intro: "End-to-end AI systems spanning RAG, multi-agent apps, industrial computer vision, and on-device Apple software."
     stats:
-      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
-      - {value: "10 AI Projects", label: "LLMs, computer vision, and native Apple apps in production", icon: "layers"}
+      - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "10 AI Projects", label: "Production deployments, R&D, and native Apple apps", icon: "layers"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
-    cases: [invelio, agarscope, mira_ai, optense, tanya_ai, gocart, jobell, virtuka, vireel, dewafx]
+    cases: [mira_ai, optense, invelio, agarscope, tanya_ai, gocart, jobell, virtuka, vireel, dewafx]
+    web_skills:
+      - label: "Programming"
+        items: ["Python", "Swift", "SQL", "C / C++"]
+      - label: "LLM & RAG"
+        items: ["LangGraph", "Retrieval-Augmented Generation (RAG)", "Ollama & LiteLLM", "Langfuse"]
+      - label: "Computer Vision"
+        items: ["PyTorch", "Ultralytics YOLO", "OpenCV", "Core ML"]
+      - label: "Backend & Cloud"
+        items: ["AWS (Bedrock, ECS, RDS)", "FastAPI", "PostgreSQL", "Docker"]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   llm:
     route: "llm"
     preset: "llm"
     role_badge: "AI Engineer · LLM, RAG & Agentic AI"
-    headline: "Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools."
+    headline: "I build RAG pipelines, multi-agent apps, and on-device LLM tools."
+    custom_summary: "I built an AWS regulatory RAG assistant with Metamorph, a multi-agent IDX stock analyzer for the Sectors AI Hackathon, and offline macOS/iOS apps powered by local models."
     cv_pdf: "Satria_AI_Engineer_LLM.pdf"
     work_heading: "LLM & backend AI projects"
     work_intro: "Applications built with Python, Ollama, LangGraph, FastAPI, PostgreSQL, ChromaDB, SQLite, Docker, AWS, and Apple Foundation Models."
     stats:
+      - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "AWS & On-Device", label: "Bedrock, Ollama, MLX & Apple Foundation Models", icon: "layers"}
       - {value: "Sectors 2026", label: "IDX AI Hackathon multi-agent build", icon: "trophy"}
-      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
-      - {value: "< 8 min", label: "On-device processing for 1-hour-long video", icon: "clock"}
-    cases: [invelio, mira_ai, tanya_ai, jobell, vireel]
+    cases: [mira_ai, invelio, tanya_ai, jobell, vireel]
+    web_skills:
+      - label: "Languages"
+        items: ["Python", "Swift", "SQL", "Bash"]
+      - label: "LLM & Agentic AI"
+        items: ["LangGraph", "RAG & Hybrid Search", "Ollama & LiteLLM", "Apple Foundation Models"]
+      - label: "Evaluation & Safety"
+        items: ["Langfuse Tracing", "LLM-as-a-Judge", "Citation Guardrails", "pytest"]
+      - label: "Backend & Cloud"
+        items: ["AWS (Bedrock, ECS, RDS)", "FastAPI", "PostgreSQL & ChromaDB", "Docker"]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   cv:
     route: "cv"
     preset: "cv"
     role_badge: "AI/ML Engineer · Computer Vision"
-    headline: "From dataset curation and labeling to factory CCTV and on-device vision."
+    headline: "I build computer vision systems from dataset curation to live deployment."
+    custom_summary: "I improved PPE detection from 71% to 92% mAP@50 across 16 Unilever factory zones, built an offline bacterial colony counter awarded Best Presenter at ICICyTA 2026, and shipped Core ML vision apps on iPadOS and macOS."
     cv_pdf: "Satria_AI_Engineer_Computer_Vision.pdf"
     work_heading: "Computer vision projects"
     work_intro: "Object detection, segmentation, multi-object tracking, and classification built in Python, PyTorch, OpenCV, TensorFlow, and Core ML."
     stats:
-      - {value: "3 Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
-      - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% accuracy)", icon: "shield"}
+      - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
+      - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% mAP@50)", icon: "shield"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [optense, agarscope, gocart, virtuka]
+    web_skills:
+      - label: "Languages"
+        items: ["Python", "Swift", "C / C++", "SQL"]
+      - label: "Detection & Tracking"
+        items: ["PyTorch", "Ultralytics YOLO", "SORT & OSNet Re-ID", "OpenCV"]
+      - label: "Segmentation & Data"
+        items: ["U2-Net & FastSAM", "Roboflow", "Dataset Auditing", "TensorFlow"]
+      - label: "On-Device Apple Vision"
+        items: ["Core ML (FP16)", "Apple Vision", "AVFoundation", "SwiftUI"]
     show_publications: true
     show_hackathon: false
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   mt_tech:
@@ -72,6 +105,7 @@ tracks:
     show_publications: false
     show_hackathon: false
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   mt_commercial:
@@ -90,6 +124,7 @@ tracks:
     show_publications: false
     show_hackathon: false
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   general:
@@ -108,6 +143,7 @@ tracks:
     show_publications: false
     show_hackathon: true
     awards_key: "awards_gallery_math"
+    awards_collapsible: true
     show_certifications: true
 
   socmed:
@@ -235,7 +271,8 @@ cases:
     category_label: "LLM Project"
     tag: "RAG & AWS Cloud · with Metamorph, a Jakarta-based consulting firm"
     title: "MIRA AI: Market, Legal & Sharia Intelligence Platform"
-    thumb: "mira_deck_overview.jpg"
+    thumb: "mira_deck_overview_thumb.jpg"
+    card_summary: "AWS regulatory RAG assistant built with Metamorph for OJK and Sharia compliance, citing exact articles with Langfuse drift tracking."
     one_liner: "Helps fintech companies research Indonesian financial regulations and Sharia compliance without digging through scattered legal documents."
     metrics:
       - {value: "AWS Cloud", label: "ECS, ECR, Bedrock, RDS & S3"}
@@ -245,8 +282,9 @@ cases:
     approach: "Architected a Retrieval-Augmented Generation (RAG) pipeline on AWS using ECS and ECR for services, Amazon Bedrock for LLM inference, RDS for PostgreSQL, and S3 for regulatory document storage, with source grounding and abstention guardrails. Instrumented Langfuse tracing and metric tracking to monitor retrieval quality, answer faithfulness, and model drift over time."
     outcome: "Delivered a practical regulatory research assistant in collaboration with Metamorph, a Jakarta-based consulting firm."
     tools: ["Python", "Retrieval-Augmented Generation (RAG)", "Validation Guardrails", "LLM Evaluation (Langfuse)", "AWS (ECS, ECR, Bedrock, RDS, S3)"]
+    card_tools: ["Python", "AWS Bedrock", "RAG", "Langfuse"]
     links: []
-    video: {file: "mira_ai_demo.mp4", poster: "mira_deck_overview.jpg", caption: "MIRA AI walkthrough: regulatory Q&A, verified OJK & Sharia citations, and research export"}
+    video: {file: "mira_ai_demo.mp4", poster: "mira_deck_overview_thumb.jpg", caption: "MIRA AI walkthrough: regulatory Q&A, verified OJK & Sharia citations, and research export"}
     media:
       - {file: "mira_deck_overview.jpg", caption: "MIRA AI overview: turning Indonesian regulatory research into a cited executive dossier in minutes"}
       - {file: "mira_deck_research.jpg", caption: "One page per question workflow with live OJK & Sharia citations and clean PDF export"}
@@ -259,15 +297,17 @@ cases:
     tag: "Local LLM & Multi-Provider RAG · Ollama (LiteLLM), OpenAI & OpenRouter"
     title: "TANYA AI: Multi-Agent Document Q&A App"
     thumb: "tanya_ai_thumb.jpg"
+    card_summary: "Local multi-agent HR and Legal document Q&A with Ollama, OpenAI, and OpenRouter. Refused 4/4 out-of-scope tests and grounded 15/16 answers."
     one_liner: "Lets users create separate AI assistants for different document sets (such as HR handbooks and Legal regulations), citing the exact file and page or section while refusing to guess when information is missing."
     metrics:
+      - {value: "4/4 Refusal", label: "100% on out-of-scope & cross-agent tests"}
       - {value: "3 LLM Providers", label: "Ollama (LiteLLM), OpenAI & OpenRouter"}
-      - {value: "100% Refusal", label: "Zero leaks on out-of-scope & cross-agent tests"}
       - {value: "Offline Local AI", label: "Local Qwen3 8B, embeddings & Tesseract OCR"}
     problem: "Companies often need separate internal assistants for HR policies and Legal documents without sending sensitive PDFs or DOCX files to cloud APIs, yet basic document chat tools mix unrelated files or invent unsupported answers."
     approach: "Built a single-user local web app in Python and Streamlit with SQLite, ChromaDB, and a 5-stage LangGraph pipeline (contextualize, retrieve, generate, validate citations, verify claims). Designed a custom provider interface supporting Ollama via LiteLLM (Qwen3 8B), OpenAI, and OpenRouter with automatic fallback to local Ollama, plus local multilingual-e5-small embeddings, TF-IDF reranking, and Tesseract OCR with manual extraction review for scanned PDFs."
-    outcome: "Evaluated locally across 20 Indonesian HR and Legal questions using Llama 3.1 8B as LLM-as-a-Judge: refused 100% of out-of-scope and cross-agent questions instead of guessing, and grounded every factual claim across all 15 answered questions in cited source text (with 1 missed retrieval case documented openly). Backed by automated pytest checks and a non-root Docker Compose setup with telemetry disabled."
+    outcome: "Evaluated locally across 20 Indonesian HR and Legal questions using Llama 3.1 8B as LLM-as-a-Judge: refused 4/4 expected out-of-scope and cross-agent questions (100%) instead of guessing, and grounded every factual claim across 15 of 16 answerable questions in cited source text (with 1 missed retrieval case, LG06, documented openly in the evaluation report). Backed by automated pytest checks and a non-root Docker Compose setup with telemetry disabled."
     tools: ["Python", "Ollama", "LiteLLM", "LangGraph", "Retrieval-Augmented Generation (RAG)", "LLM-as-a-Judge", "Sentence Transformers", "ChromaDB", "SQLite", "Tesseract OCR", "Docker Compose", "pytest", "Streamlit"]
+    card_tools: ["Python", "LangGraph", "Ollama", "ChromaDB"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/Satria_Takehometest", icon: "github"}
       - {label: "Evaluation Report", url: "https://github.com/sbharahap/Satria_Takehometest/blob/main/docs/EVALUATION.md", icon: "external"}
@@ -286,15 +326,17 @@ cases:
     tag: "Privacy-First & Human-Centered AI · macOS & iOS App"
     title: "JOBELL: On-Device Job Analysis & Resume Tailoring"
     thumb: "jobell_mac.jpg"
+    card_summary: "100% offline macOS and iOS resume-tailoring app using Apple Foundation Models, reaching 92% requirement precision across 50 test postings."
     one_liner: "Privacy-first, human-centered macOS and iOS app that runs completely offline, reading job postings from screenshots or links and proposing evidence-backed resume edits while keeping you in full control of every final change."
     metrics:
-      - {value: "100% Offline", label: "Privacy-first, personal files never leave device"}
-      - {value: "Human-Centered", label: "User reviews & approves every resume edit"}
       - {value: "92%", label: "Requirement extraction precision"}
+      - {value: "100% Offline", label: "Privacy-first, files never leave device"}
+      - {value: "Human-Centered", label: "User reviews & approves every resume edit"}
     problem: "Tailoring resumes across dozens of job postings is slow, cloud AI tools raise privacy concerns with personal documents, and automated rewriters often alter wording or invent skills without letting the applicant stay in control."
     approach: "Built a privacy-first native macOS and iOS app in SwiftUI with SwiftData, CloudKit sync, Apple Foundation Models, Vision OCR, PDFKit, WidgetKit, App Intents, and Core Text. Designed around human-centered AI: every suggestion waits for explicit review and approval so the user retains full authority over their resume, backed by hybrid retrieval (semantic & lexical search) and deterministic evidence validation."
     outcome: "Tested across 50 hand-labeled job screenshots and 77 skill judgements on the OS27 model, reaching 92% requirement precision while keeping all personal data offline, blocking unsupported claims, and exporting ATS-safe single-column PDFs or LaTeX only when the user confirms."
     tools: ["Swift", "SwiftUI", "SwiftData", "CloudKit", "Apple Foundation Models", "Hybrid Search (Semantic & Lexical Search)", "WidgetKit", "App Intents", "PDFKit", "Core Text", "Python"]
+    card_tools: ["SwiftUI", "Apple Foundation Models", "SwiftData", "CloudKit"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/jobell", icon: "github"}
     media:
@@ -313,11 +355,12 @@ cases:
     tag: "Multi-Agent AI · 2 Distinct Architectures (On-Device & Sectors Hackathon)"
     title: "INVELIO: Indonesian Stock Market Analyzer"
     thumb: "invelio_app.jpg"
+    card_summary: "Two multi-agent IDX stock analyzer builds (on-device Qwen and cloud Gemini + MCP), cutting repeated API calls from 2,000 to 290."
     one_liner: "Built with my team in two separate system editions for Indonesian Stock Exchange (IDX) equity research: an on-device model architecture with 5-year backtesting, and a cloud Gemini API multi-agent platform created for the Sectors AI Hackathon (October 2026)."
     metrics:
-      - {value: "2 Architectures", label: "On-Device Model vs Cloud Gemini API"}
       - {value: "2,000 -> 290", label: "API calls cut via dual-layer cache"}
       - {value: "5-Yr Backtest", label: "Outperformed IHSG across both editions"}
+      - {value: "2 Architectures", label: "On-Device Model vs Cloud Gemini API"}
     problem: "Retail investors spend hours switching between price charts, financial statements, foreign fund flows, and scattered news articles to evaluate Indonesian stocks (IDX)."
     approach: "Worked with my team across both architectures for explainable Indonesian stock research: an on-device Qwen and ChromaDB multi-agent pipeline (Edition 1) and the cloud Sectors AI Hackathon platform (Edition 2). In the Hackathon build, I focused on core backend engineering: building the 5-Pillar Scoring Agent with Gemini reasoning, migrating and hardening the Sectors Financial API v2 client, creating the alerts and portfolio endpoints, and setting up Docker and automated backend tests."
     outcome: "Grounded every financial figure directly in live Sectors API v2 and MCP tool calls rather than LLM memory, backed by 120 automated backend tests and dual-layer caching that cut repeated API calls from around 2,000 to 290. Across 5-year historical IDX simulations, both editions outperformed the IHSG market benchmark."
@@ -343,6 +386,7 @@ cases:
           - {file: "invelio_sectors_flow.jpg", caption: "Hackathon edition: 5-agent Gemini API, Sectors MCP Server & dual-layer cache flow"}
           - {file: "invelio_sectors_backtest.jpg", caption: "Hackathon edition: 5-year fee-adjusted backtest (2022 to 2026) comparing INVELIO Top-5 Balanced (+24.8%, -31.4% max drawdown) vs IHSG (-8.9%, -41.5% max drawdown)"}
     tools: ["Python", "LangGraph", "Retrieval-Augmented Generation (RAG)", "FastAPI", "PostgreSQL", "ChromaDB", "SwiftUI"]
+    card_tools: ["Python", "LangGraph", "FastAPI", "SwiftUI"]
     links:
       - {label: "GitHub (Sectors Hackathon)", url: "https://github.com/viraftryn/Sectors-Hackathon", icon: "github"}
       - {label: "GitHub (Offline)", url: "https://github.com/sbharahap/INVELIO", icon: "github"}
@@ -359,6 +403,7 @@ cases:
     tag: "Audio, Video & NLP · On-Device Apple App"
     title: "VIREEL: AI-Powered Video Clipping App"
     thumb: "vireel_shorts.jpg"
+    card_summary: "On-device Apple video clipper pairing MLX Whisper (88.7% accuracy), Llama 3.2, and a built-in editor to process 1-hour videos in under 8 minutes."
     one_liner: "Turns hour-long videos into ranked short clips on device so creators can pick strong moments quickly for viral social media content."
     metrics:
       - {value: "88.7%", label: "Transcription accuracy"}
@@ -368,6 +413,7 @@ cases:
     approach: "Engineered a local processing pipeline combining MLX Whisper STT (speech-to-text), Llama 3.2 summarization, and BERT ranking models behind a FastAPI backend and native Swift interface."
     outcome: "Measured 88.7% transcription accuracy (11.3% WER) and profiled each stage so a 1-hour-long video finishes processing in under 8 minutes locally."
     tools: ["Python", "Swift", "FastAPI", "MLX", "Whisper", "BERT", "Hugging Face"]
+    card_tools: ["Python", "Swift", "MLX", "Whisper"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/angiebow/apple-tldw", icon: "github"}
       - {label: "Project Overview", url: "https://drive.google.com/file/d/1_yyx1PHOmW5ey5dCpcqH2jng5T6veRUg/view?usp=sharing", icon: "external"}
@@ -406,6 +452,7 @@ cases:
     tag: "Production Computer Vision · With Unilever Indonesia"
     title: "OPTENSE (MST): Industrial PPE Compliance Monitoring"
     thumb: "optense_unilever.jpg"
+    card_summary: "Raised PPE detection from 71% to 92% mAP@50 through dataset cleaning, supporting live CCTV monitoring across 16 Unilever factory zones."
     one_liner: "Live CCTV workplace safety compliance monitoring deployed across 16 critical factory points at Unilever Indonesia in Rungkut, Surabaya, sending instant alerts to supervisors."
     metrics:
       - {value: "92%", label: "Final YOLO mAP@50"}
@@ -415,6 +462,7 @@ cases:
     approach: "Deployed a live detection pipeline using YOLO, SORT tracking, and OSNet Re-ID on existing 2 MP IP cameras (detecting up to 8 m away) with an iOS alert app. Collected and annotated 10,000+ factory and public images with augmentation and class balancing."
     outcome: "Raised mAP@50 from 71% (initial prototype) to 78% (tuning) to 92% through dataset cleaning, deployed across 16 Unilever factory zones, and selected as Best Final Project (Top 3 apps across Apple Developer Academy Indonesia 2024)."
     tools: ["Python", "PyTorch", "Ultralytics YOLO", "OpenCV", "Roboflow", "Multi-Object Tracking (SORT, OSNet Re-ID)", "Swift"]
+    card_tools: ["Python", "YOLO", "OpenCV", "Swift"]
     links:
       - {label: "Project Overview", url: "https://drive.google.com/file/d/1gWVnIHvSHSxIRHbWOSl3v9KWfgqvrZsp/view?usp=sharing", icon: "external"}
     media:
@@ -433,6 +481,7 @@ cases:
     tag: "Computer Vision for Biology · with a PhD microbiologist"
     title: "AGARSCOPE: Automated Bacterial Colony Counting"
     thumb: "agarscope_ui.jpg"
+    card_summary: "Offline macOS colony counter built with a PhD microbiologist: 90x faster than manual counting and Best Presenter at ICICyTA 2026."
     one_liner: "Offline macOS application that isolates Petri dishes and counts bacterial colonies 90x faster than manual counting, built with a PhD microbiologist and awarded Best Presenter at ICICyTA 2026."
     metrics:
       - {value: "90x Faster", label: "Colony counting vs manual counting"}
@@ -442,6 +491,7 @@ cases:
     approach: "Curated and audited 24,448 images across 4 datasets, trained U2-Net to isolate the inner dish (99.5% Dice, 99.0% IoU), and benchmarked YOLO alongside zero-shot FastSAM-s across OpenCV preprocessing experiments (grayscale, CLAHE, CIELAB). Migrated the full stack from a Python server to on-device Core ML in a native macOS SwiftUI app."
     outcome: "Delivered 90x faster colony counting than manual counting, with YOLO reaching 98.1% mAP@50 on benchmark plates and FastSAM-s achieving a 4.63 MAE per plate on laboratory-style test images; awarded Best Presenter at ICICyTA 2026."
     tools: ["Python", "PyTorch", "OpenCV", "Ultralytics YOLO", "Instance Segmentation (U2-Net, FastSAM)", "Core ML", "SwiftUI"]
+    card_tools: ["PyTorch", "U2-Net", "Core ML", "SwiftUI"]
     links:
       - {label: "Project Overview", url: "https://drive.google.com/file/d/1J0-920MjW9lWMp9ccIgYDK3MGq1k3zFO/view?usp=sharing", icon: "external"}
     video: {file: "agarscope_demo.mp4", poster: "agarscope_poster.jpg", caption: "Live macOS AgarScope walkthrough: iPhone Continuity Camera capture & colony counting"}
@@ -461,15 +511,17 @@ cases:
     tag: "On-Device Computer Vision · iPadOS App"
     title: "GO CART: Automatic Retail Checkout Cart"
     thumb: "gocart_cart.jpg"
+    card_summary: "iPadOS smart cart app running 50% lighter FP16 Core ML detection (89.8% mAP@50) with Apple Vision 21-point hand tracking."
     one_liner: "iPadOS smart cart app that lets shoppers drop groceries into the cart, pay directly on the cart-mounted iPad, and walk out without queuing at the cashier."
     metrics:
       - {value: "89.8%", label: "YOLO mAP@50"}
+      - {value: "50% Lighter ML", label: "Core ML FP16 vs Float32"}
       - {value: "1,618", label: "Collected & annotated images"}
-      - {value: "50% Lighter ML", label: "Model conversion to Core ML (FP16 vs Float32)"}
     problem: "Supermarket shoppers lose time waiting in long cashier checkout queues just to scan every barcode individually. Go Cart removes the cashier line so shoppers drop groceries into the cart, pay directly on the cart-mounted iPad, and leave."
     approach: "Collected, annotated, preprocessed, and augmented 1,618 product images across 12 grocery items. Trained YOLO detectors and paired them on iPadOS with SwiftUI, AVFoundation camera capture, Core ML, Apple Vision 21-point hand tracking, MobileNetV3 Re-ID, Kalman filtering, and 3-frame skipping to keep CPU usage low."
     outcome: "Achieved a 50% lighter ML model conversion to Core ML using half-precision FP16 (half the file size of standard Float32 models), paired with on-device Swift post-processing and frame-to-frame box smoothing so product bounding boxes stay steady without flickering during cashier-free iPad checkout."
     tools: ["Swift", "SwiftUI", "AVFoundation", "Core ML", "Apple Vision", "Ultralytics YOLO", "OpenCV", "Roboflow"]
+    card_tools: ["SwiftUI", "Core ML", "Apple Vision", "YOLO"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/retail/tree/main/retailapp", icon: "github"}
     video: {file: "gocart_demo.mp4", poster: "gocart_cart.jpg", caption: "Live iPadOS demo: automatic product detection and cart updates"}
@@ -485,6 +537,7 @@ cases:
     tag: "Image Classification · TensorFlow & Android"
     title: "VIRTUKA: Face-Shape Eyewear Recommendation & Try-On"
     thumb: "virtuka_tryon.jpg"
+    card_summary: "Android eyewear recommendation and try-on app built at Bangkit Academy by Google, reaching 97% test accuracy across 6 face shapes."
     one_liner: "Android app built during Bangkit Academy by Google that classifies 6 face shapes to recommend matching eyeglass frames with real-time virtual try-on."
     metrics:
       - {value: "97%", label: "Test accuracy (0.97 F1)"}
@@ -494,6 +547,7 @@ cases:
     approach: "Consolidated Kaggle face-shape sources into 4,800 balanced images across 6 classes (Diamond, Oblong, Oval, Round, Square, Triangle) and compared EfficientNet transfer learning against a custom TensorFlow Sequential CNN."
     outcome: "Fixed overfitting through optimizer and hyperparameter tuning; the custom CNN beat transfer learning with 97% test accuracy (only 32 errors out of 1,200 test images)."
     tools: ["Python", "TensorFlow", "CNN", "Transfer Learning (EfficientNet)", "Hyperparameter Tuning"]
+    card_tools: ["Python", "TensorFlow", "CNN", "EfficientNet"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/VIRTUKA-BangkitAcademy", icon: "github"}
     media:
@@ -507,6 +561,7 @@ cases:
     tag: "Algorithmic Trading · Python, MetaTrader 5 & SwiftUI"
     title: "DEWA FX: Algorithmic Gold (XAUUSD) Trading System"
     thumb: "dewafx_present.jpg"
+    card_summary: "Gold (XAUUSD) trading system bridging Python ML ensembles and rule-based strategies to MT5 and SwiftUI, verified on OOS and 6-week live tests."
     one_liner: "Automated gold (XAUUSD) trading and live monitoring system benchmarking gradient-boosting ensembles (XGBoost, LightGBM, CatBoost) alongside rule-based strategies, bridged from Python to MetaTrader 5 and a native SwiftUI app."
     metrics:
       - {value: "52.7% · 1.44 PF", label: "LightGBM OOS backtest (596 trades)"}
@@ -516,6 +571,7 @@ cases:
     approach: "Built a tabular machine learning pipeline combining XGBoost, LightGBM, and CatBoost probability ensembles alongside three rule-based Order Block strategies, connected from a Python REST server to MetaTrader 5 and a SwiftUI monitoring app. Trained ML models strictly on historical 2004 to 2025 data and evaluated them on a separate out-of-sample window (January to May 2026) to prevent data leakage, paired with Monte Carlo drawdown checks."
     outcome: "Across the 5-month out-of-sample backtest (January to May 2026), the best LightGBM ensemble reached a 52.7% win rate and 1.44 profit factor across 596 trades (+61,987 pips). In a 6-week live forward-test of all six parallel systems (June 5 to July 17, 2026), the live XGBoost and LightGBM ensemble netted +1,171 pips (1.27 profit factor across 27 filled trades), while the top rule-based M15 Order Block strategy closed 28 filled trades with 20 profitable exits (71.4%: 10 full take-profit hits, 10 partial-profit breakeven exits, and 8 stop-losses), netting +1,675 pips at a 2.35 profit factor and 535.6 pips max drawdown."
     tools: ["Python", "XGBoost", "LightGBM", "CatBoost", "Scikit-learn", "Pandas", "FastAPI", "SwiftUI"]
+    card_tools: ["Python", "LightGBM", "XGBoost", "SwiftUI"]
     links:
       - {label: "GitHub Repo", url: "https://github.com/sbharahap/dewa-fx", icon: "github"}
     video: {file: "dewafx_demo.mp4", poster: "dewafx_signals.jpg", caption: "Live SwiftUI companion app demo: real-time gold signals and automated strategy tracking"}
@@ -548,7 +604,7 @@ cases:
   mt_partner_delivery:
     tag: "Cross-Partner Product Delivery · Apple Developer Institute for AIML @ UC"
     title: "Delivering Applied Software Products with External Partners"
-    thumb: "mira_deck_overview.jpg"
+    thumb: "mira_deck_overview_thumb.jpg"
     one_liner: "Scoped, evaluated, and shipped working software solutions alongside a Jakarta consulting firm (Metamorph) and a PhD microbiologist."
     metrics:
       - {value: "2 partners", label: "Consulting & lab research"}

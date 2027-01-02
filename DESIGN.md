@@ -3,13 +3,20 @@
 Committed visual system captured for Impeccable consistency across all 10 generated portfolio routes (`/`, `/llm`, `/cv`, `/applevision`, `/mt-tech`, `/mt-commercial`, `/general`, `/marketing`, `/tutor-coding`, `/tutor-math`).
 
 ## 1. Pinned Visual Identity (Owner-Approved)
-- **Theme default:** Low-Glare Warm Matte Stone Light Mode (`#E4E1DA` matte stone canvas, `#EEECE6` soft warm-parchment cards, `#DDD9D0` secondary surface, `#D6D2C8` matte media stage — eliminates white Retina screen glare while keeping cards bright and legible) with full Dark Mode parity (`#0D1117` canvas, `#151B23` surface, `#1B232E` raised) persisted via `localStorage['satria-theme-v2']`.
-- **Color Hierarchy (60-30-10):**
-  - **60% Neutrals:** Matte warm stone (light) or warm charcoal (dark) surfaces with 3 WCAG AA text roles (`--ink: #1C1F26`, `--body: #3E4552`, `--muted: #555D6B` in light mode).
-  - **30% Electric Blue (`--accent`):** `#0072E5` (light) / `#38BDF8` (dark) with vivid 14% tinted fills and subtle luminous badge glow for technical metrics, badges, links, and dates.
-  - **10% Signature Vivid Magenta-Violet (`--volt`):** `linear-gradient(135deg, #9333EA 0%, #EC4899 100%)` (light) / `#A855F7 -> #EC4899` (dark) reserved for primary CTAs, active filter states, scroll progress, and luminous icon accents.
-  - **Semantic Accents:** Vivid Orange-Amber (`#D95B00` light / `#FBBF24` dark) for awards/publications/hackathons/ML; Vivid Emerald (`#008A5E` light / `#34D399` dark) for verified certifications and Computer Vision category tags — all paired with luminous tint + soft glow so icons and badges pop cleanly against the matte stone canvas.
+- **Theme default:** Low-Glare Warm Matte Stone Light Mode (`#E4E1DA` matte stone canvas, `#EEECE6` soft warm-parchment cards, `#E0DDD4` secondary surface, `#D6D2C8` matte media stage) with full Dark Mode parity (`#0D1117` canvas, `#151B23` surface, `#1B232E` raised) persisted via `localStorage['satria-theme-v2']`.
+- **Color Hierarchy (60-30-10, WCAG AA >= 4.5:1 Verified on All Light Surfaces):**
+  - **60% Neutrals:** Matte warm stone (light) or warm charcoal (dark) surfaces with 3 WCAG AA text roles (`--ink: #171A21`, `--body: #363D49`, `--muted: #4F5765` in light mode).
+  - **30% Electric Sapphire Blue (`--accent`):** `#0058B8` (light, >= 5.01:1 on `#E0DDD4`) / `#38BDF8` (dark) with vivid tinted fills and subtle luminous badge glow for technical metrics, badges, links, and dates.
+  - **10% Signature Vivid Magenta-Violet (`--volt`):** `linear-gradient(135deg, #9333EA 0%, #EC4899 100%)` (light, `--volt-text: #9A1AA6` >= 5.03:1) / `#A855F7 -> #EC4899` (dark) reserved for primary CTAs, active filter states, scroll progress, and luminous icon accents.
+  - **Semantic Accents:** Vivid Orange-Amber (`#A33F00` light >= 4.73:1 / `#FBBF24` dark) for awards/publications/hackathons/ML; Vivid Emerald (`#00704B` light >= 4.52:1 / `#34D399` dark) for verified certifications and Computer Vision category tags, paired with luminous tints and subtle glows.
 - **Typography:** `Plus Jakarta Sans` (600, 700) for headings and display figures; `Inter` (400, 500, 600) for body copy and controls; `font-variant-numeric: tabular-nums` on stat values, counts, and metric chips.
+
+## 2. Responsive, Navigation & Modal Ergonomics
+- **Compact Mobile Hero (`<= 860px`):** Horizontal portrait identity bar + compact stat strip bring the first project card dramatically higher on mobile (`390x844`), while `minmax(min(100%, ...), 1fr)` prevents horizontal overflow down to `320px`.
+- **Mobile Navigation (`<= 860px`):** Accessible hamburger toggle (`#mobile-menu-toggle`) reveals `#mobile-nav-drawer` with active-section highlighting for Work, Experience, Skills, and Education alongside sticky Theme Toggle and Download CV.
+- **Modal History & Accessibility:** Project modals sync with `history.pushState` / `popstate` / `hashchange` so browser Back cleanly closes the modal; keyboard `Tab` / `Shift+Tab` is trapped inside open modals and lightboxes, with immediate HTML5 video pause and focus restoration on close.
+- **Information Density:** Outer project tiles show concise `card_summary`, top 2 metrics, and 4 core tools; full specs, narratives, 4K media, and all tools remain inside modals. AI Engineer routes show 16 core competencies on-page (full 57 ATS skills remain in CV PDFs) and collapse the 2022 National Olympiad gallery into `<details>` (kept expanded on Tutor tracks).
+- **Social Sharing & Performance:** Dedicated `1200x630` Open Graph preview (`og_card.jpg`) and lightweight `960x540` `mira_deck_overview_thumb.jpg` (~60 KB) for grid thumbnails while keeping full 4K `mira_deck_overview.jpg` inside the modal lightbox.
 
 ## 2. Motion Thesis (GPU-Only, Zero Dependencies)
 - **Easing & Timing:**
