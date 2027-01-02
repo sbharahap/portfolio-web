@@ -171,9 +171,9 @@ CSS = """
   --accent-tint: rgba(0, 88, 184, 0.11);
   --accent-border: rgba(0, 88, 184, 0.36);
   --accent-glow: rgba(0, 114, 229, 0.18);
-  /* Signature Vivid Magenta-Violet Accent (>= 5.0:1 WCAG AA text) */
-  --volt: linear-gradient(135deg, #9333EA 0%, #EC4899 100%);
-  --volt-hover: linear-gradient(135deg, #7E22CE 0%, #DB2777 100%);
+  /* Signature Vivid Magenta-Violet Accent (WCAG AA >= 5.38:1 white button contrast across entire gradient) */
+  --volt: linear-gradient(135deg, #9333EA 0%, #BE185D 100%);
+  --volt-hover: linear-gradient(135deg, #7E22CE 0%, #9D174D 100%);
   --volt-solid: #C026D3;
   --volt-ink: #FFFFFF;
   --volt-text: #9A1AA6;
@@ -235,8 +235,8 @@ html[data-theme="dark"] {
   --accent-tint: rgba(56, 189, 248, 0.14);
   --accent-border: rgba(56, 189, 248, 0.38);
   --accent-glow: rgba(56, 189, 248, 0.22);
-  --volt: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
-  --volt-hover: linear-gradient(135deg, #B86BFF 0%, #F472B6 100%);
+  --volt: linear-gradient(135deg, #9333EA 0%, #BE185D 100%);
+  --volt-hover: linear-gradient(135deg, #A855F7 0%, #DB2777 100%);
   --volt-solid: #D946EF;
   --volt-ink: #FFFFFF;
   --volt-text: #E879F9;
@@ -753,12 +753,21 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
 }
 
 /* Category Filter Bar (auto-shown when a page has 2+ project categories) */
+.section-work {
+  padding: 32px 0 50px;
+}
+.section-work .section-head {
+  margin-bottom: 14px;
+}
+.section-work .section-title-row {
+  margin-bottom: 0;
+}
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 .filter-btn {
   display: inline-flex;
@@ -796,7 +805,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   background: var(--count-bg);
 }
 .filter-btn.active .filter-count {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.22);
+  color: #FFFFFF;
   opacity: 1;
 }
 .project-tile.is-hidden {
@@ -854,11 +864,11 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
 .tile-thumb {
   position: relative;
   background: var(--media-bg);
-  height: 225px;
+  height: 196px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
@@ -866,7 +876,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 200px;
+  max-height: 174px;
   object-fit: contain;
   border-radius: 7px;
   display: block;
@@ -892,7 +902,7 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 .tile-body {
-  padding: 20px 22px 22px;
+  padding: 16px 20px 18px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1524,10 +1534,110 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 16px;
 }
-.skills-note {
+.skills-grid.six-up {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.dev-tools-bar {
   margin-top: 14px;
-  font-size: 13px;
+  padding: 13px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.dev-tools-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--muted);
+  white-space: nowrap;
+}
+.dev-tools-bar .tool-pill {
+  font-size: 12px;
+  color: var(--muted);
+  padding: 3px 10px;
+}
+.awards-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.awards-grid-4 > * { min-width: 0; }
+.award-card-compact {
+  background: var(--surface);
+  border: 1px solid var(--gold-border);
+  border-radius: 13px;
+  padding: 14px 15px 15px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.award-card-compact:hover {
+  transform: translateY(-2px);
+}
+.award-card-compact .info-head-row {
+  margin-bottom: 0;
+  gap: 9px;
+}
+.award-card-compact .info-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+.award-card-compact .info-meta {
+  font-size: 11.2px;
+  margin-bottom: 3px;
+}
+.award-card-compact h3 {
+  font-size: 14.2px;
+  line-height: 1.3;
+}
+.award-thumb-stage {
+  position: relative;
+  margin-top: auto;
+  background: var(--media-bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 158px;
+  overflow: hidden;
+}
+.award-thumb-stage img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 142px;
+  object-fit: contain;
+  border-radius: 5px;
+  cursor: zoom-in;
+  display: block;
+  transition: transform 0.2s ease;
+}
+.award-thumb-stage:hover img {
+  transform: scale(1.02);
+}
+.award-thumb-stage:hover .zoom-hint {
+  opacity: 1;
+}
+@media (max-width: 1024px) {
+  .skills-grid.six-up { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .awards-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .skills-grid.six-up { grid-template-columns: 1fr; }
+  .awards-grid-4 { grid-template-columns: 1fr; }
 }
 .skill-box {
   background: var(--surface);
@@ -2657,9 +2767,10 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     cv_btn_contact = ""
     if cv_pdf_exists(cv_pdf):
         cv_href = f"{asset_prefix}cv/{html.escape(cv_pdf)}"
-        cv_btn_nav = f'<a class="nav-cta" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 14)}<span>Download CV</span></a>'
-        cv_btn_hero = f'<a class="btn btn-primary" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 16)}<span>Download CV (PDF)</span></a>'
-        cv_btn_contact = f'<a class="btn" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 15)}<span>Download CV</span></a>'
+        cv_dl_name = html.escape(cv_pdf)
+        cv_btn_nav = f'<a class="nav-cta" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("eye", 14)}<span>View CV</span></a>'
+        cv_btn_hero = f'<a class="btn btn-primary" href="{cv_href}" download="{cv_dl_name}">{icon_svg("download", 16)}<span>Download CV (PDF)</span></a>'
+        cv_btn_contact = f'<a class="btn" href="{cv_href}" download="{cv_dl_name}">{icon_svg("download", 15)}<span>Download CV</span></a>'
     else:
         cv_btn_nav = f'<a class="nav-cta" href="#contact">{icon_svg("mail", 14)}<span>Contact</span></a>'
 
@@ -2762,7 +2873,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
         )
 
     skills_source = page_cfg.get("web_skills") or preset.get("skill_groups", [])
-    skills_is_trimmed = bool(page_cfg.get("web_skills"))
+    skills_grid_cls = "skills-grid six-up" if len(skills_source) == 6 else "skills-grid"
     skill_boxes = []
     for grp in skills_source:
         pills = "".join(f'<span class="tool-pill">{esc(i)}</span>' for i in grp["items"])
@@ -2773,11 +2884,16 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
             f'  <div class="tool-row">{pills}</div>'
             f'</div>'
         )
-    skills_note_html = (
-        '<p class="skills-note">Core competencies shown above. Full project-specific tool stacks are listed inside each case study and the downloadable CV.</p>'
-        if skills_is_trimmed
-        else ""
-    )
+    dev_tools_list = page_cfg.get("dev_tools") or []
+    dev_tools_html = ""
+    if dev_tools_list:
+        dt_pills = "".join(f'<span class="tool-pill">{esc(i)}</span>' for i in dev_tools_list)
+        dev_tools_html = (
+            f'<div class="dev-tools-bar reveal">'
+            f'  <span class="dev-tools-label">{icon_svg("code", 14)}<span>Developer Tools</span></span>'
+            f'  <div class="tool-row">{dt_pills}</div>'
+            f'</div>'
+        )
 
     # Publications + Best Presenter + Sectors AI Hackathon section
     pubs_section = ""
@@ -2838,51 +2954,50 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     aw_key = page_cfg.get("awards_key") or ("awards_gallery" if page_cfg.get("show_awards") else None)
     if aw_key and cases_doc.get(aw_key):
         ag = cases_doc[aw_key]
+        aw_items = ag.get("items", [])
+        use_compact_4 = len(aw_items) == 4
         aw_cards = []
-        for item in ag.get("items", []):
-            img_block = render_media_gallery(
-                [{"file": item["file"], "caption": item["caption"]}],
-                None,
-                asset_prefix,
-                max_img_h=280,
-            )
-            aw_cards.append(
-                f'<div class="info-card highlight-gold reveal">'
-                f'  <div class="info-head-row">'
-                f'    <span class="info-icon gold">{icon_svg("award", 18)}</span>'
-                f'    <div>'
-                f'      <div class="info-meta gold">{esc(item["meta"])}</div>'
-                f'      <h3>{esc(item["title"])}</h3>'
-                f'    </div>'
-                f'  </div>'
-                f'  <div style="margin-top:12px;">{img_block}</div>'
-                f'</div>'
-            )
-        if page_cfg.get("awards_collapsible"):
-            aw_count = len(aw_cards)
-            awards_html = f"""
-        <section id="awards" class="section awards-section-compact">
-          <div class="container">
-            <details class="awards-collapse reveal">
-              <summary>
-                <div class="awards-summary-left">
-                  <span class="info-icon gold" style="margin-top:0;">{icon_svg("trophy", 18)}</span>
-                  <div>
-                    <div class="awards-summary-title">{esc(ag["title"])} (2022)</div>
-                    <div class="awards-summary-sub">Gold Math, Silver Informatics, Bronze Math &amp; English national Olympiad medals</div>
-                  </div>
-                </div>
-                <span class="awards-toggle-pill"><span>View {aw_count} certificates</span>{icon_svg("chevron_down", 14)}</span>
-              </summary>
-              <div class="awards-collapse-body">
-                <div class="two-col">{"".join(aw_cards)}</div>
-              </div>
-            </details>
-          </div>
-        </section>
-        """
-        else:
-            awards_html = f"""
+        for item in aw_items:
+            if use_compact_4 and media_exists(item["file"]):
+                w, h = media_dims(item["file"])
+                dim_attrs = f' width="{w}" height="{h}"' if (w and h) else ""
+                cap = esc(item["caption"])
+                aw_cards.append(
+                    f'<div class="award-card-compact reveal">'
+                    f'  <div class="info-head-row">'
+                    f'    <span class="info-icon gold" style="margin-top:0;">{icon_svg("award", 15)}</span>'
+                    f'    <div>'
+                    f'      <div class="info-meta gold">{esc(item["meta"])}</div>'
+                    f'      <h3>{esc(item["title"])}</h3>'
+                    f'    </div>'
+                    f'  </div>'
+                    f'  <div class="award-thumb-stage">'
+                    f'    <img src="{asset_prefix}media/{html.escape(item["file"])}" alt="{cap}"{dim_attrs} data-zoom="1" data-caption="{cap}" loading="lazy">'
+                    f'    <span class="zoom-hint" aria-hidden="true">{icon_svg("zoom", 14)}</span>'
+                    f'  </div>'
+                    f'</div>'
+                )
+            else:
+                img_block = render_media_gallery(
+                    [{"file": item["file"], "caption": item["caption"]}],
+                    None,
+                    asset_prefix,
+                    max_img_h=280,
+                )
+                aw_cards.append(
+                    f'<div class="info-card highlight-gold reveal">'
+                    f'  <div class="info-head-row">'
+                    f'    <span class="info-icon gold">{icon_svg("award", 18)}</span>'
+                    f'    <div>'
+                    f'      <div class="info-meta gold">{esc(item["meta"])}</div>'
+                    f'      <h3>{esc(item["title"])}</h3>'
+                    f'    </div>'
+                    f'  </div>'
+                    f'  <div style="margin-top:12px;">{img_block}</div>'
+                    f'</div>'
+                )
+        aw_grid_cls = "awards-grid-4" if use_compact_4 else "two-col"
+        awards_html = f"""
         <section id="awards" class="section">
           <div class="container">
             <div class="section-head">
@@ -2893,7 +3008,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
               </div>
               <p>{esc(ag["intro"])}</p>
             </div>
-            <div class="two-col">{"".join(aw_cards)}</div>
+            <div class="{aw_grid_cls}">{"".join(aw_cards)}</div>
           </div>
         </section>
         """
@@ -2966,6 +3081,8 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     pw, ph = media_dims("satria_portrait.jpg")
     p_dims = f' width="{pw}" height="{ph}"' if (pw and ph) else ""
     cur_year = datetime.date.today().year
+
+    work_intro_html = f'<p style="margin-top:6px;">{esc(page_cfg["work_intro"])}</p>' if page_cfg.get("work_intro") else ""
 
     return f"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -3048,15 +3165,14 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
       </div>
     </section>
 
-    <section id="work" class="section">
+    <section id="work" class="section section-work">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">{icon_svg("folder", 14)}<span>Portfolio</span></div>
           <div class="section-title-row">
             <span class="sec-icon-badge">{icon_svg("layers", 19)}</span>
             <h2>{esc(page_cfg["work_heading"])}</h2>
           </div>
-          <p>{esc(page_cfg["work_intro"])}</p>
+          {work_intro_html}
         </div>
         {filter_bar_html}
         <div class="tiles-grid">{tiles_html}</div>
@@ -3089,8 +3205,8 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
             <h2>Skills &amp; tools</h2>
           </div>
         </div>
-        <div class="skills-grid">{"".join(skill_boxes)}</div>
-        {skills_note_html}
+        <div class="{skills_grid_cls}">{"".join(skill_boxes)}</div>
+        {dev_tools_html}
       </div>
     </section>
 
@@ -3155,6 +3271,8 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
   </div>
 
   <script>{SITE_JS}</script>
+  <script>window.va = window.va || function () {{ (window.vaq = window.vaq || []).push(arguments); }};</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
 """

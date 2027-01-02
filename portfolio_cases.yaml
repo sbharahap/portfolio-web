@@ -7,14 +7,29 @@ tracks:
     preset: "full"
     role_badge: "AI Engineer · LLM & Computer Vision"
     headline: "Building LLM pipelines and computer vision systems that run in production."
+    custom_summary: "Deployed RAG services on AWS with Metamorph, helped raise PPE detection to 92% mAP@50 across 16 factory zones at Unilever Indonesia, and built on-device AI apps for iOS and macOS using Core ML, MLX, and Apple Foundation Models."
     cv_pdf: "Satria_AI_Engineer_Full.pdf"
     work_heading: "Selected projects"
-    work_intro: "End-to-end AI systems spanning RAG, multi-agent apps, industrial computer vision, and on-device Apple software."
+    work_intro: ""
     stats:
       - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "10 AI Projects", label: "Production deployments, R&D, and native Apple apps", icon: "layers"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [mira_ai, optense, invelio, agarscope, tanya_ai, gocart, jobell, virtuka, vireel, dewafx]
+    web_skills:
+      - label: "Languages & Data"
+        items: ["Python", "Swift", "SQL", "C++", "JavaScript", "Pandas", "NumPy"]
+      - label: "LLM & Agentic AI"
+        items: ["Ollama", "LiteLLM", "LangGraph", "LangChain", "Retrieval-Augmented Generation (RAG)", "Hybrid Search (Semantic & Lexical Search)", "Sentence Transformers", "Prompt Engineering", "Gemini", "Validation Guardrails", "LLM Evaluation (Langfuse, LLM-as-a-Judge)", "n8n"]
+      - label: "Computer Vision"
+        items: ["PyTorch", "TensorFlow", "OpenCV", "Ultralytics YOLO", "Instance Segmentation (U2-Net, FastSAM)", "Multi-Object Tracking (SORT, Kalman Filter, OSNet & MobileNetV3 Re-ID)", "Apple Vision", "Tesseract OCR"]
+      - label: "Machine Learning & Audio"
+        items: ["Scikit-learn", "XGBoost", "LightGBM", "CatBoost", "Hugging Face", "BERT", "Whisper"]
+      - label: "Backend & Cloud"
+        items: ["FastAPI", "REST APIs", "PostgreSQL", "SQLite", "ChromaDB", "Docker", "Docker Compose", "pytest", "AWS (ECS, ECR, Bedrock, RDS, S3)"]
+      - label: "Apple & On-Device AI"
+        items: ["SwiftUI", "SwiftData", "CloudKit", "AVFoundation", "Core AI", "Core ML", "Apple Foundation Models", "MLX", "App Intents", "WidgetKit"]
+    dev_tools: ["Git / GitHub", "Xcode", "Claude Code", "OpenAI ChatGPT Codex"]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
@@ -25,9 +40,10 @@ tracks:
     preset: "llm"
     role_badge: "AI Engineer · LLM, RAG & Agentic AI"
     headline: "Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools."
+    custom_summary: "Built source-grounded RAG pipelines on AWS with Metamorph, a multi-agent IDX stock analyzer for the Sectors AI Hackathon, and offline macOS and iOS apps powered by Ollama, LangGraph, and Apple Foundation Models."
     cv_pdf: "Satria_AI_Engineer_LLM.pdf"
     work_heading: "LLM & backend AI projects"
-    work_intro: "Applications built with Python, Ollama, LangGraph, FastAPI, PostgreSQL, ChromaDB, SQLite, Docker, AWS, and Apple Foundation Models."
+    work_intro: ""
     stats:
       - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "AWS & On-Device", label: "Bedrock, Ollama, MLX & Apple Foundation Models", icon: "layers"}
@@ -43,9 +59,10 @@ tracks:
     preset: "cv"
     role_badge: "AI/ML Engineer · Computer Vision"
     headline: "From dataset curation and labeling to factory CCTV and on-device vision."
+    custom_summary: "Improved PPE detection from 71% to 92% mAP@50 across 16 Unilever factory zones, built an offline bacterial colony counter awarded Best Presenter at ICICyTA 2026, and shipped FP16 Core ML vision apps on iPadOS and macOS."
     cv_pdf: "Satria_AI_Engineer_Computer_Vision.pdf"
     work_heading: "Computer vision projects"
-    work_intro: "Object detection, segmentation, multi-object tracking, and classification built in Python, PyTorch, OpenCV, TensorFlow, and Core ML."
+    work_intro: ""
     stats:
       - {value: "2+ Years", label: "AI/ML experience across full-time & internship roles", icon: "briefcase"}
       - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% mAP@50)", icon: "shield"}
