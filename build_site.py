@@ -2525,7 +2525,7 @@ def render_case_tile_and_template(cid, cases_map, asset_prefix):
 
     tile_metrics = "".join(
         f'<span class="tile-metric"><strong>{esc(m["value"])}</strong>{esc(m["label"])}</span>'
-        for m in c.get("metrics", [])[:2]
+        for m in c.get("metrics", [])[:3]
     )
     all_tools = c.get("tools", [])
     shown_tools = c.get("card_tools") or all_tools[:4]
@@ -2653,10 +2653,12 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
     summary_text = page_cfg.get("custom_summary") or pool["summaries"][preset["summary_key"]]
 
     cv_pdf = page_cfg.get("cv_pdf", "")
+    cv_btn_hero = ""
     cv_btn_contact = ""
     if cv_pdf_exists(cv_pdf):
         cv_href = f"{asset_prefix}cv/{html.escape(cv_pdf)}"
         cv_btn_nav = f'<a class="nav-cta" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 14)}<span>Download CV</span></a>'
+        cv_btn_hero = f'<a class="btn btn-primary" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 16)}<span>Download CV (PDF)</span></a>'
         cv_btn_contact = f'<a class="btn" href="{cv_href}" target="_blank" rel="noopener">{icon_svg("download", 15)}<span>Download CV</span></a>'
     else:
         cv_btn_nav = f'<a class="nav-cta" href="#contact">{icon_svg("mail", 14)}<span>Contact</span></a>'
@@ -2960,6 +2962,7 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
             f'<ul class="cert-list">{"".join(c_items)}</ul>'
         )
 
+    email_btn_cls = "btn" if cv_btn_hero else "btn btn-primary"
     pw, ph = media_dims("satria_portrait.jpg")
     p_dims = f' width="{pw}" height="{ph}"' if (pw and ph) else ""
     cur_year = datetime.date.today().year
@@ -3027,12 +3030,10 @@ def render_page(page_cfg, pool, cases_doc, asset_prefix):
             <h1 class="hero-anim hero-anim-2">{esc(page_cfg["headline"])}</h1>
             <p class="hero-summary hero-anim hero-anim-3">{esc(summary_text)}</p>
             <div class="actions hero-anim hero-anim-4">
-              <a class="btn btn-primary" href="#work">{icon_svg("layers", 15)}<span>View Projects</span></a>
-              <a class="btn" href="mailto:{html.escape(prof["email"])}">{icon_svg("mail", 15)}<span>Email Me</span></a>
-              <div class="hero-social-links">
-                <a class="social-inline" href="{html.escape(prof["linkedin"])}" target="_blank" rel="noopener">{icon_svg("linkedin", 15)}<span>LinkedIn</span></a>
-                <a class="social-inline" href="{html.escape(prof["github"])}" target="_blank" rel="noopener">{icon_svg("github", 15)}<span>GitHub</span></a>
-              </div>
+              {cv_btn_hero}
+              <a class="{email_btn_cls}" href="mailto:{html.escape(prof["email"])}">{icon_svg("mail", 16)}<span>Email Me</span></a>
+              <a class="btn" href="{html.escape(prof["linkedin"])}" target="_blank" rel="noopener">{icon_svg("linkedin", 16)}<span>LinkedIn</span></a>
+              <a class="btn" href="{html.escape(prof["github"])}" target="_blank" rel="noopener">{icon_svg("github", 16)}<span>GitHub</span></a>
             </div>
             <div class="stat-row hero-anim hero-anim-5">{stats_html}</div>
           </div>
@@ -3234,17 +3235,10 @@ def main():
                     {"value": "10 AI Projects", "label": "Production deployments, R&D, and native Apple apps", "icon": "layers"},
                     {"value": "Best Final Project", "label": "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", "icon": "award"},
                 ],
-                "web_skills": [
-                    {"label": "Languages", "items": ["Swift", "Python", "C / C++", "SQL"]},
-                    {"label": "Apple Frameworks", "items": ["SwiftUI", "Core ML", "Apple Vision", "AVFoundation"]},
-                    {"label": "On-Device AI & Media", "items": ["Apple Foundation Models", "MLX", "SwiftData & CloudKit", "App Intents"]},
-                    {"label": "Computer Vision & LLM", "items": ["PyTorch", "Ultralytics YOLO", "OpenCV", "LangGraph & RAG"]},
-                ],
                 "cases": case_ids,
                 "show_publications": True,
                 "show_hackathon": True,
                 "awards_key": "awards_gallery_math",
-                "awards_collapsible": True,
                 "show_certifications": True,
             }
             html_out = render_page(page_cfg, pool, cases_doc, asset_prefix)

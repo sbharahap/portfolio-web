@@ -6,8 +6,7 @@ tracks:
     route: ""
     preset: "full"
     role_badge: "AI Engineer · LLM & Computer Vision"
-    headline: "I build computer vision and LLM systems."
-    custom_summary: "I helped deploy PPE safety monitoring across 16 factory zones at Unilever Indonesia, built an AWS regulatory RAG assistant with Metamorph, and shipped native on-device AI apps for macOS and iOS."
+    headline: "Building LLM pipelines and computer vision systems that run in production."
     cv_pdf: "Satria_AI_Engineer_Full.pdf"
     work_heading: "Selected projects"
     work_intro: "End-to-end AI systems spanning RAG, multi-agent apps, industrial computer vision, and on-device Apple software."
@@ -16,27 +15,16 @@ tracks:
       - {value: "10 AI Projects", label: "Production deployments, R&D, and native Apple apps", icon: "layers"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [mira_ai, optense, invelio, agarscope, tanya_ai, gocart, jobell, virtuka, vireel, dewafx]
-    web_skills:
-      - label: "Programming"
-        items: ["Python", "Swift", "SQL", "C / C++"]
-      - label: "LLM & RAG"
-        items: ["LangGraph", "Retrieval-Augmented Generation (RAG)", "Ollama & LiteLLM", "Langfuse"]
-      - label: "Computer Vision"
-        items: ["PyTorch", "Ultralytics YOLO", "OpenCV", "Core ML"]
-      - label: "Backend & Cloud"
-        items: ["AWS (Bedrock, ECS, RDS)", "FastAPI", "PostgreSQL", "Docker"]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   llm:
     route: "llm"
     preset: "llm"
     role_badge: "AI Engineer · LLM, RAG & Agentic AI"
-    headline: "I build RAG pipelines, multi-agent apps, and on-device LLM tools."
-    custom_summary: "I built an AWS regulatory RAG assistant with Metamorph, a multi-agent IDX stock analyzer for the Sectors AI Hackathon, and offline macOS/iOS apps powered by local models."
+    headline: "Designing grounded RAG pipelines, multi-agent apps, and on-device LLM tools."
     cv_pdf: "Satria_AI_Engineer_LLM.pdf"
     work_heading: "LLM & backend AI projects"
     work_intro: "Applications built with Python, Ollama, LangGraph, FastAPI, PostgreSQL, ChromaDB, SQLite, Docker, AWS, and Apple Foundation Models."
@@ -45,27 +33,16 @@ tracks:
       - {value: "AWS & On-Device", label: "Bedrock, Ollama, MLX & Apple Foundation Models", icon: "layers"}
       - {value: "Sectors 2026", label: "IDX AI Hackathon multi-agent build", icon: "trophy"}
     cases: [mira_ai, invelio, tanya_ai, jobell, vireel]
-    web_skills:
-      - label: "Languages"
-        items: ["Python", "Swift", "SQL", "Bash"]
-      - label: "LLM & Agentic AI"
-        items: ["LangGraph", "RAG & Hybrid Search", "Ollama & LiteLLM", "Apple Foundation Models"]
-      - label: "Evaluation & Safety"
-        items: ["Langfuse Tracing", "LLM-as-a-Judge", "Citation Guardrails", "pytest"]
-      - label: "Backend & Cloud"
-        items: ["AWS (Bedrock, ECS, RDS)", "FastAPI", "PostgreSQL & ChromaDB", "Docker"]
     show_publications: true
     show_hackathon: true
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   cv:
     route: "cv"
     preset: "cv"
     role_badge: "AI/ML Engineer · Computer Vision"
-    headline: "I build computer vision systems from dataset curation to live deployment."
-    custom_summary: "I improved PPE detection from 71% to 92% mAP@50 across 16 Unilever factory zones, built an offline bacterial colony counter awarded Best Presenter at ICICyTA 2026, and shipped Core ML vision apps on iPadOS and macOS."
+    headline: "From dataset curation and labeling to factory CCTV and on-device vision."
     cv_pdf: "Satria_AI_Engineer_Computer_Vision.pdf"
     work_heading: "Computer vision projects"
     work_intro: "Object detection, segmentation, multi-object tracking, and classification built in Python, PyTorch, OpenCV, TensorFlow, and Core ML."
@@ -74,19 +51,9 @@ tracks:
       - {value: "Unilever CCTV", label: "Live PPE compliance monitoring (92% mAP@50)", icon: "shield"}
       - {value: "Best Final Project", label: "#1 at Apple Developer Academy @ UC 2024 (1 of 3 in Indonesia)", icon: "award"}
     cases: [optense, agarscope, gocart, virtuka]
-    web_skills:
-      - label: "Languages"
-        items: ["Python", "Swift", "C / C++", "SQL"]
-      - label: "Detection & Tracking"
-        items: ["PyTorch", "Ultralytics YOLO", "SORT & OSNet Re-ID", "OpenCV"]
-      - label: "Segmentation & Data"
-        items: ["U2-Net & FastSAM", "Roboflow", "Dataset Auditing", "TensorFlow"]
-      - label: "On-Device Apple Vision"
-        items: ["Core ML (FP16)", "Apple Vision", "AVFoundation", "SwiftUI"]
     show_publications: true
     show_hackathon: false
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   mt_tech:
@@ -105,7 +72,6 @@ tracks:
     show_publications: false
     show_hackathon: false
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   mt_commercial:
@@ -124,7 +90,6 @@ tracks:
     show_publications: false
     show_hackathon: false
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   general:
@@ -143,7 +108,6 @@ tracks:
     show_publications: false
     show_hackathon: true
     awards_key: "awards_gallery_math"
-    awards_collapsible: true
     show_certifications: true
 
   socmed:
@@ -272,7 +236,7 @@ cases:
     tag: "RAG & AWS Cloud · with Metamorph, a Jakarta-based consulting firm"
     title: "MIRA AI: Market, Legal & Sharia Intelligence Platform"
     thumb: "mira_deck_overview_thumb.jpg"
-    card_summary: "AWS regulatory RAG assistant built with Metamorph for OJK and Sharia compliance, citing exact articles with Langfuse drift tracking."
+    card_summary: "Regulatory research assistant built with Metamorph, a Jakarta-based consulting firm, using RAG on AWS to cite OJK and Sharia rules with Langfuse drift tracking."
     one_liner: "Helps fintech companies research Indonesian financial regulations and Sharia compliance without digging through scattered legal documents."
     metrics:
       - {value: "AWS Cloud", label: "ECS, ECR, Bedrock, RDS & S3"}
