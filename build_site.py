@@ -164,25 +164,27 @@ CSS = """
   --ink: #171A21;
   --body: #363D49;
   --muted: #4F5765;
-  /* Vivid Electric Sapphire Blue (>= 5.0:1 WCAG AA on all light surfaces) */
+  /* Vivid Electric Sapphire Blue Text (>= 5.01:1 WCAG AA) + Luminous Neon Icon & Glow */
   --accent: #0058B8;
+  --accent-ic: #0077FF;
   --accent-solid: #0066CC;
   --accent-hover: #004796;
-  --accent-tint: rgba(0, 88, 184, 0.11);
-  --accent-border: rgba(0, 88, 184, 0.36);
-  --accent-glow: rgba(0, 114, 229, 0.18);
-  /* Signature Vivid Magenta-Violet Accent (WCAG AA >= 5.38:1 white button contrast across entire gradient) */
+  --accent-tint: rgba(0, 122, 255, 0.16);
+  --accent-border: rgba(0, 118, 255, 0.50);
+  --accent-glow: rgba(0, 122, 255, 0.30);
+  /* Signature Vivid Magenta-Violet Accent (WCAG AA >= 5.38:1 text + Luminous Glow) */
   --volt: linear-gradient(135deg, #9333EA 0%, #BE185D 100%);
   --volt-hover: linear-gradient(135deg, #7E22CE 0%, #9D174D 100%);
-  --volt-solid: #C026D3;
+  --volt-solid: #D946EF;
+  --volt-ic: #C026D3;
   --volt-ink: #FFFFFF;
   --volt-text: #9A1AA6;
-  --volt-tint: rgba(217, 70, 239, 0.13);
-  --volt-border: rgba(217, 70, 239, 0.38);
-  --volt-glow: rgba(192, 38, 211, 0.24);
-  --volt-card-glow: rgba(168, 85, 247, 0.11);
-  --spotlight-1: rgba(217, 70, 239, 0.08);
-  --spotlight-2: rgba(0, 88, 184, 0.05);
+  --volt-tint: rgba(217, 70, 239, 0.17);
+  --volt-border: rgba(217, 70, 239, 0.52);
+  --volt-glow: rgba(217, 70, 239, 0.34);
+  --volt-card-glow: rgba(192, 38, 211, 0.18);
+  --spotlight-1: rgba(217, 70, 239, 0.10);
+  --spotlight-2: rgba(0, 122, 255, 0.06);
   /* Calm warm-stone secondary buttons */
   --btn-blue-bg: #EEECE6;
   --btn-blue-border: rgba(28, 31, 38, 0.17);
@@ -190,16 +192,18 @@ CSS = """
   --btn-blue-hover-bg: #E0DDD4;
   --btn-blue-hover-ink: #171A21;
   --count-bg: rgba(28, 31, 38, 0.08);
-  /* Vivid Luminous Orange-Amber (>= 4.54:1 WCAG AA on all light surfaces) */
+  /* Vivid Luminous Orange-Amber Text (>= 4.73:1 WCAG AA) + Luminous Icon & Glow */
   --gold: #A33F00;
-  --gold-tint: rgba(249, 115, 22, 0.14);
-  --gold-border: rgba(234, 88, 12, 0.42);
-  --gold-glow: rgba(249, 115, 22, 0.18);
-  /* Vivid Luminous Emerald Green (>= 4.52:1 WCAG AA on all light surfaces) */
+  --gold-ic: #EA580C;
+  --gold-tint: rgba(249, 115, 22, 0.18);
+  --gold-border: rgba(249, 115, 22, 0.54);
+  --gold-glow: rgba(249, 115, 22, 0.30);
+  /* Vivid Luminous Emerald Green Text (>= 4.52:1 WCAG AA) + Luminous Icon & Glow */
   --emerald: #00704B;
-  --emerald-tint: rgba(16, 185, 129, 0.14);
-  --emerald-border: rgba(16, 185, 129, 0.44);
-  --emerald-glow: rgba(16, 185, 129, 0.18);
+  --emerald-ic: #059669;
+  --emerald-tint: rgba(16, 185, 129, 0.18);
+  --emerald-border: rgba(16, 185, 129, 0.56);
+  --emerald-glow: rgba(16, 185, 129, 0.30);
   --shadow: 0 8px 22px rgba(28, 31, 38, 0.065), 0 2px 5px rgba(28, 31, 38, 0.035);
   --shadow-sm: 0 2px 6px rgba(28, 31, 38, 0.045), 0 1px 2px rgba(28, 31, 38, 0.03);
   --tile-hover-shadow: 0 10px 24px rgba(28, 31, 38, 0.09), 0 2px 12px var(--volt-card-glow);
@@ -230,6 +234,7 @@ html[data-theme="dark"] {
   --body: #BAC5D3;
   --muted: #8998AC;
   --accent: #38BDF8;
+  --accent-ic: #38BDF8;
   --accent-solid: #0EA5E9;
   --accent-hover: #38BDF8;
   --accent-tint: rgba(56, 189, 248, 0.14);
@@ -238,6 +243,7 @@ html[data-theme="dark"] {
   --volt: linear-gradient(135deg, #9333EA 0%, #BE185D 100%);
   --volt-hover: linear-gradient(135deg, #A855F7 0%, #DB2777 100%);
   --volt-solid: #D946EF;
+  --volt-ic: #E879F9;
   --volt-ink: #FFFFFF;
   --volt-text: #E879F9;
   --volt-tint: rgba(217, 70, 239, 0.15);
@@ -253,10 +259,12 @@ html[data-theme="dark"] {
   --btn-blue-hover-ink: #FFFFFF;
   --count-bg: rgba(255, 255, 255, 0.16);
   --gold: #FBBF24;
+  --gold-ic: #FBBF24;
   --gold-tint: rgba(251, 191, 36, 0.18);
   --gold-border: rgba(251, 191, 36, 0.44);
   --gold-glow: rgba(251, 191, 36, 0.22);
   --emerald: #34D399;
+  --emerald-ic: #34D399;
   --emerald-tint: rgba(52, 211, 153, 0.20);
   --emerald-border: rgba(52, 211, 153, 0.52);
   --emerald-glow: rgba(52, 211, 153, 0.22);
@@ -513,10 +521,12 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   color: var(--volt-text);
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
+  box-shadow: 0 0 16px var(--volt-card-glow);
   padding: 5px 12px;
   border-radius: 999px;
   margin-bottom: 14px;
 }
+.eyebrow .ic { color: var(--volt-ic); }
 .hero h1 {
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.13;
@@ -593,12 +603,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-color: var(--volt-border);
   color: var(--volt-ink);
   font-weight: 700;
+  box-shadow: 0 4px 16px var(--volt-glow);
 }
 .btn-primary:hover {
   background: var(--volt-hover);
   border-color: var(--volt-hover);
   color: var(--volt-ink);
-  box-shadow: 0 6px 20px var(--volt-glow);
+  box-shadow: 0 6px 24px var(--volt-glow);
 }
 
 .stat-row {
@@ -635,14 +646,14 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-radius: 7px;
   background: var(--accent-tint);
   border: 1px solid var(--accent-border);
-  color: var(--accent);
-  box-shadow: 0 0 12px var(--accent-glow);
+  color: var(--accent-ic);
+  box-shadow: 0 0 16px var(--accent-glow);
 }
 .stat-icon.gold {
   background: var(--gold-tint);
   border-color: var(--gold-border);
-  color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
+  color: var(--gold-ic);
+  box-shadow: 0 0 16px var(--gold-glow);
 }
 .stat-val {
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -732,15 +743,15 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-radius: 10px;
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
-  color: var(--volt-text);
-  box-shadow: 0 0 14px var(--volt-card-glow);
+  color: var(--volt-ic);
+  box-shadow: 0 0 18px var(--volt-card-glow);
   flex-shrink: 0;
 }
 .sec-icon-badge.gold {
   background: var(--gold-tint);
   border-color: var(--gold-border);
-  color: var(--gold);
-  box-shadow: 0 0 14px var(--gold-glow);
+  color: var(--gold-ic);
+  box-shadow: 0 0 18px var(--gold-glow);
 }
 .section-head h2 {
   font-size: clamp(23px, 2.9vw, 30px);
@@ -926,17 +937,23 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border: 1px solid var(--accent-border);
   background: var(--accent-tint);
   color: var(--accent);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
+.tile-cat-badge .ic { color: var(--accent-ic); }
 .tile-cat-badge.cat-cv {
   border-color: var(--emerald-border);
   background: var(--emerald-tint);
   color: var(--emerald);
+  box-shadow: 0 0 12px var(--emerald-glow);
 }
+.tile-cat-badge.cat-cv .ic { color: var(--emerald-ic); }
 .tile-cat-badge.cat-ml {
   border-color: var(--gold-border);
   background: var(--gold-tint);
   color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
 }
+.tile-cat-badge.cat-ml .ic { color: var(--gold-ic); }
 .tile-tag {
   font-size: 11.5px;
   font-weight: 600;
@@ -1663,8 +1680,8 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-radius: 8px;
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
-  color: var(--volt-text);
-  box-shadow: 0 0 12px var(--volt-card-glow);
+  color: var(--volt-ic);
+  box-shadow: 0 0 16px var(--volt-card-glow);
 }
 .skill-box h3 { font-size: 15px; font-weight: 700; color: var(--ink); }
 
@@ -1765,16 +1782,16 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-radius: 9px;
   background: var(--volt-tint);
   border: 1px solid var(--volt-border);
-  color: var(--volt-text);
-  box-shadow: 0 0 12px var(--volt-card-glow);
+  color: var(--volt-ic);
+  box-shadow: 0 0 16px var(--volt-card-glow);
   flex-shrink: 0;
   margin-top: 2px;
 }
 .info-icon.gold {
   background: var(--gold-tint);
   border-color: var(--gold-border);
-  color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
+  color: var(--gold-ic);
+  box-shadow: 0 0 16px var(--gold-glow);
 }
 .info-card h3 { font-size: 16.8px; font-weight: 700; line-height: 1.35; }
 .info-meta {
@@ -1833,9 +1850,9 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-radius: 9px;
   background: var(--emerald-tint);
   border: 1px solid var(--emerald-border);
-  color: var(--emerald);
+  color: var(--emerald-ic);
   flex-shrink: 0;
-  box-shadow: 0 0 14px var(--emerald-glow);
+  box-shadow: 0 0 18px var(--emerald-glow);
 }
 .cert-body { display: flex; flex-direction: column; gap: 3px; }
 .cert-item strong { font-size: 14.2px; color: var(--ink); line-height: 1.35; }
