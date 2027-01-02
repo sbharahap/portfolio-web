@@ -37,27 +37,27 @@
   --ink: #171A21;
   --body: #363D49;
   --muted: #4F5765;
-  /* Vivid Electric Sapphire Blue Text (>= 5.01:1 WCAG AA) + Luminous Neon Icon & Glow */
+  /* Vivid Electric Sapphire Blue Text (>= 5.01:1 WCAG AA) + Crisp Luminous Icon */
   --accent: #0058B8;
   --accent-ic: #0077FF;
   --accent-solid: #0066CC;
   --accent-hover: #004796;
-  --accent-tint: rgba(0, 122, 255, 0.16);
-  --accent-border: rgba(0, 118, 255, 0.50);
-  --accent-glow: rgba(0, 122, 255, 0.30);
-  /* Signature Vivid Magenta-Violet Accent (WCAG AA >= 5.38:1 text + Luminous Glow) */
+  --accent-tint: rgba(0, 122, 255, 0.14);
+  --accent-border: rgba(0, 118, 255, 0.44);
+  --accent-glow: transparent;
+  /* Signature Vivid Magenta-Violet Accent (WCAG AA >= 5.38:1 text, zero outer smudge in light mode) */
   --volt: linear-gradient(135deg, #9333EA 0%, #BE185D 100%);
   --volt-hover: linear-gradient(135deg, #7E22CE 0%, #9D174D 100%);
   --volt-solid: #D946EF;
   --volt-ic: #C026D3;
   --volt-ink: #FFFFFF;
   --volt-text: #9A1AA6;
-  --volt-tint: rgba(217, 70, 239, 0.17);
-  --volt-border: rgba(217, 70, 239, 0.52);
-  --volt-glow: rgba(217, 70, 239, 0.34);
-  --volt-card-glow: rgba(192, 38, 211, 0.18);
-  --spotlight-1: rgba(217, 70, 239, 0.10);
-  --spotlight-2: rgba(0, 122, 255, 0.06);
+  --volt-tint: rgba(217, 70, 239, 0.14);
+  --volt-border: rgba(217, 70, 239, 0.44);
+  --volt-glow: rgba(28, 31, 38, 0.14);
+  --volt-card-glow: transparent;
+  --spotlight-1: rgba(217, 70, 239, 0.07);
+  --spotlight-2: rgba(0, 122, 255, 0.04);
   /* Calm warm-stone secondary buttons */
   --btn-blue-bg: #EEECE6;
   --btn-blue-border: rgba(28, 31, 38, 0.17);
@@ -65,22 +65,22 @@
   --btn-blue-hover-bg: #E0DDD4;
   --btn-blue-hover-ink: #171A21;
   --count-bg: rgba(28, 31, 38, 0.08);
-  /* Vivid Luminous Orange-Amber Text (>= 4.73:1 WCAG AA) + Luminous Icon & Glow */
+  /* Vivid Luminous Orange-Amber Text (>= 4.73:1 WCAG AA) + Crisp Luminous Icon */
   --gold: #A33F00;
   --gold-ic: #EA580C;
-  --gold-tint: rgba(249, 115, 22, 0.18);
-  --gold-border: rgba(249, 115, 22, 0.54);
-  --gold-glow: rgba(249, 115, 22, 0.30);
-  /* Vivid Luminous Emerald Green Text (>= 4.52:1 WCAG AA) + Luminous Icon & Glow */
+  --gold-tint: rgba(249, 115, 22, 0.15);
+  --gold-border: rgba(249, 115, 22, 0.46);
+  --gold-glow: transparent;
+  /* Vivid Luminous Emerald Green Text (>= 4.52:1 WCAG AA) + Crisp Luminous Icon */
   --emerald: #00704B;
   --emerald-ic: #059669;
-  --emerald-tint: rgba(16, 185, 129, 0.18);
-  --emerald-border: rgba(16, 185, 129, 0.56);
-  --emerald-glow: rgba(16, 185, 129, 0.30);
+  --emerald-tint: rgba(16, 185, 129, 0.15);
+  --emerald-border: rgba(16, 185, 129, 0.48);
+  --emerald-glow: transparent;
   --shadow: 0 8px 22px rgba(28, 31, 38, 0.065), 0 2px 5px rgba(28, 31, 38, 0.035);
   --shadow-sm: 0 2px 6px rgba(28, 31, 38, 0.045), 0 1px 2px rgba(28, 31, 38, 0.03);
-  --tile-hover-shadow: 0 10px 24px rgba(28, 31, 38, 0.09), 0 2px 12px var(--volt-card-glow);
-  --focus-card-shadow: 0 10px 24px rgba(28, 31, 38, 0.075), 0 0 20px var(--volt-card-glow);
+  --tile-hover-shadow: 0 10px 24px rgba(28, 31, 38, 0.09);
+  --focus-card-shadow: 0 10px 24px rgba(28, 31, 38, 0.075);
   --radius: 12px;
   --maxw: 1120px;
   /* Motion tokens */
@@ -476,13 +476,13 @@ html[data-theme="light"] .theme-toggle .icon-moon { display: inline-flex; }
   border-color: var(--volt-border);
   color: var(--volt-ink);
   font-weight: 700;
-  box-shadow: 0 4px 16px var(--volt-glow);
+  box-shadow: 0 2px 8px var(--volt-glow);
 }
 .btn-primary:hover {
   background: var(--volt-hover);
   border-color: var(--volt-hover);
   color: var(--volt-ink);
-  box-shadow: 0 6px 24px var(--volt-glow);
+  box-shadow: 0 6px 18px var(--volt-glow);
 }
 
 .stat-row {
